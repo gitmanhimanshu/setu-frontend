@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import LegalPage, { Section } from "@/components/LegalPage";
+import { buildPageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, GITHUB_URL, LIMITS } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Terms of service",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms of Service",
   description:
-    "The terms for using Setu: what it does, what you're responsible for, sending limits, and plans.",
-};
+    "The terms for using Setu: acceptable outreach rules, daily sending limits, and user responsibilities.",
+  path: "/terms",
+});
 
 const UPDATED = "20 July 2026";
 

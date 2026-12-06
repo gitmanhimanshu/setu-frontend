@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import DocsLayout from "@/components/DocsLayout";
 import { CodeBlock } from "@/components/CodeWindow";
+import { buildPageMetadata } from "@/lib/seo";
 import { MCP_URL, SETU_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "HTTP API",
+export const metadata: Metadata = buildPageMetadata({
+  title: "HTTP API Reference",
   description:
-    "Setu's HTTP surface: the MCP endpoint, OAuth discovery, and the one REST endpoint the dashboard reads.",
-};
+    "Setu's HTTP API surface: the Streamable HTTP MCP endpoint, OAuth 2.1 discovery, dynamic client registration, and REST endpoints.",
+  path: "/docs/api",
+  keywords: ["Setu HTTP API", "MCP OAuth 2.1", "Streamable HTTP MCP"],
+});
 
 const codes = [
   ["200", "OK"],

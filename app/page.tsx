@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -26,7 +27,14 @@ import Reveal from "@/components/Reveal";
 import SignalPreview from "@/components/SignalPreview";
 import ContextFirewallAnnouncement from "@/components/ContextFirewallAnnouncement";
 import ContextFirewallFloatingCard from "@/components/ContextFirewallFloatingCard";
-import { CLIENTS, LIMITS, MCP_URL, TAGLINE, GITHUB_URL } from "@/lib/site";
+import { buildPageMetadata, faqJsonLd } from "@/lib/seo";
+import { CLIENTS, FAQS, LIMITS, MCP_URL, TAGLINE, GITHUB_URL } from "@/lib/site";
+
+export const metadata: Metadata = buildPageMetadata({
+  description:
+    "Setu is a 100% open-source Gmail MCP server for Claude, ChatGPT, and Cursor. Send personalized job applications, recruiter outreach, and same-thread follow-ups directly from your own Gmail — send-only access, never reads your inbox.",
+  path: "/",
+});
 
 const features = [
   {
@@ -103,8 +111,14 @@ const terminalLines = [
 ];
 
 export default function Home() {
+  const faqSchema = faqJsonLd(FAQS);
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <FloatingVideo />
       {/* Hero */}
       <section className="relative isolate">

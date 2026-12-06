@@ -49,38 +49,77 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Setu",
-    title: "Setu — connect AI to Gmail in minutes",
+    title: "Setu — Automate Email Outreach with AI via Gmail MCP",
     description,
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Setu — connect AI to Gmail in minutes",
+    title: "Setu — Automate Email Outreach with AI via Gmail MCP",
     description,
   },
-  robots: { index: true, follow: true },
-  alternates: { canonical: SITE_URL },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   verification: {
     google: "k4-v5fXccsaiZQ67WPoNd8aYjxqEgjcypwfM-e6MaYk",
   },
 };
 
-/* JSON-LD describes only what's verifiable: the software and who wrote it.
+/* JSON-LD describes only what's verifiable: the organization, site, software, and author.
    No invented ratings or review counts. */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Setu",
-  applicationCategory: "DeveloperApplication",
-  operatingSystem: "Any",
-  description,
-  url: SITE_URL,
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free for first 5 emails" },
-  author: {
-    "@type": "Person",
-    name: AUTHOR.name,
-    url: AUTHOR.github,
-    sameAs: [AUTHOR.github, AUTHOR.linkedin],
-  },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Setu",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/logo.png`,
+      },
+      sameAs: [AUTHOR.github, "https://github.com/gitmanhimanshu/Email_automation"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Setu",
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/#software`,
+      name: "Setu",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Any",
+      description,
+      url: SITE_URL,
+      screenshot: `${SITE_URL}/opengraph-image`,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+        description: "Free tier available; Pro plan $5/month",
+      },
+      author: {
+        "@type": "Person",
+        name: AUTHOR.name,
+        url: AUTHOR.github,
+        sameAs: [AUTHOR.github, AUTHOR.linkedin],
+      },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

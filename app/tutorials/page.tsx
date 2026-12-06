@@ -1,12 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Logo from "@/components/Logo";
 import TutorialVideo from "@/components/TutorialVideo";
+import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 
-export const metadata = {
-  title: "Tutorials - Setu",
-  description: "Learn how to connect Setu to Claude, ChatGPT, and use LinkedIn/Naukri integration.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Tutorials — Connect Setu MCP to Claude, ChatGPT & LinkedIn",
+  description:
+    "Step-by-step video tutorials on connecting Setu MCP to Claude, ChatGPT, Firecrawl, LinkedIn, and Naukri for automated Gmail outreach.",
+  path: "/tutorials",
+  keywords: [
+    "Setu MCP tutorial",
+    "Claude Gmail MCP setup",
+    "ChatGPT email automation",
+    "LinkedIn Naukri job application automation",
+  ],
+});
 
 const TRANSCRIPT_1 = [
   { time: "0:00", text: "How you can use, let me show you, how you can use Setu efficiently. So, you can see, like, ah, if I am going on Plugins." },
@@ -44,8 +55,53 @@ const TRANSCRIPT_2 = [
 ];
 
 export default function TutorialsPage() {
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Tutorials", path: "/tutorials" },
+  ]);
+  const videoListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: [
+      {
+        "@type": "VideoObject",
+        position: 1,
+        name: "Setu Tutorial for Claude",
+        description: "Configure the Setu MCP server within Claude.",
+        contentUrl:
+          "https://res.cloudinary.com/dbizsbr3w/video/upload/v1784450250/New_chat_-_Claude_-_Google_Chrome_2026-07-19_13-39-07_pbqmwl.mp4",
+        thumbnailUrl: `${SITE_URL}/opengraph-image`,
+        uploadDate: "2026-07-19",
+      },
+      {
+        "@type": "VideoObject",
+        position: 2,
+        name: "Time Saving: Send applications with just a screenshot",
+        description:
+          "Automate email sending based on job profiles using screenshots and Setu.",
+        embedUrl: "https://www.loom.com/embed/2c9ef434e88746bca274bbc4f52fc00b",
+        thumbnailUrl: `${SITE_URL}/opengraph-image`,
+        uploadDate: "2026-07-19",
+      },
+      {
+        "@type": "VideoObject",
+        position: 3,
+        name: "How to use Setu efficiently (LinkedIn & Naukri)",
+        description:
+          "Connect Firecrawl, LinkedIn, and Naukri with Setu to automate job applications and follow-ups.",
+        embedUrl: "https://www.loom.com/embed/9c5cf49cefd149a2a4395b97fb81b1f9",
+        thumbnailUrl: `${SITE_URL}/opengraph-image`,
+        uploadDate: "2026-07-19",
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[var(--plane)] text-[var(--text-primary)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumb, videoListSchema]) }}
+      />
       <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--plane)]/80 backdrop-blur-md">
         <div className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">

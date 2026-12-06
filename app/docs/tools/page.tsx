@@ -2,13 +2,22 @@ import type { Metadata } from "next";
 import { AlertTriangle } from "lucide-react";
 import DocsLayout from "@/components/DocsLayout";
 import { CodeBlock } from "@/components/CodeWindow";
+import { buildPageMetadata } from "@/lib/seo";
 import { TOOLS } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Tools",
+export const metadata: Metadata = buildPageMetadata({
+  title: "MCP Tools Reference",
   description:
-    "The MCP tools Setu exposes: profile management, resume & portfolio links, address verification, single and batch sending, and history.",
-};
+    "All MCP tools Setu exposes: profile management, resume links, address verification, single and batch Gmail sending, open signals, and same-thread follow-ups.",
+  path: "/docs/tools",
+  keywords: [
+    "Setu MCP tools",
+    "send_application",
+    "get_followups_due",
+    "send_followup",
+    "verify_hr_emails",
+  ],
+});
 
 export default function ToolsPage() {
   return (

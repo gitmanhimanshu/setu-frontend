@@ -1,0 +1,138 @@
+import type { Metadata } from "next";
+import { AUTHOR, SITE_URL } from "./site";
+
+type PageMetaInput = {
+  title?: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  type?: "website" | "article";
+  publishedTime?: string;
+  authors?: string[];
+  noIndex?: boolean;
+};
+
+/**
+ * Build consistent Next.js page metadata with per-route canonical URL,
+ * Open Graph, and Twitter card fields so subpages never inherit `/` canonicals.
+ */
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  keywords,
+  type = "website",
+  publishedTime,
+  authors,
+  noIndex = false,
+}: PageMetaInput): Metadata {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const url = normalizedPath === "/" ? SITE_URL : `${SITE_URL}${normalizedPath}`;
+  const fullTitle = title ? `${title} | Setu AI Assistant` : "Setu — Automate Email Outreach with AI via Gmail MCP";
+
+  return {
+    ...(title ? { title } : {}),
+    description,
+    ...(keywords?.length ? { keywords } : {}),
+    ...(authors?.length ? { authors: authors.map((name) => ({ name })) } : {}),
+    alternates: {
+      canonical: normalizedPath,
+    },
+    robots: noIndex
+      ? { index: false, follow: false }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+          },
+        },
+    openGraph: {
+      type,
+      url,
+      siteName: "Setu",
+      title: fullTitle,
+      description,
+      ...(type === "article" && publishedTime ? { publishedTime } : {}),
+      ...(type === "article" && authors?.length ? { authors } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+    },
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.path === "/" ? SITE_URL : `${SITE_URL}${item.path}`,
+    })),
+  };
+}
+
+export function faqJsonLd(faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+}
+
+export function articleJsonLd(post: {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  author?: string;
+  tags?: string[];
+}) {
+  const url = `${SITE_URL}/blog/${post.slug}`;
+  const authorName = post.author || AUTHOR.name;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    url,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    image: `${SITE_URL}/opengraph-image`,
+    keywords: (post.tags ?? []).join(", "),
+    author: {
+      "@type": "Person",
+      name: authorName,
+      ...(authorName === AUTHOR.name ? { url: AUTHOR.github } : {}),
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Setu",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/logo.png`,
+      },
+    },
+  };
+}

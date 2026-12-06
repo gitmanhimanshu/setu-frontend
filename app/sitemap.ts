@@ -5,28 +5,29 @@ import { getSortedBlogsData } from "@/lib/markdown";
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  // Static routes
+  // Only indexable public pages (excluded /dashboard and /admin, which are disallowed in robots.ts).
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/tutorials`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/tutorials`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/docs`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${SITE_URL}/docs/tools`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/pricing`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/docs`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/docs/tools`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}/docs/api`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE_URL}/dashboard`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
+    { url: `${SITE_URL}/docs/api`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
     { url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
   ];
 
-  // Dynamic blog routes
   const blogs = getSortedBlogsData();
-  const blogRoutes: MetadataRoute.Sitemap = blogs.map((blog) => ({
-    url: `${SITE_URL}/blog/${blog.slug}`,
-    lastModified: new Date(blog.date),
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  const blogRoutes: MetadataRoute.Sitemap = blogs.map((blog) => {
+    const parsed = new Date(blog.date);
+    return {
+      url: `${SITE_URL}/blog/${blog.slug}`,
+      lastModified: Number.isNaN(parsed.getTime()) ? now : parsed,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    };
+  });
 
   return [...staticRoutes, ...blogRoutes];
 }

@@ -14,6 +14,7 @@ export type CompanyOpenStat = {
 };
 
 export type Send = {
+  id?: number;
   to_email: string;
   company: string | null;
   subject: string | null;
@@ -24,6 +25,9 @@ export type Send = {
   first_opened_at: string | null;
   last_opened_at: string | null;
   link_name: string | null;
+  thread_id?: string | null;
+  is_followup?: boolean;
+  parent_send_id?: number | null;
 };
 
 export type Stats = {

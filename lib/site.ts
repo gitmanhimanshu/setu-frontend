@@ -6,7 +6,7 @@ export const SETU_URL =
 export const MCP_URL = `${SETU_URL}/mcp`;
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://setu.mimamsa.dev";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://setu.mimanasa.online";
 
 export const GITHUB_URL =
   process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/gitmanhimanshu/Email_automation";
@@ -311,13 +311,39 @@ export const TOOLS: Tool[] = [
       { name: "source_url", type: "string", required: false, desc: "Where the address came from" },
       { name: "link_name", type: "string", required: false, desc: "Which saved link to attach for this send" },
       { name: "include_link", type: "bool", required: false, desc: "Default true. false = don't append your saved link (general messages)" },
+      { name: "reply_to_send_id", type: "int", required: false, desc: "Optional send_id to send as a same-thread Gmail reply" },
     ],
-    output: "success, to, subject, message_id, link_name, track_id — or success:false with error",
+    output: "success, to, subject, message_id, thread_id, rfc_message_id, link_name, track_id — or success:false with error",
     example: `{
   "success": true,
   "to": "careers@acme.com",
   "subject": "Application for Backend Engineer at Acme",
-  "message_id": "18f2a9c4d5e6b7a8"
+  "message_id": "18f2a9c4d5e6b7a8",
+  "thread_id": "18f2a9c4d5e6b7a8"
+}`,
+    destructive: true,
+  },
+  {
+    name: "send_followup",
+    purpose:
+      "Sends a follow-up email replying inside the same Gmail thread (sets threadId, In-Reply-To, and References automatically, with Re: subject by default). Supports switching to a fresh subject/thread for cold unopened emails.",
+    input: [
+      { name: "body", type: "string", required: true, desc: "Follow-up message body" },
+      { name: "send_id", type: "int", required: false, desc: "Original send_id from get_followups_due or get_sent_history" },
+      { name: "to", type: "string", required: false, desc: "Recipient email (used if send_id is omitted)" },
+      { name: "subject", type: "string", required: false, desc: "Optional subject override (defaults to Re: <original_subject>)" },
+      { name: "new_thread", type: "bool", required: false, desc: "Default false. true = start a fresh thread when trying a new subject on cold leads" },
+      { name: "include_link", type: "bool", required: false, desc: "Default false for same-thread replies" },
+      { name: "attach_pdf", type: "bool", required: false, desc: "Default false for same-thread replies" },
+    ],
+    output: "success, to, subject, message_id, thread_id, rfc_message_id, in_reply_to, replied_in_thread, followup_number",
+    example: `{
+  "success": true,
+  "to": "careers@acme.com",
+  "subject": "Re: Application for Backend Engineer at Acme",
+  "thread_id": "18f2a9c4d5e6b7a8",
+  "replied_in_thread": true,
+  "followup_number": 1
 }`,
     destructive: true,
   },
@@ -418,6 +444,35 @@ export const TOOLS: Tool[] = [
     { "to_email": "careers@acme.com", "company": "Acme",
       "success": true, "message_id": "18f2a9c4d5e6b7a8",
       "sent_at": "2026-07-15T09:22:04+00:00" }
+  ]
+}`,
+  },
+  {
+    name: "get_followups_due",
+    purpose:
+      "Finds sent emails due for a follow-up, grouped by hot/warm/opened/cold signals per conversation thread. Respects follow-up cooldowns and caps, tells you how many cold companies never opened, and recommends either same-thread replies or changing the subject line.",
+    input: [
+      { name: "cold_after_days", type: "int", required: false, desc: "Days with 0 opens before flagging as cold. Default 4" },
+      { name: "min_gap_days", type: "int", required: false, desc: "Minimum days between follow-ups on the same thread. Default 3" },
+      { name: "max_followups", type: "int", required: false, desc: "Max follow-ups per thread. Default 3" },
+      { name: "signal_filter", type: "string", required: false, desc: "Optional filter: hot | warm | opened | cold" },
+      { name: "limit", type: "int", required: false, desc: "Max due items to return. Default 50" },
+    ],
+    output: "total_threads_checked, total_due, counts, digest, due[], waiting_or_capped, note",
+    example: `{
+  "total_due": 5,
+  "counts": { "hot": 1, "cold": 4 },
+  "digest": "1 hot (opened 3+ times — follow up in-thread today); 4 cold (sent 4+ days ago with 0 opens — consider changing the subject line)",
+  "due": [
+    {
+      "send_id": 42,
+      "company": "Acme Corp",
+      "signal": "hot",
+      "strategy": "same_thread_reply",
+      "suggested_subject": "Re: Application for Backend Engineer at Acme",
+      "can_reply_in_thread": true,
+      "followup_number": 1
+    }
   ]
 }`,
   },

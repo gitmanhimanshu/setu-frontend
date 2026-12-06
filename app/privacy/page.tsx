@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import LegalPage, { Section, Table } from "@/components/LegalPage";
+import { buildPageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, GITHUB_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Privacy policy",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy Policy",
   description:
-    "What Setu stores, what it can and cannot see in your Google account, and how to delete your data.",
-};
+    "What Setu stores, what it can and cannot see in your Google account (send-only gmail.send scope), and how to delete your data.",
+  path: "/privacy",
+});
 
 const UPDATED = "20 July 2026";
 

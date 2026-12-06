@@ -1,5 +1,11 @@
 # Setu - Connect AI to Gmail in minutes
 
+Website: https://setu.mimanasa.online
+Sitemap: https://setu.mimanasa.online/sitemap.xml
+Docs: https://setu.mimanasa.online/docs
+Tools: https://setu.mimanasa.online/docs/tools
+Blog: https://setu.mimanasa.online/blog
+
 Setu is an AI-powered Model Context Protocol (MCP) server that lets Claude, ChatGPT, Cursor, and other AI assistants automate email outreach directly from your Gmail. It is built for everyone, supporting 3 specific roles: Job Seekers (for job applications), Recruiters (for candidate outreach), and Professionals (for client/partner outreach).
 
 ## Overview
@@ -40,6 +46,8 @@ Setu provides the following tools to the AI assistant:
 11. `get_sent_history`: Retrieves the user's send history to avoid duplicates.
 12. `get_my_stats`: Returns account statistics, send counts, and company open tracking.
 13. `get_link_activity`: Inspects real-time click and open activity for tracked links.
+14. `get_followups_due`: Groups sent threads by open engagement (`hot`, `warm`, `opened`, `cold`) and recommends same-thread replies or subject-line changes.
+15. `send_followup`: Replies inside the same Gmail thread (`threadId`, `In-Reply-To`, `References`) or starts a fresh thread for cold leads.
 
 ## Pricing
 - **Free Plan:** First 5 successful emails are free to test.

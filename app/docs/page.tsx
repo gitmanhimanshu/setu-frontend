@@ -3,13 +3,21 @@ import Link from "next/link";
 import { AlertTriangle, ArrowRight } from "lucide-react";
 import DocsLayout from "@/components/DocsLayout";
 import { CodeBlock, CopyButton } from "@/components/CodeWindow";
+import { buildPageMetadata } from "@/lib/seo";
 import { LIMITS, MCP_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Documentation",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Documentation — Connect Claude, ChatGPT, Cursor & VS Code",
   description:
-    "Connect Setu to Claude, ChatGPT, or any MCP client. One URL, one Google sign-in — no install.",
-};
+    "Connect Setu MCP to Claude, ChatGPT, Claude Code, VS Code, or Windsurf. One URL, one Google sign-in — zero local install.",
+  path: "/docs",
+  keywords: [
+    "Setu MCP documentation",
+    "Claude MCP connector",
+    "ChatGPT MCP developer mode",
+    "Gmail MCP setup",
+  ],
+});
 
 export default function Docs() {
   return (

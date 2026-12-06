@@ -2,11 +2,15 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import RolesSection from "@/components/RolesSection";
+import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Pricing",
-  description: "Start with 5 free emails. For job seekers, recruiters, and professionals — sent from your own Gmail.",
-};
+  description:
+    "Start free with Setu and send personalized outreach from your own Gmail. Upgrade to Pro ($5/month) for unlimited sends.",
+  path: "/pricing",
+  keywords: ["Setu pricing", "free AI email automation", "Gmail MCP pricing"],
+});
 
 const plans = [
   {
@@ -45,8 +49,17 @@ const plans = [
 ];
 
 export default function Pricing() {
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Pricing", path: "/pricing" },
+  ]);
+
   return (
     <main className="mx-auto max-w-6xl px-6 py-20 sm:py-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <div className="text-center max-w-3xl mx-auto">
         <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight">
           Simple, transparent pricing
