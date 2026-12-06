@@ -59,6 +59,9 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   alternates: { canonical: SITE_URL },
+  verification: {
+    google: "k4-v5fXccsaiZQ67WPoNd8aYjxqEgjcypwfM-e6MaYk",
+  },
 };
 
 /* JSON-LD describes only what's verifiable: the software and who wrote it.
