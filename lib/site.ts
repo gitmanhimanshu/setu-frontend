@@ -22,8 +22,7 @@ export const AUTHOR = {
 
 export const MIMANASA = {
   name: "Mimanasa",
-  site: "https://www.mimanasa.online/",
-  edu: "https://edu.mimanasa.online/",
+  site: "https://www.mimanasa.online/"
 };
 
 export const TAGLINE = {
