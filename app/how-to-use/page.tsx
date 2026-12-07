@@ -46,12 +46,12 @@ const PIPELINE_STEPS = [
   },
   {
     step: "02",
-    tool: "find_company_emails / scrape_careers_page",
-    title: "Extract HR & hiring emails directly",
-    badge: "Built-in Crawler",
+    tool: "find_multiple_company_emails / find_company_emails",
+    title: "Deep-crawl multiple companies until 5+ HR emails are found",
+    badge: "Min 5 Verified Target",
     description:
-      "When a job only lists a company website or careers URL, Setu crawls the careers, team, and contact pages automatically, decodes obfuscated emails, and skips walled ATS portals cleanly.",
-    tip: "Pass a company website URL even without a company name — Setu automatically inspects the page title and domain to identify it.",
+      "Crawl multiple company domains concurrently with 2-hop discovery (careers, team, contact, Cloudflare-protected emails, JSON-LD, Greenhouse/Lever/Ashby boards, sitemap.xml) and auto-loop until at least 5 MX-verified, uncontacted emails are collected.",
+    tip: "Pass `auto_discover_query='Python backend'` to `find_multiple_company_emails` so Setu keeps crawling active hiring companies in waves until it collects 5+ verified contacts in one turn.",
   },
   {
     step: "03",

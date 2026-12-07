@@ -52,6 +52,7 @@ Setu provides the following tools to the AI assistant:
 17. `find_company_emails`: Crawls a company's domain (`/careers`, `/jobs`, `/contact`, `/about`) in parallel for verified HR/hiring emails.
 18. `load_recipients_from_sheet`: Imports contacts from a public Google Sheet with MX checks and duplicate filtering.
 19. `search_jobs`: Searches free public job boards (Remotive, Arbeitnow, Remote OK, HN Who is Hiring) with TTL caching and extracts direct hiring emails & domains.
+20. `find_multiple_company_emails`: Deep-crawls multiple company domains in a loop (2-hop links, Cloudflare email decode, JSON-LD, ATS boards, sitemap.xml) until at least `min_emails` (default 5) verified uncontacted contacts are collected.
 
 ## Pricing
 - **Free Plan:** First 5 successful emails are free to test.

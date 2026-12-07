@@ -148,10 +148,10 @@ export const TOOLS: Tool[] = [
         desc: "Why you are exploring new roles and what opportunities you are looking for",
       },
       {
-        name: "extra_data",
-        type: "dict",
+        name: "extra_data_json",
+        type: "string",
         required: false,
-        desc: "Key-value JSON object of skills, preferences, or custom background notes",
+        desc: "JSON string or text note of skills, preferences, or custom background details",
       },
     ],
     output: "success, linkedin_url, github_url, reason_for_job_change, extra_data",
@@ -558,6 +558,29 @@ export const TOOLS: Tool[] = [
       "new_emails": ["founders@acme.ai"],
       "source_url": "https://news.ycombinator.com/item?id=50716612"
     }
+  ]
+}`,
+  },
+  {
+    name: "find_multiple_company_emails",
+    purpose:
+      "Deep-crawls multiple company domains concurrently in an adaptive loop until at least `min_emails` (default 5) MX-verified, uncontacted HR/hiring emails are gathered. Can auto-discover extra hiring companies from live job boards via `auto_discover_query`, decodes Cloudflare email protection & JSON-LD, and follows 2-hop career/team/ATS/sitemap links.",
+    input: [
+      { name: "companies", type: "string[]", required: false, desc: "List of company domains or URLs (e.g. ['razorpay.com', 'posthog.com'])" },
+      { name: "auto_discover_query", type: "string", required: false, desc: "Optional role keywords (e.g. 'python backend') to auto-discover extra companies until min_emails is met" },
+      { name: "min_emails", type: "int", required: false, desc: "Minimum verified uncontacted emails to collect (1-30). Default 5" },
+      { name: "max_pages_per_company", type: "int", required: false, desc: "Max deep pages per domain (1-15). Default 8" },
+      { name: "max_companies", type: "int", required: false, desc: "Max companies to crawl per run (1-20). Default 12" },
+    ],
+    output: "success, target_met, usable_emails_count, companies_crawled[], emails[], next_step_hint",
+    example: `{
+  "success": true,
+  "min_emails_target": 5,
+  "target_met": true,
+  "usable_emails_count": 7,
+  "companies_crawled_count": 4,
+  "emails": [
+    { "email": "careers@acme.ai", "company": "Acme AI", "mx_ok": true, "already_contacted": false }
   ]
 }`,
   },
