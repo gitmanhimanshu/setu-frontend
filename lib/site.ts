@@ -533,6 +533,35 @@ export const TOOLS: Tool[] = [
   ]
 }`,
   },
+  {
+    name: "search_jobs",
+    purpose:
+      "Built-in free job search across Remotive, Arbeitnow, Remote OK, and Hacker News Who is Hiring. Returns normalized openings with direct published emails (when available), company domains, apply URLs, and already_contacted flags—using TTL-cached public JSON APIs with zero external plugins.",
+    input: [
+      { name: "query", type: "string", required: false, desc: "Keywords such as 'python backend', 'react', or 'ai engineer'" },
+      { name: "location", type: "string", required: false, desc: "Optional location filter such as 'remote', 'india', or 'europe'" },
+      { name: "remote_only", type: "bool", required: false, desc: "Only return remote openings. Default false" },
+      { name: "sources", type: "string[]", required: false, desc: "Optional subset of: remotive, arbeitnow, remoteok, hn" },
+      { name: "has_email_only", type: "bool", required: false, desc: "Only return jobs that already include a published HR/founder email" },
+      { name: "limit", type: "int", required: false, desc: "Max results (1-50). Default 20" },
+    ],
+    output: "success, total_matches, returned, sources, attribution, jobs[]",
+    example: `{
+  "success": true,
+  "returned": 5,
+  "jobs": [
+    {
+      "source": "hn",
+      "company": "Acme AI",
+      "company_domain": "acme.ai",
+      "title": "Founding Backend Engineer",
+      "location": "Remote",
+      "new_emails": ["founders@acme.ai"],
+      "source_url": "https://news.ycombinator.com/item?id=50716612"
+    }
+  ]
+}`,
+  },
 ];
 
 export const FAQS: { q: string; a: string }[] = [

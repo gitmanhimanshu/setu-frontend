@@ -8,6 +8,8 @@ const columns = [
   {
     title: "Product",
     links: [
+      { href: "/how-to-use", label: "How to Use" },
+      { href: "/tutorials", label: "Tutorials" },
       { href: "/docs", label: "Documentation" },
       { href: "/docs#install", label: "Installation" },
       { href: "/docs/tools", label: "Tools" },

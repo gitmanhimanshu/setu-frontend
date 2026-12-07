@@ -51,6 +51,7 @@ Setu provides the following tools to the AI assistant:
 16. `scrape_careers_page`: Built-in free crawler for company websites, careers pages, and Greenhouse/Lever ATS boards.
 17. `find_company_emails`: Crawls a company's domain (`/careers`, `/jobs`, `/contact`, `/about`) in parallel for verified HR/hiring emails.
 18. `load_recipients_from_sheet`: Imports contacts from a public Google Sheet with MX checks and duplicate filtering.
+19. `search_jobs`: Searches free public job boards (Remotive, Arbeitnow, Remote OK, HN Who is Hiring) with TTL caching and extracts direct hiring emails & domains.
 
 ## Pricing
 - **Free Plan:** First 5 successful emails are free to test.

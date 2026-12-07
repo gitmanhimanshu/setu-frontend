@@ -12,9 +12,10 @@ import { cn } from "@/lib/cn";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/docs", label: "Docs" },
-  { href: "/docs/tools", label: "Tools" },
-  { href: "/dashboard", label: "Dashboard" },
+  { href: "/how-to-use", label: "How to Use", tourId: "how-to-use" },
+  { href: "/docs", label: "Docs", tourId: "docs" },
+  { href: "/docs/tools", label: "Tools", tourId: "tools" },
+  { href: "/dashboard", label: "Dashboard", tourId: "dashboard" },
 ];
 
 export default function Nav() {
@@ -62,8 +63,9 @@ export default function Nav() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  data-tour={link.tourId}
                   className={cn(
-                    "px-3 py-1.5 rounded-md transition-colors",
+                    "px-3 py-1.5 rounded-md transition-colors whitespace-nowrap",
                     active
                       ? "text-[var(--text-primary)] bg-[var(--surface-2)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -106,7 +108,8 @@ export default function Nav() {
 
             <Link
               href="/tutorials"
-              className="hidden sm:inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-all"
+              data-tour="tutorials"
+              className="hidden sm:inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-all whitespace-nowrap"
             >
               <Play size={12} fill="currentColor" />
               Tutorials
@@ -114,11 +117,13 @@ export default function Nav() {
 
             <Link
               href="/docs"
-              className="hidden sm:inline-block text-sm px-3.5 py-1.5 rounded-full bg-[var(--text-primary)] text-[var(--plane)] font-medium hover:opacity-90 transition-opacity"
+              data-tour="get-started"
+              className="hidden sm:inline-block text-sm px-3.5 py-1.5 rounded-full bg-[var(--text-primary)] text-[var(--plane)] font-medium hover:opacity-90 transition-opacity whitespace-nowrap"
             >
               Get started
             </Link>
             <button
+              data-tour="mobile-menu"
               onClick={() => setOpen((v) => !v)}
               className="md:hidden grid place-items-center w-8 h-8 rounded-md text-[var(--text-secondary)]"
               aria-label={open ? "Close menu" : "Open menu"}

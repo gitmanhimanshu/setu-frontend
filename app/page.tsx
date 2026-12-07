@@ -20,6 +20,7 @@ import Architecture from "@/components/Architecture";
 import Aurora from "@/components/Aurora";
 import ChatDemo from "@/components/ChatDemo";
 import FloatingVideo from "@/components/FloatingVideo";
+import OnboardingTour from "@/components/OnboardingTour";
 import Logo from "@/components/Logo";
 import { AnimatedTerminal } from "@/components/CodeWindow";
 import Faq from "@/components/Faq";
@@ -120,6 +121,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <FloatingVideo />
+      <OnboardingTour />
       {/* Hero */}
       <section className="relative isolate">
         <Aurora />
@@ -178,10 +180,18 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/docs"
+                data-tour="get-started-hero"
                 className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--text-primary)] text-[var(--plane)] font-medium hover:opacity-90 transition-opacity"
               >
                 Get started
                 <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+              <Link
+                href="/how-to-use"
+                data-tour="how-to-use-hero"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] font-medium hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] transition-all"
+              >
+                How to use
               </Link>
               <a
                 href={GITHUB_URL}
