@@ -37,7 +37,6 @@ const columns = [
 
 const external = [
   { href: MIMANASA.site, label: MIMANASA.name },
-  { href: MIMANASA.edu, label: `${MIMANASA.name} Edu` },
 ];
 
 export default function Footer() {
