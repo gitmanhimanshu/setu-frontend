@@ -476,6 +476,63 @@ export const TOOLS: Tool[] = [
   ]
 }`,
   },
+  {
+    name: "scrape_careers_page",
+    purpose:
+      "Built-in free crawler: fetches a public company website, careers page, or Greenhouse/Lever ATS board and extracts clean page text, published emails (including mailto: and obfuscated formats), MX status, already_contacted flags, and career/ATS links—without needing external scraping plugins.",
+    input: [
+      { name: "url", type: "string", required: true, desc: "Public http(s) URL of the company or careers page" },
+      { name: "max_chars", type: "int", required: false, desc: "Max characters of extracted text. Default 8000" },
+    ],
+    output: "success, url, final_url, title, description, emails[], ats_links[], career_links[], text, ats_jobs",
+    example: `{
+  "success": true,
+  "title": "Careers at Acme",
+  "emails": [
+    { "email": "careers@acme.com", "category": "hiring", "mx_ok": true, "already_contacted": false }
+  ],
+  "ats_links": [
+    { "provider": "greenhouse", "url": "https://boards.greenhouse.io/acme" }
+  ]
+}`,
+  },
+  {
+    name: "find_company_emails",
+    purpose:
+      "Built-in free email finder: crawls a company domain's homepage plus /careers, /jobs, /contact, /about, and /team pages in parallel to discover verified hiring and contact emails with exact source_url citations.",
+    input: [
+      { name: "company_domain", type: "string", required: true, desc: "Company domain or URL (e.g. 'razorpay.com')" },
+      { name: "max_pages", type: "int", required: false, desc: "Max pages to crawl on the domain. Default 6" },
+    ],
+    output: "success, domain, pages_checked[], emails[], ats_links[]",
+    example: `{
+  "success": true,
+  "domain": "acme.com",
+  "emails": [
+    { "email": "talent@acme.com", "category": "hiring", "mx_ok": true, "source_url": "https://acme.com/careers" }
+  ]
+}`,
+  },
+  {
+    name: "load_recipients_from_sheet",
+    purpose:
+      "Imports HR/recruiter contacts directly from a public Google Sheet ('Anyone with the link can view') via CSV export, maps flexible column headers, checks MX records, and marks addresses you already emailed.",
+    input: [
+      { name: "sheet_url", type: "string", required: true, desc: "Public Google Sheets URL" },
+      { name: "verify_mx", type: "bool", required: false, desc: "Check domain MX records per unique domain. Default true" },
+      { name: "limit", type: "int", required: false, desc: "Max rows to import. Default 100" },
+    ],
+    output: "success, count, new_count, already_contacted_count, recipients[]",
+    example: `{
+  "success": true,
+  "count": 15,
+  "new_count": 13,
+  "already_contacted_count": 2,
+  "recipients": [
+    { "name": "Priya", "email": "careers@acme.com", "company": "Acme", "mx_ok": true, "already_contacted": false }
+  ]
+}`,
+  },
 ];
 
 export const FAQS: { q: string; a: string }[] = [

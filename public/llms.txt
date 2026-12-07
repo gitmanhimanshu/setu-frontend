@@ -48,6 +48,9 @@ Setu provides the following tools to the AI assistant:
 13. `get_link_activity`: Inspects real-time click and open activity for tracked links.
 14. `get_followups_due`: Groups sent threads by open engagement (`hot`, `warm`, `opened`, `cold`) and recommends same-thread replies or subject-line changes.
 15. `send_followup`: Replies inside the same Gmail thread (`threadId`, `In-Reply-To`, `References`) or starts a fresh thread for cold leads.
+16. `scrape_careers_page`: Built-in free crawler for company websites, careers pages, and Greenhouse/Lever ATS boards.
+17. `find_company_emails`: Crawls a company's domain (`/careers`, `/jobs`, `/contact`, `/about`) in parallel for verified HR/hiring emails.
+18. `load_recipients_from_sheet`: Imports contacts from a public Google Sheet with MX checks and duplicate filtering.
 
 ## Pricing
 - **Free Plan:** First 5 successful emails are free to test.
