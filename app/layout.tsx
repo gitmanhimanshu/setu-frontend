@@ -3,6 +3,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import VisitTracker from "@/components/VisitTracker";
+import { getSortedBlogsData } from "@/lib/markdown";
 import { AUTHOR, SITE_URL } from "@/lib/site";
 
 const description =
@@ -123,6 +124,13 @@ const jsonLd = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const searchBlogs = getSortedBlogsData().map(({ slug, title, description, tags }) => ({
+    slug,
+    title,
+    description,
+    tags,
+  }));
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -138,6 +146,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Context" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full LLMs Context" />
       </head>
       <body className="min-h-screen antialiased">
         <a
@@ -147,7 +156,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <VisitTracker />
-        <Nav />
+        <Nav searchBlogs={searchBlogs} />
         <div id="main">{children}</div>
         <Footer />
       </body>

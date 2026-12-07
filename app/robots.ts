@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/llms.txt"],
+        allow: ["/", "/llms.txt", "/llms-full.txt"],
         // Per-user or internal routes that should not be crawled or indexed.
         disallow: ["/dashboard", "/admin", "/api/"],
       },

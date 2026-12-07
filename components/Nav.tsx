@@ -7,6 +7,7 @@ import { Menu, Play, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import VideoModal from "./VideoModal";
 import Logo from "./Logo";
+import SiteSearch, { type SearchBlogEntry } from "./SiteSearch";
 import { AUTHOR, GITHUB_URL } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
@@ -18,7 +19,7 @@ const links = [
   { href: "/dashboard", label: "Dashboard", tourId: "dashboard" },
 ];
 
-export default function Nav() {
+export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntry[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -104,6 +105,7 @@ export default function Nav() {
           </div>
 
           <div className="flex items-center gap-2">
+            <SiteSearch blogs={searchBlogs} />
             <ThemeToggle />
 
             <Link

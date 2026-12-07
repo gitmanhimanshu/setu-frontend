@@ -535,12 +535,12 @@ export const TOOLS: Tool[] = [
   {
     name: "search_jobs",
     purpose:
-      "Built-in free job search across Remotive, Arbeitnow, Remote OK, and Hacker News Who is Hiring. Returns normalized openings with direct published emails (when available), company domains, apply URLs, and already_contacted flags—using TTL-cached public JSON APIs with zero external plugins.",
+      "Built-in free job search across 8 public job boards: Remotive, Arbeitnow, Remote OK, Hacker News Who is Hiring, Jobicy, Himalayas, Working Nomads, and We Work Remotely. Returns normalized openings with direct published emails, company domains, apply URLs, and already_contacted flags using TTL-cached public JSON/RSS APIs.",
     input: [
       { name: "query", type: "string", required: false, desc: "Keywords such as 'python backend', 'react', or 'ai engineer'" },
       { name: "location", type: "string", required: false, desc: "Optional location filter such as 'remote', 'india', or 'europe'" },
       { name: "remote_only", type: "bool", required: false, desc: "Only return remote openings. Default false" },
-      { name: "sources", type: "string[]", required: false, desc: "Optional subset of: remotive, arbeitnow, remoteok, hn" },
+      { name: "sources", type: "string[]", required: false, desc: "Optional subset of: remotive, arbeitnow, remoteok, hn, jobicy, himalayas, workingnomads, weworkremotely" },
       { name: "has_email_only", type: "bool", required: false, desc: "Only return jobs that already include a published HR/founder email" },
       { name: "limit", type: "int", required: false, desc: "Max results (1-50). Default 20" },
     ],

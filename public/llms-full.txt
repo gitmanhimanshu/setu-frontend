@@ -1,0 +1,43 @@
+# Setu — Complete AI & Developer Context (`llms-full.txt`)
+
+Setu is an open-source, send-only Gmail Model Context Protocol (MCP) server (`https://api.mimanasa.online/mcp`) for **Claude, ChatGPT, Cursor, VS Code, and Google Antigravity IDE**.
+
+Website: https://setu.mimanasa.online  
+Playbook & Prompt Builder: https://setu.mimanasa.online/how-to-use  
+Live Job Explorer API (Frontend): https://setu.mimanasa.online/api/jobs?q=python  
+GitHub: https://github.com/gitmanhimanshu/Email_automation
+
+---
+
+## Security & Privacy Architecture
+
+1. **Send-Only OAuth (`gmail.send` + `openid` + `userinfo.email`):** Setu never requests `gmail.readonly`, `gmail.modify`, or `gmail.compose`. It cannot read anyone's inbox.
+2. **Stateless HTTP + Persistent OAuth Storage:** Built with FastMCP using stateless Streamable HTTP (`stateless_http=True`) and PostgreSQL-backed encrypted OAuth KV storage + deterministic JWT signing key so sessions survive restarts.
+3. **Anti-Hallucination & Deliverability Guards:**
+   - `verify_hr_emails` validates email format, rejects guessed `source_url` markers, flags personal webmail domains, and runs live DNS MX lookups.
+   - `already_contacted` prevents duplicate outreach to previously emailed contacts.
+   - Paced delays (`send_applications`) protect Gmail sender reputation.
+4. **SSRF-Safe Crawling:** Blocks `localhost`, loopback, link-local, RFC1918 private IPs, and cloud metadata endpoints across every redirect hop.
+
+---
+
+## Prompt Writing Rules for Best Results
+
+| Weak Prompt (Avoid) | High-Reply Setu Prompt (Recommended) |
+|---|---|
+| "Find some jobs and send my resume." | "Call `get_my_profile` & `list_saved_links`. Search `search_jobs(query='TypeScript Next.js', remote_only=True)` and run `find_multiple_company_emails(auto_discover_query='TypeScript Next.js', min_emails=5)`. Verify all contacts, draft tailored 100-word emails citing one stack detail per company, and show drafts for my approval before calling `send_applications`." |
+| "Email Razorpay HR." | "Use `find_company_emails('razorpay.com')` to locate verified hiring contacts, pick my backend resume via `list_saved_links`, write a 110-word note highlighting my Go/Postgres project, and ask me to approve before `send_application`." |
+| "Follow up on old emails." | "Run `get_followups_due(cold_after_days=4, min_gap_days=3)`. Group by hot/warm/cold, draft short `send_followup` same-thread replies for hot & warm leads, and let me approve first." |
+
+---
+
+## Recommended Workflows
+
+1. **First-Time Onboarding:**
+   `get_my_profile` → `set_role("job_seeker")` → `save_link(url=..., name="backend", description="Python, FastAPI, Postgres")` → `set_profile_info(city=..., experience=..., skills=...)` → `update_profile(linkedin_url=..., github_url=...)`
+2. **End-to-End Free Job Hunt (Zero Plugins):**
+   `search_jobs` (8 free boards) → `find_multiple_company_emails(min_emails=5, auto_discover_query=...)` → `verify_hr_emails` → User Approves Drafts → `send_applications`
+3. **Spreadsheet Batch Outreach:**
+   `load_recipients_from_sheet(sheet_url=..., verify_mx=True)` → Review `new_count` & `already_contacted` → User Approves Drafts → `send_applications`
+4. **Signal-Driven Follow-Up Loop:**
+   `get_link_activity` / `get_followups_due` → Draft `send_followup` (in-thread `threadId` + `In-Reply-To` + `References`) → User Approves → `send_followup`

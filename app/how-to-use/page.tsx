@@ -17,6 +17,8 @@ import {
   Zap,
 } from "lucide-react";
 import { CopyButton, CodeBlock } from "@/components/CodeWindow";
+import LiveJobSearch from "@/components/LiveJobSearch";
+import PromptBuilder from "@/components/PromptBuilder";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { LIMITS, MCP_URL, SITE_URL } from "@/lib/site";
 
@@ -196,10 +198,10 @@ export default function HowToUsePage() {
           {/* Quick Jump / Actions */}
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a
-              href="#pipeline"
+              href="#live-search"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--text-primary)] text-[var(--plane)] text-sm font-medium hover:opacity-90 transition-opacity"
             >
-              Start the 5-step flow
+              Search live jobs
               <ArrowRight size={14} />
             </a>
             <a
@@ -207,7 +209,13 @@ export default function HowToUsePage() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)] text-sm font-medium hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] transition-colors"
             >
               <Terminal size={14} className="text-[var(--accent)]" />
-              Copy-paste prompts
+              Prompt builder &amp; guide
+            </a>
+            <a
+              href="#pipeline"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)] text-sm font-medium hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] transition-colors"
+            >
+              5-step flow
             </a>
             <Link
               href="/tutorials"
@@ -223,6 +231,11 @@ export default function HowToUsePage() {
               Replay home arrow tour →
             </Link>
           </div>
+        </section>
+
+        {/* Live Job Search Widget */}
+        <section id="live-search" className="mt-14 pt-12 border-t border-[var(--border)] scroll-mt-24">
+          <LiveJobSearch />
         </section>
 
         {/* Step 0: Connect Once */}
@@ -322,21 +335,28 @@ export default function HowToUsePage() {
           </div>
         </section>
 
-        {/* Phase 3: Ready-to-Copy Prompts */}
+        {/* Phase 3: Interactive Prompt Builder + How to Write Good Prompts + Copy-Paste Master Prompts */}
         <section id="prompts" className="mt-16 pt-12 border-t border-[var(--border)] scroll-mt-24">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
             <Terminal size={13} />
-            Phase 3 — Ready-to-Copy Prompts
+            Phase 3 — How to Write Effective Prompts
           </div>
           <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
-            Paste these into Claude or ChatGPT to run fast
+            Write prompts that find 5+ verified contacts &amp; earn replies
           </h2>
           <p className="mt-3 text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-            Clear prompts trigger the exact sequence of tools automatically and ensure
-            your assistant always shows drafts for approval before sending a single email.
+            Clear prompts trigger Setu&apos;s discovery, MX verification, and resume-matching
+            pipeline automatically — and keep drafts concise (~100 words) before sending.
           </p>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-8">
+            <PromptBuilder />
+          </div>
+
+          <h3 className="mt-12 text-lg font-semibold tracking-tight">
+            Quick-Copy Prompt Recipes
+          </h3>
+          <div className="mt-4 grid gap-6 md:grid-cols-2">
             {MASTER_PROMPTS.map((item) => (
               <div
                 key={item.title}

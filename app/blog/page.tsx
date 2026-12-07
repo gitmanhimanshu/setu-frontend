@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import BlogSearchList from "@/components/BlogSearchList";
 import { getSortedBlogsData } from "@/lib/markdown";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -63,50 +64,7 @@ export default function BlogList() {
         </p>
       </div>
 
-      <div className="space-y-6">
-        {allBlogsData.length === 0 ? (
-          <p className="text-center text-[var(--text-muted)]">No blog posts found.</p>
-        ) : (
-          allBlogsData.map(({ slug, date, title, description, author, tags }) => (
-            <article
-              key={slug}
-              className="group relative flex flex-col items-start justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-8 hover:border-[var(--border-strong)] transition-all"
-            >
-              <div className="flex flex-wrap items-center gap-3 text-xs">
-                <time dateTime={date} className="text-[var(--text-muted)]">
-                  {new Date(date).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </time>
-                <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 font-medium text-[var(--accent)]">
-                  {author}
-                </span>
-                {(tags ?? []).slice(0, 3).map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-[var(--border)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-3">
-                <h2 className="text-xl sm:text-2xl font-semibold leading-snug group-hover:text-[var(--accent)] transition-colors">
-                  <Link href={`/blog/${slug}`}>
-                    <span className="absolute inset-0" />
-                    {title}
-                  </Link>
-                </h2>
-                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {description}
-                </p>
-              </div>
-            </article>
-          ))
-        )}
-      </div>
+      <BlogSearchList blogs={allBlogsData} />
     </div>
   );
 }
