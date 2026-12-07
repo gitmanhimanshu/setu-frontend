@@ -13,6 +13,7 @@ import { cn } from "@/lib/cn";
 
 const links = [
   { href: "/", label: "Home" },
+  { href: "/how-it-works", label: "See It Live", tourId: "how-it-works", live: true },
   { href: "/how-to-use", label: "How to Use", tourId: "how-to-use" },
   { href: "/docs", label: "Docs", tourId: "docs" },
   { href: "/docs/tools", label: "Tools", tourId: "tools" },
@@ -57,51 +58,61 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
           <div className="hidden md:flex items-center gap-0.5 text-sm">
             {links.map((link) => {
               const active =
-                link.href === "/docs"
-                  ? pathname === "/docs"
+                link.href === "/" || link.href === "/docs"
+                  ? pathname === link.href
                   : pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   data-tour={link.tourId}
+                  title={link.live ? "How Setu Works — Interactive Live Demo" : undefined}
                   className={cn(
-                    "px-3 py-1.5 rounded-md transition-colors whitespace-nowrap",
+                    "px-2.5 lg:px-3 py-1.5 rounded-md transition-colors whitespace-nowrap inline-flex items-center gap-1.5",
                     active
-                      ? "text-[var(--text-primary)] bg-[var(--surface-2)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      ? "text-[var(--text-primary)] bg-[var(--surface-2)] font-medium"
+                      : link.live
+                        ? "text-[var(--text-primary)] hover:bg-[var(--surface-2)] font-medium"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   )}
                 >
+                  {link.live && (
+                    <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                    </span>
+                  )}
                   {link.label}
                 </Link>
               );
             })}
 
-            <span className="mx-1.5 h-4 w-px bg-[var(--border)]" aria-hidden="true" />
+            <div className="hidden xl:flex items-center gap-1.5">
+              <span className="mx-1.5 h-4 w-px bg-[var(--border)]" aria-hidden="true" />
 
-            <span className="flex items-center gap-1.5 px-2 py-1 rounded-md text-[var(--text-muted)] text-xs whitespace-nowrap">
-              <span className="hidden lg:inline">built and maintained by</span>
-              <span className="lg:hidden">by</span>
-              <span className="font-semibold text-[var(--text-primary)]">{AUTHOR.name}</span>
-            </span>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="grid place-items-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-              aria-label="Repository GitHub"
-            >
-              <GithubMark />
-            </a>
-            <a
-              href={AUTHOR.linkedin}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="grid place-items-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-              aria-label="Author LinkedIn"
-            >
-              <LinkedInMark />
-            </a>
+              <span className="flex items-center gap-1.5 px-2 py-1 rounded-md text-[var(--text-muted)] text-xs whitespace-nowrap">
+                <span>built and maintained by</span>
+                <span className="font-semibold text-[var(--text-primary)]">{AUTHOR.name}</span>
+              </span>
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="grid place-items-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+                aria-label="Repository GitHub"
+              >
+                <GithubMark />
+              </a>
+              <a
+                href={AUTHOR.linkedin}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="grid place-items-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+                aria-label="Author LinkedIn"
+              >
+                <LinkedInMark />
+              </a>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
@@ -142,18 +153,25 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-2 rounded-md text-[var(--text-secondary)] hover:bg-[var(--surface-2)]"
+                className={cn(
+                  "flex items-center justify-between px-3 py-2 rounded-md hover:bg-[var(--surface-2)]",
+                  link.live ? "text-[var(--text-primary)] font-medium" : "text-[var(--text-secondary)]"
+                )}
               >
-                {link.label}
+                <span className="inline-flex items-center gap-2">
+                  {link.live && (
+                    <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                    </span>
+                  )}
+                  {link.label}
+                </span>
+                {link.live && (
+                  <span className="text-[11px] font-mono text-[var(--text-muted)]">How it works</span>
+                )}
               </Link>
             ))}
-            <Link
-              href="/how-it-works"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-2 px-3 py-2 rounded-md text-[var(--accent)] font-medium hover:bg-[var(--surface-2)] text-left"
-            >
-              How it Works (Live Demo)
-            </Link>
             <Link
               href="/tutorials"
               onClick={() => setOpen(false)}
