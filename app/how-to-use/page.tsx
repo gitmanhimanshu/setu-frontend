@@ -502,7 +502,7 @@ export default function HowToUsePage() {
                   </p>
                 </div>
                 <div className="mt-auto px-5 pb-5">
-                  <pre className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3.5 text-xs font-mono leading-relaxed whitespace-pre-wrap text-[var(--text-primary)]">
+                  <pre className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3.5 text-xs font-mono leading-relaxed whitespace-pre-wrap break-words text-[var(--text-primary)]">
                     {item.prompt}
                   </pre>
                 </div>

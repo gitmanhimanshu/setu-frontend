@@ -206,7 +206,7 @@ Filter out invalid MX domains and anyone marked \`already_contacted\`, take up t
         </label>
 
         {/* Output Prompt */}
-        <pre className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4 text-xs font-mono leading-relaxed whitespace-pre-wrap text-[var(--text-primary)]">
+        <pre className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4 text-xs font-mono leading-relaxed whitespace-pre-wrap break-words text-[var(--text-primary)]">
           {generatedPrompt}
         </pre>
       </div>

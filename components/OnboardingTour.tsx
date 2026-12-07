@@ -216,11 +216,11 @@ export default function OnboardingTour() {
     <>
       {/* Subtle floating pills (bottom-left so they never overlap FloatingVideo on bottom-right) */}
       {!open && (
-        <div className="fixed bottom-4 left-4 z-40 flex flex-wrap items-center gap-2">
+        <div className="fixed bottom-3 left-3 sm:bottom-4 sm:left-4 z-40 flex items-center gap-2 max-w-[calc(100vw-1.5rem)]">
           <button
             type="button"
             onClick={startTour}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur-md text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-[var(--shadow-md)] transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur-md text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-[var(--shadow-md)] transition-all whitespace-nowrap"
             title="Replay quick guided tour"
           >
             <Compass size={13} className="text-[var(--accent)]" />
@@ -228,8 +228,8 @@ export default function OnboardingTour() {
           </button>
           <Link
             href="/how-it-works"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--accent)]/40 bg-[var(--surface)]/95 backdrop-blur-md text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/10 shadow-[var(--shadow-md)] transition-all"
-            title="See live autopilot apply demo & detailed architecture"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--accent)]/40 bg-[var(--surface)]/95 backdrop-blur-md text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/10 shadow-[var(--shadow-md)] transition-all whitespace-nowrap"
+            title="See live autopilot apply demo & interactive walkthrough"
           >
             <Zap size={13} className="text-[var(--accent)]" />
             How it works

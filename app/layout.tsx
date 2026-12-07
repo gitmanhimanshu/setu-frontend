@@ -4,15 +4,15 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import VisitTracker from "@/components/VisitTracker";
 import { getSortedBlogsData } from "@/lib/markdown";
-import { AUTHOR, SITE_URL } from "@/lib/site";
+import { AUTHOR, GITHUB_URL, LIMITS, MCP_URL, SITE_URL, TOOLS } from "@/lib/site";
 
 const description =
-  "Setu is an AI-powered Model Context Protocol (MCP) server that lets Claude, ChatGPT, and Cursor automate email outreach and follow-ups directly from your Gmail. Built for job seekers, recruiters, and professionals. 100% secure, send-only access.";
+  "Setu is a 100% open-source Gmail MCP server for Claude, ChatGPT, Cursor, VS Code, and Google Antigravity IDE. Includes built-in job search across 8 free boards, 2-hop deep company email crawling (min 5 verified HR contacts), MX verification, Google Sheets CSV import, resume open tracking, and same-thread Gmail follow-ups — send-only OAuth (gmail.send), never reads your inbox.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Setu — Automate Email Outreach with AI via Gmail MCP",
+    default: "Setu — Open-Source Gmail MCP Server, Job Search & Deep HR Crawler",
     template: "%s | Setu AI Assistant",
   },
   description,
@@ -20,43 +20,43 @@ export const metadata: Metadata = {
   creator: AUTHOR.name,
   publisher: AUTHOR.name,
   authors: [{ name: AUTHOR.name, url: AUTHOR.github }],
+  category: "Developer Tools & AI Career Automation",
   keywords: [
+    "Setu Gmail MCP",
     "AI email outreach sender",
-    "Automate job search with AI",
-    "Automate recruiting with AI",
-    "Automate email follow-ups",
-    "AI follow-up sender",
-    "Send emails with Claude",
+    "Built-in job search MCP",
+    "Deep company HR email crawler",
     "Claude MCP for Gmail",
     "ChatGPT MCP email sender",
-    "AI Career Assistant",
-    "Model Context Protocol",
-    "MCP server",
-    "Gmail API AI automation",
+    "Google Antigravity IDE MCP Gmail",
     "Cursor AI Gmail connector",
-    "Automated outreach sender",
-    "Automate job applications on LinkedIn",
-    "Naukri automated job apply tool",
-    "LinkedIn email extractor AI",
-    "Open source AI email sender",
-    "Send cold emails with ChatGPT",
-    "Firecrawl AI web scraping jobs",
-    "AI resume tailored applications",
-    "AI job seeker tools 2026",
-    "Free AI cold email generator",
-    "Automate LinkedIn jobs AI",
+    "VS Code MCP email server",
+    "Remotive Arbeitnow RemoteOK Hacker News job search AI",
+    "Greenhouse Lever Ashby Workable careers scraper",
+    "Automate email follow-ups same thread",
+    "MX record HR email verification",
+    "Google Sheets to Gmail AI outreach",
+    "Send-only Gmail OAuth gmail.send privacy",
+    "Open source AI cold email generator",
+    "Resume link open tracker without spy pixels",
+    "Prompt builder for AI job applications",
+    "Model Context Protocol Gmail server",
+    "Firecrawl Exa Parallel LinkedIn Naukri Gmail MCP",
   ],
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: "Setu",
-    title: "Setu — Automate Email Outreach with AI via Gmail MCP",
+    title: "Setu — Open-Source Gmail MCP Server, Job Search & Deep HR Crawler",
     description,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Setu — Automate Email Outreach with AI via Gmail MCP",
+    title: "Setu — Open-Source Gmail MCP Server, Job Search & Deep HR Crawler",
     description,
   },
   robots: {
@@ -75,8 +75,38 @@ export const metadata: Metadata = {
   },
 };
 
-/* JSON-LD describes only what's verifiable: the organization, site, software, and author.
-   No invented ratings or review counts. */
+const CORE_CAPABILITIES = [
+  "Send-only Gmail OAuth 2.1 (gmail.send scope only, zero inbox reading)",
+  "Built-in free job search across 8 public sources: Remotive, Arbeitnow, Remote OK, Hacker News Who is Hiring, Jobicy, Himalayas, Working Nomads, and We Work Remotely",
+  "Multi-company 2-hop deep web crawler (find_multiple_company_emails) looping until at least 5 MX-verified, uncontacted HR/hiring emails are gathered",
+  "Automatic company-name-to-domain resolution via Clearbit Suggest, GitHub Public Orgs, and DuckDuckGo",
+  "Obfuscated email extraction: Cloudflare data-cfemail XOR decode, data-user/data-domain, Base64 atob(), JSON-LD, Next.js RSC scripts, and SPA JS bundles",
+  "Built-in ATS board & job feed extraction: Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, and BreezyHR",
+  "Live DNS MX verification and duplicate send prevention (already_contacted)",
+  "Role-specific resume management with public reachability checks and automated PDF attachment",
+  `Paced single and batch Gmail delivery (up to ${LIMITS.perBatch} per batch, ${LIMITS.perDay}/day free tier) with approval gates or autopilot`,
+  "Privacy-friendly link-open tracking (hot, warm, opened, cold) without spy pixels and bot-prefetch filtering",
+  "Same-thread Gmail follow-ups using threadId, In-Reply-To, and References headers (get_followups_due + send_followup)",
+  "Public Google Sheets CSV recipient import (load_recipients_from_sheet) with MX & duplicate checks",
+  "Compatible with Claude, ChatGPT, Claude Code, Cursor, VS Code, Windsurf, and Google Antigravity IDE via stateless Streamable HTTP MCP",
+  "Interactive frontend Live Job Explorer (/api/jobs), Custom Prompt Builder (/how-to-use), Live Autopilot Demo (/how-it-works), and Global Search",
+];
+
+const SITE_SECTIONS = [
+  { name: "Home", url: `${SITE_URL}/` },
+  { name: "How it Works (Live Autopilot Demo)", url: `${SITE_URL}/how-it-works` },
+  { name: "How to Use (Playbook & Prompt Builder)", url: `${SITE_URL}/how-to-use` },
+  { name: "Live Frontend Job Search", url: `${SITE_URL}/how-to-use#live-search` },
+  { name: "Video Tutorials", url: `${SITE_URL}/tutorials` },
+  { name: "Documentation", url: `${SITE_URL}/docs` },
+  { name: "MCP Tools Reference", url: `${SITE_URL}/docs/tools` },
+  { name: "API Reference", url: `${SITE_URL}/docs/api` },
+  { name: "Blog & Outreach Guides", url: `${SITE_URL}/blog` },
+  { name: "Pricing", url: `${SITE_URL}/pricing` },
+];
+
+/* JSON-LD exposes Setu's verifiable organization, site search, navigation sections,
+   all 21 MCP tools, and built-in crawling/search capabilities cleanly for search and AI crawlers. */
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -87,31 +117,54 @@ const jsonLd = {
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
+        url: `${SITE_URL}/icon.png`,
       },
-      sameAs: [AUTHOR.github, "https://github.com/gitmanhimanshu/Email_automation"],
+      sameAs: [AUTHOR.github, GITHUB_URL],
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: "Setu",
       url: SITE_URL,
+      description,
       publisher: { "@id": `${SITE_URL}/#organization` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${SITE_URL}/how-to-use?q={search_term_string}#live-search`,
+        },
+        "query-input": "required name=search_term_string",
+      },
+      hasPart: SITE_SECTIONS.map((sec) => ({
+        "@type": "WebPage",
+        name: sec.name,
+        url: sec.url,
+      })),
     },
     {
       "@type": "SoftwareApplication",
       "@id": `${SITE_URL}/#software`,
-      name: "Setu",
+      name: "Setu Gmail MCP Server",
       applicationCategory: "DeveloperApplication",
+      applicationSubCategory: "Model Context Protocol (MCP) Server",
       operatingSystem: "Any",
+      isAccessibleForFree: true,
       description,
       url: SITE_URL,
+      installUrl: MCP_URL,
+      softwareHelp: {
+        "@type": "CreativeWork",
+        url: `${SITE_URL}/how-to-use`,
+      },
       screenshot: `${SITE_URL}/opengraph-image`,
+      featureList: CORE_CAPABILITIES,
+      keywords: TOOLS.map((t) => t.name).join(", "),
       offers: {
         "@type": "Offer",
         price: "0",
         priceCurrency: "USD",
-        description: "Free tier available; Pro plan $5/month",
+        description: `Free up to ${LIMITS.perDay} emails/day & 100% open-source self-hostable; Pro plan $5/month for unlimited sends`,
       },
       author: {
         "@type": "Person",
@@ -147,6 +200,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Context" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full LLMs Context" />
+        <link rel="sitemap" type="application/xml" href="/sitemap.xml" title="Sitemap" />
       </head>
       <body className="min-h-screen antialiased">
         <a

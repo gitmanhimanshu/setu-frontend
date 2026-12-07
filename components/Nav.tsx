@@ -45,7 +45,7 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
         🎉 Setu is now 100% Open-Source! <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:opacity-80 transition-opacity font-semibold ml-1">Star us on GitHub</a>
       </div>
       <div className="glass border-b border-[var(--border)]">
-        <nav className="mx-auto max-w-6xl px-6 h-14 flex items-center justify-between gap-4">
+        <nav className="mx-auto max-w-6xl px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
           <Link
             href="/"
             className="flex items-center gap-2 font-semibold tracking-tight shrink-0"
@@ -147,6 +147,13 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/how-it-works"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 px-3 py-2 rounded-md text-[var(--accent)] font-medium hover:bg-[var(--surface-2)] text-left"
+            >
+              How it Works (Live Demo)
+            </Link>
             <Link
               href="/tutorials"
               onClick={() => setOpen(false)}

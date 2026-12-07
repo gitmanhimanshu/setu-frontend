@@ -57,7 +57,13 @@ export default function LiveJobSearch() {
   );
 
   useEffect(() => {
-    runSearch("engineer");
+    const urlQ =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("q")?.trim()
+        : undefined;
+    const initialQ = urlQ || "engineer";
+    if (urlQ) setQuery(urlQ);
+    runSearch(initialQ);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

@@ -36,8 +36,8 @@ export default function FloatingVideo() {
     <div 
       className={`fixed z-50 transition-all duration-300 ease-in-out shadow-2xl rounded-xl overflow-hidden border border-[var(--border-strong)] bg-[var(--surface)] flex flex-col
         ${isExpanded 
-          ? "bottom-4 right-4 w-[calc(100vw-2rem)] sm:w-[500px] md:w-[600px] lg:w-[700px] max-h-[85vh]" 
-          : "bottom-4 right-4 w-72 sm:w-80 md:w-96 max-h-[60vh]"
+          ? "bottom-14 sm:bottom-4 right-3 sm:right-4 w-[calc(100vw-1.5rem)] sm:w-[500px] md:w-[600px] lg:w-[700px] max-h-[75vh] sm:max-h-[85vh]" 
+          : "bottom-14 sm:bottom-4 right-3 sm:right-4 w-60 sm:w-80 md:w-96 max-h-[55vh] sm:max-h-[60vh]"
         }
       `}
       onMouseEnter={trackPlay} // Fallback: if they hover the floating video, it implies they are interacting with it
