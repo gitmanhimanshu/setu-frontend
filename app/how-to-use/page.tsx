@@ -7,16 +7,18 @@ import {
   CheckCircle2,
   Compass,
   FileCheck2,
+  FolderCheck,
   Globe,
   MailCheck,
   Play,
   Reply,
+  Search,
   ShieldCheck,
   Sparkles,
   Terminal,
   Zap,
 } from "lucide-react";
-import { CopyButton, CodeBlock } from "@/components/CodeWindow";
+import { CopyButton } from "@/components/CodeWindow";
 import LiveJobSearch from "@/components/LiveJobSearch";
 import PromptBuilder from "@/components/PromptBuilder";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -25,7 +27,7 @@ import { LIMITS, MCP_URL, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = buildPageMetadata({
   title: "How to Use Setu Efficiently — Complete AI Job Outreach Playbook",
   description:
-    "Step-by-step guide to using Setu MCP efficiently: save role-specific resumes once, discover live jobs across 4 free boards, extract verified HR emails automatically, send paced Gmail applications, and follow up on resume opens.",
+    "Clear step-by-step guide to using Setu MCP efficiently: connect once in 60 seconds, save role-specific resumes, search 8 free job boards, deep-crawl 5+ verified HR emails, send paced Gmail applications, and follow up in the same thread.",
   path: "/how-to-use",
   keywords: [
     "How to use Setu MCP",
@@ -36,115 +38,145 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
+const JOURNEY_OVERVIEW = [
+  {
+    num: "1",
+    label: "Connect Once",
+    href: "#step-1-connect",
+    summary: "Paste 1 MCP URL & sign in with Gmail (send-only)",
+  },
+  {
+    num: "2",
+    label: "Save Resume",
+    href: "#step-2-resume",
+    summary: "Store public Google Drive links per role once",
+  },
+  {
+    num: "3",
+    label: "Search & Crawl",
+    href: "#step-3-pipeline",
+    summary: "Find 8-board jobs & 5+ verified HR emails automatically",
+  },
+  {
+    num: "4",
+    label: "Prompt & Send",
+    href: "#prompts",
+    summary: "Use the Prompt Builder, approve drafts & follow up",
+  },
+];
+
 const PIPELINE_STEPS = [
   {
     step: "01",
     tool: "search_jobs",
-    title: "Find live openings across 4 free boards",
+    title: "Search open roles across 8 free job boards",
     badge: "Zero External Plugins",
     description:
-      "Query Remotive, Arbeitnow, Remote OK, and Hacker News (Who is Hiring) in a single call. Filter by role, location, remote status, or direct contact emails (has_email_only=True).",
-    tip: "Start with has_email_only=True to get listings where founders or hiring managers posted a direct email address.",
+      "In a single prompt, Setu scans Remotive, Arbeitnow, Remote OK, Hacker News (Who is Hiring), Jobicy, Himalayas, Working Nomads, and We Work Remotely — returning structured jobs with direct HR/founder emails whenever published.",
+    tip: "Ask for `has_email_only=True` if you want postings where hiring managers already listed their direct email.",
   },
   {
     step: "02",
     tool: "find_multiple_company_emails / find_company_emails",
-    title: "Deep-crawl multiple companies until 5+ HR emails are found",
+    title: "Deep-crawl multiple companies until 5+ HR emails are ready",
     badge: "Min 5 Verified Target",
     description:
-      "Crawl multiple company domains concurrently with 2-hop discovery (careers, team, contact, Cloudflare-protected emails, JSON-LD, Greenhouse/Lever/Ashby boards, sitemap.xml) and auto-loop until at least 5 MX-verified, uncontacted emails are collected.",
-    tip: "Pass `auto_discover_query='Python backend'` to `find_multiple_company_emails` so Setu keeps crawling active hiring companies in waves until it collects 5+ verified contacts in one turn.",
+      "When jobs only list a company name or website, Setu deep-crawls `/careers`, `/team`, `/contact`, subdomains, JavaScript bundles, sitemaps, GitHub Orgs, and 7 ATS platforms (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, BreezyHR) — looping automatically until at least 5 verified new emails are found.",
+    tip: "Pass `auto_discover_query='Python backend'` so Setu never stops at 1–2 emails.",
   },
   {
     step: "03",
     tool: "verify_hr_emails",
-    title: "Verify MX records & prevent duplicates",
-    badge: "Deliverability Guard",
+    title: "Verify mail servers & block duplicate emails",
+    badge: "Bounce Protection",
     description:
-      "Checks domain MX records to catch hallucinated addresses before sending, and cross-checks every address against your send history (already_contacted) so you never double-email a recruiter.",
-    tip: "Never skip verification on guessed addresses — one bounce hurts your Gmail sender reputation.",
+      "Every address is checked against live DNS MX records (catching dead domains or AI guesses) and filtered against your send history (`already_contacted`) so you never email the same recruiter twice.",
+    tip: "Never send to unverified addresses — bounces hurt your Gmail inbox placement.",
   },
   {
     step: "04",
     tool: "send_application / send_applications",
-    title: "Review tailored drafts & send with pacing",
-    badge: `${LIMITS.perBatch}/batch • ${LIMITS.perDay}/day`,
+    title: "Approve tailored drafts & send from your Gmail",
+    badge: `Max ${LIMITS.perBatch}/batch • ${LIMITS.perDay}/day`,
     description:
-      "Setu generates a job-specific email draft matched to your saved resume slot, waits for your explicit approval, then dispatches through your own Gmail with a natural 10s delay between sends.",
-    tip: "Attach role-specific resumes (Backend, Frontend, General) via save_resumes so Setu picks the closest resume per JD.",
+      "Your AI drafts personalized ~100-word emails using the matching resume slot (`backend`, `frontend`, `general`). You preview and approve first (or enable autopilot), then Setu sends directly from your Gmail with paced delays.",
+    tip: "Attach role-tuned resumes in Step 2 so every job gets the closest matching PDF.",
   },
   {
     step: "05",
     tool: "get_followups_due → send_followup",
-    title: "Send smart same-thread follow-ups",
-    badge: "3–5x Higher Replies",
+    title: "Follow up inside the exact same Gmail thread",
+    badge: "Higher Reply Rate",
     description:
-      "Check who is due for a follow-up and reply inside the original Gmail thread (using threadId, In-Reply-To, and References headers) instead of starting a cold new email.",
-    tip: "Pair this with the Dashboard resume-open signal: 2+ opens means follow up today while you're top of mind.",
+      "Setu tracks resume-link opens (`hot`, `warm`, `cold`) without spy pixels and replies inside the original Gmail thread (`threadId` + `In-Reply-To`), keeping your initial pitch directly below your follow-up.",
+    tip: "Check Dashboard opens: 2+ opens today = follow up right away in the same thread.",
   },
 ];
 
 const MASTER_PROMPTS = [
   {
-    title: "1. One-Time Setup (Run once per account)",
-    tag: "Setup",
-    summary: "Save your contact details and role-tuned resume links so every future application reuses them automatically.",
-    prompt: `Save my sender profile:
-Name: [Your Full Name]
-Phone: [+91-XXXXXXXXXX]
-Portfolio: [https://yourportfolio.com]
-GitHub: [https://github.com/yourusername]
+    step: "Prompt A",
+    title: "One-Time Profile & Resume Setup",
+    tag: "Run Once",
+    summary: "Saves your links and details so you never have to re-paste them in future chats.",
+    prompt: `Call get_my_profile, set my role to job_seeker, and save my profile info:
+City: [Your City], Experience: [X years], Notice Period: [30 days], Skills: [Python, TypeScript, Next.js]
+LinkedIn: [https://linkedin.com/in/...]
+GitHub: [https://github.com/...]
 
-And save these resumes:
-- backend: [Public Google Drive PDF link] — "Node.js, Python, distributed systems, PostgreSQL"
-- frontend: [Public Google Drive PDF link] — "React, Next.js, TypeScript, Tailwind CSS"
+Save these named resumes:
+- backend: [Public Google Drive PDF link] — "Python, FastAPI, PostgreSQL, Redis"
+- frontend: [Public Google Drive PDF link] — "React, Next.js, TypeScript, Tailwind"
 - general: [Public Google Drive PDF link] — "Full-stack software engineering"`,
   },
   {
-    title: "2. Zero-Plugin Job Hunt & Outreach",
-    tag: "Daily Workflow",
-    summary: "Search live openings, auto-crawl missing HR emails, verify them, and prepare drafts for approval.",
-    prompt: `Use search_jobs to find up to 15 remote backend or full-stack roles matching "TypeScript" or "Python".
-For jobs without a direct email, use find_company_emails on their company URL to discover HR/careers contacts.
-Run verify_hr_emails on all new contacts, skip anyone already contacted, pick my matching resume, and show me tailored drafts before sending anything.`,
+    step: "Prompt B",
+    title: "Auto Job Hunt + Crawl 5+ HR Emails",
+    tag: "Daily Outreach",
+    summary: "Finds live openings across 8 boards, deep-crawls missing HR emails, verifies MX, and drafts pitches.",
+    prompt: `Call get_my_profile and list_saved_links.
+Search remote Python/TypeScript openings using search_jobs, then run find_multiple_company_emails(auto_discover_query="Python TypeScript", min_emails=5) until we have at least 5 MX-verified, uncontacted HR emails.
+Match my closest resume per role, write crisp 100-word emails citing 1 stack detail from their posting, and show drafts with company & source_url before sending.`,
   },
   {
-    title: "3. Fast Apply from Screenshot or Job Link",
-    tag: "1-Click Apply",
-    summary: "Found a hiring post on LinkedIn, X, or Naukri? Paste the link or drop a screenshot.",
-    prompt: `Here is a job post [paste URL or attach screenshot].
-Extract the company name, role, requirements, and recruiter email (or crawl their careers page if only the site is visible).
-Match my best saved resume, show me a crisp 120-word personalized draft first, and send via Setu once I approve.`,
+    step: "Prompt C",
+    title: "Quick Apply from Screenshot or Job Link",
+    tag: "Single Role",
+    summary: "Drop a LinkedIn/X/Naukri screenshot or company URL and apply cleanly in 30 seconds.",
+    prompt: `Here is the job post: [paste URL or attach screenshot].
+Extract company name, role, and recruiter email (or crawl their domain with find_company_emails).
+Run verify_hr_emails, select my best matching saved resume, draft a ~110-word tailored email, and wait for my approval before send_application.`,
   },
   {
-    title: "4. Google Sheets Bulk Batch + Same-Thread Follow-ups",
-    tag: "Scale & Follow-up",
-    summary: "Load clean leads from a public Google Sheet, or follow up on pending applications in the exact same Gmail thread.",
-    prompt: `Check get_followups_due for applications sent 4+ days ago without a reply, and draft short same-thread follow-ups (send_followup).
-Also load contacts from my Google Sheet [Public Sheet URL], filter out already_contacted emails, and prepare a batch of 8 verified drafts for my review.`,
+    step: "Prompt D",
+    title: "Google Sheets Batch + Same-Thread Follow-Ups",
+    tag: "Sheets & Follow-up",
+    summary: "Load clean leads from a public Google Sheet or send smart thread replies for pending apps.",
+    prompt: `First check get_followups_due and draft ~70-word same-thread follow-ups (send_followup) for hot/warm applications opened 2+ times.
+Next, import leads from my Google Sheet [Public Sheet URL] via load_recipients_from_sheet(verify_mx=true), filter out already_contacted emails, and show me up to 8 drafts for review before send_applications.`,
   },
 ];
 
 const EFFICIENCY_RULES = [
   {
     icon: FileCheck2,
-    title: "Set Google Drive resumes to Public Viewer",
-    body: 'Before saving a resume link, set Drive sharing to "Anyone with the link → Viewer". Setu checks reachability first and rejects locked PDFs so recruiters never hit an access request.',
+    title: "1. Set Google Drive Resumes to 'Anyone with link'",
+    body: "Locked Drive PDFs get rejected automatically so recruiters never hit a permission wall. Make sure link sharing is public Viewer, or upload PDFs directly in Dashboard.",
   },
   {
     icon: ShieldCheck,
-    title: "Always verify before dispatching batches",
-    body: "Use verify_hr_emails after crawling or pasting HR emails. MX checks + duplicate history filtering keep bounce rates near zero and protect your Gmail deliverability.",
+    title: "2. Always Verify Before Sending Batches",
+    body: "Never let an AI guess addresses like hr@company.com from memory. Always run find_company_emails + verify_hr_emails so dead domains don't bounce and hurt Gmail deliverability.",
   },
   {
     icon: Sparkles,
-    title: "Keep emails short, specific & JD-matched",
-    body: "Ask your AI for 90–140 words referencing 1–2 exact stack items from the job description. Short, relevant messages outperform 400-word generic cover letters.",
+    title: "3. Keep Pitches Short (90–120 Words)",
+    body: "Recruiters scan on phones. Reference 1 concrete tech match from their job post + 1 measurable project win + your resume link. Skip long generic paragraphs.",
   },
   {
     icon: Reply,
-    title: "Follow up on resume-open signals",
-    body: `Check your Dashboard daily. If a recruiter opened your tracked resume link 2+ times, reply right away via send_followup. If unopened after 5 days, try another verified team contact.`,
+    title: "4. Follow Up Using Real Open Signals",
+    body: "Check your Dashboard: 2+ opens means someone is reviewing or forwarding your resume — send a short same-thread bump immediately. 0 opens after 4–5 days means try another contact.",
   },
 ];
 
@@ -159,7 +191,7 @@ export default function HowToUsePage() {
     "@type": "HowTo",
     name: "How to Use Setu MCP Efficiently for Automated Job Outreach",
     description:
-      "Connect Setu MCP to Claude, ChatGPT, or Cursor, save role-specific resumes, discover jobs across free boards, verify HR emails, send paced Gmail applications, and follow up in the same thread.",
+      "Connect Setu MCP to Claude, ChatGPT, Cursor, or Antigravity, save role-specific resumes, discover jobs across 8 free boards, deep-crawl 5+ verified HR emails, send paced Gmail applications, and follow up in the same thread.",
     step: PIPELINE_STEPS.map((item, idx) => ({
       "@type": "HowToStep",
       position: idx + 1,
@@ -180,49 +212,34 @@ export default function HowToUsePage() {
         <section className="max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--text-secondary)]">
             <Compass size={13} className="text-[var(--accent)]" />
-            Complete Efficiency Playbook
+            Step-by-Step Playbook
           </div>
 
           <h1 className="mt-5 text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">
             How to use Setu{" "}
-            <span className="text-[var(--accent)]">efficiently.</span>
+            <span className="text-[var(--accent)]">from start to finish.</span>
           </h1>
 
           <p className="mt-4 text-lg text-[var(--text-secondary)] leading-relaxed">
-            Go from zero to automated, high-reply job outreach in under 5 minutes.
-            Search live openings, extract verified HR emails with zero external plugins,
-            send personalized applications directly from your Gmail, and follow up inside
-            the exact same thread.
+            Follow these <strong>4 clear steps in order</strong>. Setu connects directly inside
+            Claude, ChatGPT, Cursor, VS Code, or Antigravity — using your own Gmail (send-only)
+            with built-in job search and deep HR email crawling.
           </p>
 
-          {/* Quick Jump / Actions */}
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a
-              href="#live-search"
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link
+              href="/how-it-works"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--text-primary)] text-[var(--plane)] text-sm font-medium hover:opacity-90 transition-opacity"
             >
-              Search live jobs
-              <ArrowRight size={14} />
-            </a>
-            <a
-              href="#prompts"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)] text-sm font-medium hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] transition-colors"
-            >
-              <Terminal size={14} className="text-[var(--accent)]" />
-              Prompt builder &amp; guide
-            </a>
-            <a
-              href="#pipeline"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)] text-sm font-medium hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] transition-colors"
-            >
-              5-step flow
-            </a>
+              <Zap size={14} />
+              Watch live autopilot demo
+            </Link>
             <Link
               href="/tutorials"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)] text-sm font-medium hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)] text-sm font-medium hover:border-[var(--border-strong)] transition-colors"
             >
               <Play size={13} fill="currentColor" />
-              Watch video tutorials
+              Video tutorials
             </Link>
             <Link
               href="/?tour=1"
@@ -233,120 +250,225 @@ export default function HowToUsePage() {
           </div>
         </section>
 
-        {/* Live Job Search Widget */}
-        <section id="live-search" className="mt-14 pt-12 border-t border-[var(--border)] scroll-mt-24">
-          <LiveJobSearch />
+        {/* 4-Step Visual Journey Map (Everything neatly aligned!) */}
+        <section className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
+          {JOURNEY_OVERVIEW.map((item) => (
+            <a
+              key={item.num}
+              href={item.href}
+              className="group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--accent)] transition-colors"
+            >
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--accent)]/12 text-[var(--accent)] text-xs font-bold font-mono">
+                  0{item.num}
+                </span>
+                <ArrowRight
+                  size={13}
+                  className="text-[var(--text-muted)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 transition-all"
+                />
+              </div>
+              <div className="mt-3">
+                <p className="font-semibold text-sm text-[var(--text-primary)]">{item.label}</p>
+                <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
+                  {item.summary}
+                </p>
+              </div>
+            </a>
+          ))}
         </section>
 
-        {/* Step 0: Connect Once */}
-        <section className="mt-14 pt-12 border-t border-[var(--border)]">
+        {/* STEP 1: Connect Once */}
+        <section
+          id="step-1-connect"
+          className="mt-16 pt-12 border-t border-[var(--border)] scroll-mt-24"
+        >
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
             <Zap size={13} />
-            Phase 1 — Connect Once (60 seconds)
+            Step 1 of 4 — Connect Once (60 seconds)
           </div>
           <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
-            Add Setu&apos;s hosted MCP URL &amp; grant send-only Gmail access
+            Paste one MCP URL into your AI assistant &amp; sign in with Google
           </h2>
           <p className="mt-3 text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-            No local Python install or API keys needed. Paste the connector URL below into
-            your AI client and complete the Google OAuth popup (uses <code className="px-1.5 py-0.5 rounded bg-[var(--code-bg)] text-xs font-mono">gmail.send</code> only — Setu can never read your inbox).
+            There is nothing to install locally. Copy the connector URL below, add it in your
+            AI app, and authorize <code className="px-1.5 py-0.5 rounded bg-[var(--code-bg)] text-xs font-mono">gmail.send</code> (send-only access — Setu can never read your inbox).
           </p>
 
-          <div className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)]">
+          {/* Connector URL Box */}
+          <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)]">
             <div className="flex items-center justify-between gap-3 mb-2">
-              <span className="text-xs font-medium text-[var(--text-muted)]">
-                Hosted Setu MCP Connector URL
+              <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wide">
+                Setu Hosted MCP Connector URL
               </span>
               <CopyButton value={MCP_URL} label="Copy URL" />
             </div>
-            <code className="block font-mono text-sm text-[var(--text-primary)] break-all">
+            <code className="block font-mono text-sm text-[var(--text-primary)] break-all bg-[var(--surface-2)] rounded-xl px-3.5 py-2.5 border border-[var(--border)]">
               {MCP_URL}
             </code>
 
-            <div className="mt-5 grid gap-4 sm:grid-cols-3 text-sm">
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/60 p-4">
-                <p className="font-semibold">Claude (Web / Desktop)</p>
-                <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
-                  Settings → Connectors → Add custom connector → paste URL → Connect &amp; sign in with Google.
-                </p>
+            {/* Aligned 2x2 Client Grid */}
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 items-stretch">
+              <div className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--plane)] p-4">
+                <div>
+                  <p className="font-semibold text-sm">Claude (Web &amp; Desktop)</p>
+                  <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                    Open <strong>Settings → Connectors → Add custom connector</strong>, paste the URL above, click <strong>Connect</strong>, and sign in with Google.
+                  </p>
+                </div>
               </div>
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/60 p-4">
-                <p className="font-semibold">ChatGPT (Developer Mode)</p>
-                <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
-                  Settings → Connectors → Advanced → Developer mode → Create → Auth: OAuth → Google login.
-                </p>
+
+              <div className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--plane)] p-4">
+                <div>
+                  <p className="font-semibold text-sm">ChatGPT (Plus / Pro)</p>
+                  <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                    Enable <strong>Settings → Connectors → Advanced → Developer mode</strong>, click <strong>Create</strong>, paste the URL, set auth to <strong>OAuth</strong>, and sign in.
+                  </p>
+                </div>
               </div>
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/60 p-4">
-                <p className="font-semibold">Claude Code / Cursor / VS Code</p>
-                <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
-                  Run <code className="font-mono text-[11px]">claude mcp add --transport http setu {MCP_URL}</code> or add to <code className="font-mono text-[11px]">mcp.json</code>.
-                </p>
+
+              <div className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--plane)] p-4">
+                <div>
+                  <p className="font-semibold text-sm">Google Antigravity IDE / Cursor / VS Code</p>
+                  <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                    Add remote HTTP MCP endpoint <code className="font-mono text-[11px] break-all">{MCP_URL}</code> in your MCP config and complete the OAuth popup.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--plane)] p-4">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-semibold text-sm">Claude Code (CLI)</p>
+                    <CopyButton
+                      value={`claude mcp add --transport http setu ${MCP_URL}`}
+                      label="Copy"
+                    />
+                  </div>
+                  <code className="mt-2 block font-mono text-[11px] text-[var(--text-secondary)] break-all bg-[var(--surface-2)] rounded-lg p-2 border border-[var(--border)]">
+                    claude mcp add --transport http setu {MCP_URL}
+                  </code>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Phase 2: 5-Step End-to-End Free Pipeline */}
-        <section id="pipeline" className="mt-16 pt-12 border-t border-[var(--border)] scroll-mt-24">
+        {/* STEP 2: Save Resume & Profile Once */}
+        <section
+          id="step-2-resume"
+          className="mt-16 pt-12 border-t border-[var(--border)] scroll-mt-24"
+        >
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-            <Briefcase size={13} />
-            Phase 2 — End-to-End Free Pipeline
+            <FolderCheck size={13} />
+            Step 2 of 4 — Save Your Resume &amp; Profile (Run Once)
           </div>
           <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
-            The 5-step workflow (Zero External Plugins Needed)
+            Why saving your resume links first saves huge time
           </h2>
           <p className="mt-3 text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-            You don&apos;t need Firecrawl or paid job-scraping subscriptions. Setu bundles
-            live job discovery, careers-page crawling, MX verification, Gmail delivery, and
-            same-thread follow-ups in one place.
+            Before applying anywhere, tell Setu your role and Google Drive resume link(s) once.
+            Setu verifies the link is publicly downloadable so recruiters never hit an access denied screen, and remembers your details across every future chat.
+          </p>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-3 items-stretch">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <span className="text-xs font-mono font-bold text-[var(--accent)]">01 / PREPARE</span>
+              <h3 className="mt-2 font-semibold text-sm">Make Drive PDF Public</h3>
+              <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                On Google Drive, set sharing to <strong>&ldquo;Anyone with the link → Viewer&rdquo;</strong> — or upload PDFs directly inside your <Link href="/dashboard" className="text-[var(--accent)] underline underline-offset-2">Dashboard</Link>.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <span className="text-xs font-mono font-bold text-[var(--accent)]">02 / MULTI-RESUME</span>
+              <h3 className="mt-2 font-semibold text-sm">Save One Per Role Type</h3>
+              <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                Save named slots like <code className="font-mono">backend</code>, <code className="font-mono">frontend</code>, or <code className="font-mono">general</code> with a 1-line description so AI picks the best PDF per job.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <span className="text-xs font-mono font-bold text-[var(--accent)]">03 / PROFILE CONTEXT</span>
+              <h3 className="mt-2 font-semibold text-sm">Add GitHub &amp; Experience</h3>
+              <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                Store city, notice period, portfolio, and GitHub once (`set_profile_info` + `update_profile`) so every draft automatically feels personal.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* STEP 3: How the 5-Stage Pipeline Works */}
+        <section
+          id="step-3-pipeline"
+          className="mt-16 pt-12 border-t border-[var(--border)] scroll-mt-24"
+        >
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+            <Briefcase size={13} />
+            Step 3 of 4 — How Setu Finds &amp; Applies Automatically
+          </div>
+          <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
+            The 5-stage outreach flow (Built-In, Zero Extra Plugins)
+          </h2>
+          <p className="mt-3 text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+            When you ask your assistant to apply, Setu runs these 5 stages behind the scenes —
+            and pairs cleanly with Firecrawl, Exa AI, LinkedIn, or Naukri whenever you want extra reach.
           </p>
 
           <div className="mt-8 space-y-4">
             {PIPELINE_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--border-strong)]"
+                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 hover:border-[var(--border-strong)] transition-colors"
               >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--accent)]/12 text-[var(--accent)] font-mono text-xs font-bold">
+                {/* Clean non-overlapping header row */}
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--accent)]/12 text-[var(--accent)] font-mono text-xs font-bold shrink-0 mt-0.5">
                       {item.step}
                     </span>
-                    <h3 className="text-lg font-semibold tracking-tight">{item.title}</h3>
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-semibold tracking-tight leading-snug">
+                        {item.title}
+                      </h3>
+                      <div className="mt-1 flex flex-wrap items-center gap-2">
+                        <span className="text-[11px] text-[var(--text-muted)]">MCP Tool:</span>
+                        <code className="px-2 py-0.5 rounded-md bg-[var(--code-bg)] text-[11px] font-mono text-[var(--text-primary)] break-all">
+                          {item.tool}
+                        </code>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <code className="px-2.5 py-1 rounded-md bg-[var(--code-bg)] text-xs font-mono text-[var(--text-primary)]">
-                      {item.tool}
-                    </code>
-                    <span className="px-2.5 py-1 rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/10 text-[11px] font-medium text-[var(--accent)]">
-                      {item.badge}
-                    </span>
-                  </div>
+                  <span className="shrink-0 px-2.5 py-1 rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/10 text-[11px] font-medium text-[var(--accent)]">
+                    {item.badge}
+                  </span>
                 </div>
-                <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+
+                <p className="mt-4 text-sm text-[var(--text-secondary)] leading-relaxed">
                   {item.description}
                 </p>
-                <p className="mt-3 text-xs text-[var(--text-primary)] bg-[var(--surface-2)] rounded-lg px-3 py-2 border border-[var(--border)]">
-                  <span className="font-semibold text-[var(--accent)]">Pro tip: </span>
+
+                <div className="mt-3.5 text-xs text-[var(--text-primary)] bg-[var(--surface-2)] rounded-xl px-3.5 py-2.5 border border-[var(--border)]">
+                  <span className="font-semibold text-[var(--accent)]">Why it matters: </span>
                   {item.tip}
-                </p>
+                </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Phase 3: Interactive Prompt Builder + How to Write Good Prompts + Copy-Paste Master Prompts */}
-        <section id="prompts" className="mt-16 pt-12 border-t border-[var(--border)] scroll-mt-24">
+        {/* STEP 4: Interactive Prompt Builder + Copy-Paste Master Prompts */}
+        <section
+          id="prompts"
+          className="mt-16 pt-12 border-t border-[var(--border)] scroll-mt-24"
+        >
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
             <Terminal size={13} />
-            Phase 3 — How to Write Effective Prompts
+            Step 4 of 4 — How to Write High-Reply Prompts
           </div>
           <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
-            Write prompts that find 5+ verified contacts &amp; earn replies
+            Build your custom prompt or copy a proven template
           </h2>
           <p className="mt-3 text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-            Clear prompts trigger Setu&apos;s discovery, MX verification, and resume-matching
-            pipeline automatically — and keep drafts concise (~100 words) before sending.
+            Specific prompts give 3x better results than vague requests. Use the interactive
+            builder below to generate a custom prompt, or copy one of the 4 templates right below it.
           </p>
 
           <div className="mt-8">
@@ -354,22 +476,27 @@ export default function HowToUsePage() {
           </div>
 
           <h3 className="mt-12 text-lg font-semibold tracking-tight">
-            Quick-Copy Prompt Recipes
+            4 Ready-to-Copy Prompt Templates
           </h3>
-          <div className="mt-4 grid gap-6 md:grid-cols-2">
+          <div className="mt-4 grid gap-6 md:grid-cols-2 items-stretch">
             {MASTER_PROMPTS.map((item) => (
               <div
                 key={item.title}
                 className="flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-[var(--shadow-sm)]"
               >
-                <div className="p-5 pb-4">
+                <div className="p-5 pb-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-[11px] font-semibold">
-                      {item.tag}
-                    </span>
-                    <CopyButton value={item.prompt} label="Copy prompt" />
+                    <div className="flex items-center gap-2">
+                      <span className="px-2 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[10px] font-mono font-semibold text-[var(--text-muted)]">
+                        {item.step}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-[11px] font-semibold">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <CopyButton value={item.prompt} label="Copy" />
                   </div>
-                  <h3 className="mt-3 font-semibold text-base tracking-tight">{item.title}</h3>
+                  <h4 className="mt-3 font-semibold text-base tracking-tight">{item.title}</h4>
                   <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
                     {item.summary}
                   </p>
@@ -384,23 +511,43 @@ export default function HowToUsePage() {
           </div>
         </section>
 
-        {/* Phase 4: Best Practices for High Reply Rates */}
+        {/* BONUS: Live Job Search Directly on Frontend */}
+        <section
+          id="live-search"
+          className="mt-16 pt-12 border-t border-[var(--border)] scroll-mt-24"
+        >
+          <div className="mb-5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              <Search size={13} />
+              Bonus — Try Live Search Right Here
+            </div>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
+              Browse live jobs &amp; grab 1-click apply prompts
+            </h2>
+            <p className="mt-2 text-sm text-[var(--text-secondary)] max-w-2xl">
+              Normally your AI searches inside chat via <code className="font-mono text-xs">search_jobs</code>, or you can search live openings right here first and copy an instant apply prompt.
+            </p>
+          </div>
+          <LiveJobSearch />
+        </section>
+
+        {/* Habits for High Reply Rates */}
         <section className="mt-16 pt-12 border-t border-[var(--border)]">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
             <MailCheck size={13} />
-            Phase 4 — Deliverability &amp; Reply Rate Habits
+            Best Practices — Maximize Replies &amp; Avoid Spam
           </div>
           <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
-            4 habits that maximize replies &amp; avoid spam
+            4 rules every top applicant follows
           </h2>
 
-          <div className="mt-7 grid gap-5 sm:grid-cols-2">
+          <div className="mt-7 grid gap-5 sm:grid-cols-2 items-stretch">
             {EFFICIENCY_RULES.map((rule) => {
               const Icon = rule.icon;
               return (
                 <div
                   key={rule.title}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
+                  className="flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
                 >
                   <div className="w-9 h-9 rounded-xl bg-[var(--accent)]/10 text-[var(--accent)] grid place-items-center">
                     <Icon size={17} />
@@ -415,36 +562,27 @@ export default function HowToUsePage() {
           </div>
         </section>
 
-        {/* Quick Reference Command Card */}
-        <section className="mt-14">
-          <CodeBlock
-            filename="Claude Code quick add"
-            lang="bash"
-            code={`claude mcp add --transport http setu ${MCP_URL}`}
-          />
-        </section>
-
         {/* Bottom Next Steps */}
         <section className="mt-16 rounded-2xl border border-[var(--accent)]/25 bg-gradient-to-br from-[var(--accent-glow)] via-[var(--surface)] to-[var(--surface)] p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]">
               <CheckCircle2 size={14} />
-              Ready to run your first batch?
+              Everything makes sense now?
             </div>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight">
-              Watch it in action or check all 19 tools
+              Watch the live autopilot demo or explore all 21 tools
             </h2>
             <p className="mt-2 text-sm text-[var(--text-secondary)] max-w-xl">
-              Watch step-by-step video walkthroughs in Tutorials, inspect every tool parameter in Tool Docs, or monitor resume opens live on your Dashboard.
+              See emails fire live on our interactive How It Works cockpit, watch screen-recorded video tutorials, or check resume opens on your Dashboard.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
-              href="/tutorials"
+              href="/how-it-works"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--text-primary)] text-[var(--plane)] text-sm font-medium hover:opacity-90 transition-opacity"
             >
-              <Play size={13} fill="currentColor" />
-              Tutorials
+              <Zap size={13} />
+              How it Works (Live)
             </Link>
             <Link
               href="/docs/tools"
@@ -464,7 +602,7 @@ export default function HowToUsePage() {
         </section>
 
         <p className="mt-8 text-xs text-[var(--text-muted)] text-center">
-          Public attribution: Job search powered by Remotive, Arbeitnow, Remote OK, and Hacker News. Published at{" "}
+          Public attribution: Job search powered by Remotive, Arbeitnow, Remote OK, Hacker News, Jobicy, Himalayas, Working Nomads &amp; We Work Remotely.{" "}
           <Link href="/" className="underline underline-offset-4 hover:text-[var(--text-secondary)]">
             {SITE_URL}
           </Link>

@@ -162,7 +162,7 @@ Filter out invalid MX domains and anyone marked \`already_contacted\`, take up t
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                 Min Verified Emails
@@ -212,8 +212,8 @@ Filter out invalid MX domains and anyone marked \`already_contacted\`, take up t
       </div>
 
       {/* How to Write a Good Prompt: Weak vs Strong */}
-      <div className="grid gap-5 md:grid-cols-2">
-        <div className="rounded-2xl border border-[var(--critical)]/25 bg-[var(--surface)] p-6">
+      <div className="grid gap-5 md:grid-cols-2 items-stretch">
+        <div className="flex flex-col rounded-2xl border border-[var(--critical)]/25 bg-[var(--surface)] p-6">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--critical)]">
             <XCircle size={14} />
             Weak Prompt (Avoid)
@@ -228,7 +228,7 @@ Filter out invalid MX domains and anyone marked \`already_contacted\`, take up t
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-[var(--good)]/25 bg-[var(--surface)] p-6">
+        <div className="flex flex-col rounded-2xl border border-[var(--good)]/25 bg-[var(--surface)] p-6">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--good-text)]">
             <CheckCircle2 size={14} />
             Strong Prompt (High Reply Rate)

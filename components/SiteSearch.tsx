@@ -22,6 +22,12 @@ interface SearchHit {
 const CORE_PAGES: SearchHit[] = [
   {
     kind: "Page",
+    title: "How it Works (Live Autopilot Demo)",
+    subtitle: "Interactive live simulation showing 8-board scan, deep crawl, and rapid Gmail dispatch",
+    href: "/how-it-works",
+  },
+  {
+    kind: "Page",
     title: "How to Use & Prompt Builder",
     subtitle: "Interactive live job search, custom prompt builder, and 5-step efficiency playbook",
     href: "/how-to-use",

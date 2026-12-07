@@ -8,10 +8,12 @@ import {
   FileText,
   Files,
   Gauge,
+  Globe,
   KeyRound,
   Layers,
   MailCheck,
   Reply,
+  Search,
   ShieldOff,
   Sparkles,
   UserCheck,
@@ -84,6 +86,16 @@ const features = [
     body: "Save as many as you like — backend, frontend, general — each with a note on what it emphasises. Paste a job description and Setu picks the closest one, or asks you when nothing clearly fits.",
   },
   {
+    icon: Search,
+    title: "Built-in job search (8 boards)",
+    body: "Search Remotive, Arbeitnow, Remote OK, Hacker News Who is Hiring, Jobicy, Himalayas, Working Nomads, and We Work Remotely directly inside Setu — zero external plugins needed.",
+  },
+  {
+    icon: Globe,
+    title: "Built-in deep company crawler",
+    body: "Setu crawls careers, team, and contact pages, decodes obfuscated/Cloudflare emails, checks Greenhouse/Lever/Ashby/Workable/BreezyHR boards, and loops until 5+ verified emails are found.",
+  },
+  {
     icon: Reply,
     title: "Smart Follow-ups",
     body: "Since your send history is safely logged, you can effortlessly ask the AI to draft and send follow-up messages to previous contacts.",
@@ -94,7 +106,7 @@ const steps = [
   { n: 1, title: "Add the URL", body: "One connector URL into Claude, ChatGPT, or any MCP client. Nothing to install." },
   { n: 2, title: "Sign in with Google", body: "Grant one permission — send email. That's the whole auth step." },
   { n: 3, title: "Save your resume link", body: "Setu checks it's publicly openable, then appends it to every application." },
-  { n: 4, title: "Extract with LLM", body: "Provide links to LinkedIn or Naukri. Your assistant extracts recruiter emails and job requirements." },
+  { n: 4, title: "Built-in search & crawl", body: "Setu searches 8 free job boards and deep-crawls company domains for verified HR emails on its own — or pair it with Firecrawl, Exa, LinkedIn, or Naukri to supercharge discovery." },
   { n: 5, title: "Read the drafts", body: "Every recipient and a highly-personalized draft are shown before anything leaves. You approve." },
   { n: 6, title: "Sent as you via Setu", body: "Setu securely delivers the email through your own Gmail. Replies go straight to your inbox." },
   { n: 7, title: "Know when to follow up", body: "Setu tracks who opens your link. Five opens this afternoon means follow up today." },
@@ -174,7 +186,7 @@ export default function Home() {
             </p>
 
             <p className="mt-4 text-lg text-[var(--text-secondary)] leading-relaxed max-w-xl">
-              Setu is a free, fully open-source MCP server that lets Claude, ChatGPT, or Cursor send email outreach and applications directly from your own Gmail — researched by the assistant, and approved by you before it leaves.
+              Setu is a free, fully open-source MCP server with <strong className="text-[var(--text-primary)]">built-in job search &amp; deep company crawling</strong> — works out of the box with zero external plugins, and pairs with tools like Firecrawl, Exa, LinkedIn, or Naukri to make your outreach even more powerful.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -332,17 +344,22 @@ export default function Home() {
               </div>
             </div>
 
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 mb-4">
+              <Sparkles size={12} />
+              Built-in Search &amp; Crawler · Boosted by External Plugins
+            </span>
+
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)]">
               Automate your entire job hunt
             </h2>
             <p className="mt-6 text-lg text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-              Setu bridges the gap between AI search engines, job portals, and your inbox. Use{" "}
+              Setu has its <strong className="text-[var(--text-primary)]">own built-in job search (8 free boards) and deep company email crawler</strong> — so you can discover openings, extract verified HR emails, and send applications with zero paid plugins. And when you connect external tools like{" "}
               <strong className="text-[var(--text-primary)]">Firecrawl</strong>,{" "}
-              <strong className="text-[var(--text-primary)]">Exa AI</strong>, and{" "}
-              <strong className="text-[var(--text-primary)]">Parallel Search</strong> with your LLM to scout openings, scrape live job requirements, and extract recruiter emails directly from{" "}
+              <strong className="text-[var(--text-primary)]">Exa AI</strong>,{" "}
+              <strong className="text-[var(--text-primary)]">Parallel Search</strong>,{" "}
               <strong className="text-[var(--text-primary)]">LinkedIn</strong>,{" "}
-              <strong className="text-[var(--text-primary)]">Naukri</strong>, and{" "}
-              <strong className="text-[var(--text-primary)]">Indeed</strong>. Then, let Setu instantly generate and send the perfect, highly-personalized application on your behalf.
+              <strong className="text-[var(--text-primary)]">Naukri</strong>, or{" "}
+              <strong className="text-[var(--text-primary)]">Indeed</strong>, it becomes even more powerful.
             </p>
           </div>
         </Reveal>

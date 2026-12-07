@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Compass, Sparkles, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Compass, Sparkles, X, Zap } from "lucide-react";
 
 const STORAGE_KEY = "setu_onboarding_v1_done";
 
@@ -214,17 +214,28 @@ export default function OnboardingTour() {
 
   return (
     <>
-      {/* Subtle replay trigger when tour is closed (bottom-left so it never overlaps FloatingVideo on bottom-right) */}
+      {/* Subtle floating pills (bottom-left so they never overlap FloatingVideo on bottom-right) */}
       {!open && (
-        <button
-          type="button"
-          onClick={startTour}
-          className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur-md text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-[var(--shadow-md)] transition-all"
-          title="Replay quick guided tour"
-        >
-          <Compass size={13} className="text-[var(--accent)]" />
-          Quick tour
-        </button>
+        <div className="fixed bottom-4 left-4 z-40 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={startTour}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur-md text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-[var(--shadow-md)] transition-all"
+            title="Replay quick guided tour"
+          >
+            <Compass size={13} className="text-[var(--accent)]" />
+            Quick tour
+          </button>
+          <Link
+            href="/how-it-works"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--accent)]/40 bg-[var(--surface)]/95 backdrop-blur-md text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/10 shadow-[var(--shadow-md)] transition-all"
+            title="See live autopilot apply demo & detailed architecture"
+          >
+            <Zap size={13} className="text-[var(--accent)]" />
+            How it works
+            <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[var(--good)] animate-pulse" />
+          </Link>
+        </div>
       )}
 
       <AnimatePresence>
