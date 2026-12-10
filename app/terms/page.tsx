@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/terms",
 });
 
-const UPDATED = "20 July 2026";
+const UPDATED = "10 December 2026";
 
 export default function Terms() {
   return (
@@ -48,7 +48,15 @@ export default function Terms() {
 
       <Section title="What you must not do">
         <ul className="list-disc pl-5 space-y-1.5">
-          <li>Send unsolicited bulk email, spam, or marketing blasts.</li>
+          <li>
+            Send unsolicited bulk email, spam, or marketing blasts. Setu is for
+            individual, personalised messages that you have reviewed, such as a
+            job application or a meeting request, not mass mailing.
+          </li>
+          <li>
+            Keep emailing someone who has asked you to stop, or send messages
+            that give the recipient no way to say they do not want them.
+          </li>
           <li>
             Impersonate another person or organisation, or misrepresent your
             identity, experience, or qualifications.
@@ -70,13 +78,30 @@ export default function Terms() {
         </p>
       </Section>
 
+      <Section title="Google's rules also apply">
+        <p>
+          Setu uses Google&apos;s Gmail API. Your use of Setu must comply with the{" "}
+          <a
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="text-[var(--accent)] hover:underline"
+          >
+            Google API Services User Data Policy
+          </a>{" "}
+          and Google&apos;s own terms, including its rules against spam and
+          unsolicited bulk email. If Google restricts your account or Setu&apos;s
+          access, Setu may not be able to send for you.
+        </p>
+      </Section>
+
       <Section title="Limits">
         <ul className="list-disc pl-5 space-y-1.5">
           <li>
             <strong className="text-[var(--text-primary)]">
-              {LIMITS.perDay} emails per day
+              {LIMITS.freePerDay} emails/day (Free) or {LIMITS.proPerDay} emails/day (Pro)
             </strong>{" "}
-            per account.
+            per account (resetting daily at UTC midnight).
           </li>
           <li>
             <strong className="text-[var(--text-primary)]">
@@ -98,9 +123,7 @@ export default function Terms() {
 
       <Section title="Plans and payment">
         <p>
-          The first {LIMITS.freeEmails} emails are free. Beyond that a paid plan
-          is required to keep sending. Only successfully delivered emails count
-          against the free allowance — a send that fails does not.
+          The Free tier includes up to {LIMITS.freePerDay} successful emails per day. Upgrading to Pro ($5/month) increases your daily sending cap to {LIMITS.proPerDay} emails per day. Only successfully delivered emails count against your daily allowance — a send that fails does not.
         </p>
         <p>
           Payment is currently arranged manually by contacting us; there is no
@@ -142,12 +165,17 @@ export default function Terms() {
           >
             myaccount.google.com/permissions
           </a>
-          . Setu immediately loses the ability to send. To have your stored data
-          removed as well, see the{" "}
+          . Setu immediately loses the ability to send. To remove your stored
+          data as well, sign in to the{" "}
+          <a href="/dashboard" className="text-[var(--accent)] hover:underline">
+            dashboard
+          </a>{" "}
+          and choose <em>Delete account</em>, which permanently removes your
+          profile, links, files and send history. See the{" "}
           <a href="/privacy" className="text-[var(--accent)] hover:underline">
             privacy policy
-          </a>
-          .
+          </a>{" "}
+          for exactly what is deleted.
         </p>
         <p>
           We may suspend or end access for accounts that breach these terms, or

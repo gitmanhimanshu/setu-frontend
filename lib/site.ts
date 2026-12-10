@@ -31,10 +31,12 @@ export const TAGLINE = {
 };
 
 export const LIMITS = {
-  perDay: 80,
+  perDay: 25, // Free tier daily limit
+  freePerDay: 25,
+  proPerDay: 50,
   perBatch: 25,
   defaultDelaySeconds: 5,
-  freeEmails: 5, // must match FREE_EMAIL_LIMIT on the server
+  freeEmails: 25, // alias kept for backwards compatibility
 };
 
 /** Mirrors ROLES in remote/config.py — keep the two in step. */
@@ -116,11 +118,12 @@ export const TOOLS: Tool[] = [
   },
   "plan": "free",
   "total_sent": 3,
-  "free_email_limit": 5,
-  "free_remaining": 2,
+  "free_email_limit": 25,
+  "free_remaining": 22,
+  "pro_email_limit": 50,
   "sent_last_24h": 3,
-  "daily_limit": 80,
-  "remaining_today": 77,
+  "daily_limit": 25,
+  "remaining_today": 22,
   "setup_needed": null
 }`,
   },
@@ -396,9 +399,9 @@ export const TOOLS: Tool[] = [
   "total_failed": 1,
   "companies_reached": 9,
   "sent_last_24h": 3,
-  "daily_limit": 80,
-  "remaining_today": 77,
-  "free_remaining": 0,
+  "daily_limit": 25,
+  "remaining_today": 22,
+  "free_remaining": 22,
   "recent": [
     { "to_email": "careers@acme.com", "company": "Acme",
       "success": true, "sent_at": "2026-07-19T09:22:04+00:00" }
@@ -438,7 +441,7 @@ export const TOOLS: Tool[] = [
     output: "sent_last_24h, daily_limit, entries[]",
     example: `{
   "sent_last_24h": 12,
-  "daily_limit": 80,
+  "daily_limit": 25,
   "entries": [
     { "to_email": "careers@acme.com", "company": "Acme",
       "success": true, "message_id": "18f2a9c4d5e6b7a8",
@@ -613,7 +616,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Does Setu store my Google password or tokens?",
-    a: "Neither. There is no password (Google handles login), and no token is stored — the OAuth layer supplies a fresh one per request. The database only holds your outreach profile (name, email, saved links, optional LinkedIn/GitHub links, job change reason, custom metadata) and send history. Nothing else.",
+    a: "Neither. There is no password (Google handles login), and the sign-in session tokens that keep your assistant connected are stored encrypted and deleted when you delete your account. The database holds your outreach profile (name, email, saved links, optional LinkedIn/GitHub links, job change reason, custom metadata) and send history. Nothing else.",
   },
   {
     q: "Is my resume uploaded to your server?",
@@ -625,11 +628,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can it send without me seeing the email first?",
-    a: "The tools tell the assistant to show you every recipient and a full draft, and to get approval before calling a send tool. That instruction is strong but it is guidance to a model, not a mechanical lock. The mechanical limits are elsewhere: 25 per batch, 80 per day, no duplicates, and no send at all without a resume link.",
+    a: `The tools tell the assistant to show you every recipient and a full draft, and to get approval before calling a send tool. That instruction is strong but it is guidance to a model, not a mechanical lock. The mechanical limits are elsewhere: ${LIMITS.perBatch} per batch, ${LIMITS.freePerDay}/day (Free) or ${LIMITS.proPerDay}/day (Pro), no duplicates, and no send at all without a resume link.`,
   },
   {
     q: "How many emails can I send?",
-    a: `${LIMITS.perDay} per day, ${LIMITS.perBatch} per batch. Gmail's own ceiling is higher, but staying well under it protects your account's sending reputation — and a batch cap means you review as you go.`,
+    a: `${LIMITS.freePerDay} emails per day on the Free plan and ${LIMITS.proPerDay} emails per day on Pro (${LIMITS.perBatch} per batch, resetting daily at UTC midnight). Staying safely below Gmail's ceiling protects your account's sending reputation.`,
   },
   {
     q: "Why the delay between emails?",

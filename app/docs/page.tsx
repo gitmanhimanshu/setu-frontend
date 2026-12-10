@@ -268,8 +268,8 @@ draft before you send anything.`}
                 <Row
                   cells={[
                     "Per day",
-                    `${LIMITS.perDay}`,
-                    "Gmail's ceiling is higher, but staying under it protects your sending reputation",
+                    `${LIMITS.freePerDay} Free / ${LIMITS.proPerDay} Pro`,
+                    "Resets at UTC midnight; staying under Gmail's ~500 ceiling protects your sending reputation",
                   ]}
                 />
                 <Row
@@ -318,8 +318,7 @@ draft before you send anything.`}
               Viewer.
             </Trouble>
             <Trouble q="It refuses to send">
-              Either no resume link is saved, or today&apos;s {LIMITS.perDay} are
-              spent. Ask your assistant to check your profile.
+              Either no resume link is saved, or today&apos;s daily cap ({LIMITS.freePerDay} Free / {LIMITS.proPerDay} Pro) is spent. Ask your assistant to check your profile.
             </Trouble>
             <Trouble q="I want to revoke access">
               <a

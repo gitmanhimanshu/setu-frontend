@@ -7,7 +7,7 @@ import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Pricing",
   description:
-    "Start free with Setu and send personalized outreach from your own Gmail. Upgrade to Pro ($5/month) for unlimited sends.",
+    "Start free with Setu (25 emails/day) and send personalized outreach from your own Gmail. Upgrade to Pro ($5/month) for 50 emails/day.",
   path: "/pricing",
   keywords: ["Setu pricing", "free AI email automation", "Gmail MCP pricing"],
 });
@@ -17,13 +17,13 @@ const plans = [
     name: "Free",
     price: "$0",
     period: "forever",
-    description: "Perfect for testing the waters and sending your first few applications.",
+    description: "Everything you need to run daily job outreach and follow-ups from your Gmail.",
     features: [
-      "5 successful emails total",
-      "Send from your Gmail",
-      "Full AI email generation",
-      "Resume / JD / portfolio link appending",
-      "Duplicate send prevention",
+      "Up to 25 emails per day (resets at UTC midnight)",
+      "Send directly from your own Gmail",
+      "Full AI job search, crawling & email generation",
+      "Resume / JD / portfolio link validation & PDF attach",
+      "Duplicate send prevention & open signals",
     ],
     button: "Get started",
     href: "/docs",
@@ -33,13 +33,13 @@ const plans = [
     name: "Pro",
     price: "$5",
     period: "per month",
-    description: "For a real search, or real outreach. Manual upgrade for now — payment gateway coming.",
+    description: "Double your daily outreach capacity for high-volume job hunts. Manual upgrade for now.",
     features: [
-      "Unlimited emails (up to Gmail limits)",
-      "Send from your Gmail",
-      "Full AI email generation",
-      "Duplicate send prevention",
-      "Paced sending for deliverability",
+      "Up to 50 emails per day (2x Free tier)",
+      "Send directly from your own Gmail",
+      "Full AI job search, crawling & email generation",
+      "Duplicate send prevention & same-thread follow-ups",
+      "Paced sending (5s gap) for deliverability",
       "Priority email support",
     ],
     button: "Contact to Upgrade",
@@ -65,9 +65,9 @@ export default function Pricing() {
           Simple, transparent pricing
         </h1>
         <p className="mt-6 text-lg text-[var(--text-secondary)] leading-relaxed">
-          Setu is free for your first 5 successful emails. After that, upgrade to
-          send as many as your Gmail account allows. No hidden fees, no credit
-          card required to start.
+          Start free with <strong>25 emails per day</strong> from your own Gmail,
+          or upgrade to Pro for <strong>50 emails per day</strong>. No hidden fees,
+          no credit card required to start.
         </p>
       </div>
 
@@ -140,27 +140,27 @@ export default function Pricing() {
         <h2 className="text-2xl font-semibold tracking-tight">Frequently asked questions</h2>
         <div className="mt-8 grid sm:grid-cols-2 gap-8 text-left">
           <div>
-            <h3 className="font-semibold text-sm">What counts as a "free email"?</h3>
+            <h3 className="font-semibold text-sm">What counts toward my daily limit?</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-              Only emails that are successfully handed off to Gmail and sent. Bounces or failures do not count against your 5 free emails.
+              Only emails successfully handed off to Gmail count toward your 25/day (Free) or 50/day (Pro) quota, resetting every day at UTC midnight. Failed attempts do not consume quota.
             </p>
           </div>
           <div>
             <h3 className="font-semibold text-sm">Can I cancel anytime?</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-              Yes, if you upgrade to Pro, you can cancel your subscription at any time from the dashboard. You will retain access until the end of your billing period.
+              Yes, if you upgrade to Pro, you can cancel anytime. You retain your 50 emails/day allowance until the end of your billing period.
             </p>
           </div>
           <div>
-            <h3 className="font-semibold text-sm">Why is there a limit on Pro?</h3>
+            <h3 className="font-semibold text-sm">Why are Free (25/day) and Pro (50/day) capped?</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-              Setu does not impose its own limits on the Pro plan, but Google restricts how many emails a standard Gmail account can send per day to prevent spam. We automatically pace your sends to keep your account safe.
+              Enforcing 25/day on Free and 50/day on Pro—alongside a 5-second delay between sends—keeps your Gmail sender reputation healthy and prevents spam flags.
             </p>
           </div>
           <div>
             <h3 className="font-semibold text-sm">Is my data secure?</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-              100%. We never read your inbox, and we do not store your Google password or tokens. You can revoke Setu's access from your Google account settings at any time.
+              100%. We never read your inbox, and we never see your Google password, and any sign-in tokens are stored encrypted and deleted with your account. You can revoke Setu's access from your Google account settings at any time.
             </p>
           </div>
         </div>

@@ -84,7 +84,7 @@ const CORE_CAPABILITIES = [
   "Built-in ATS board & job feed extraction: Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, and BreezyHR",
   "Live DNS MX verification and duplicate send prevention (already_contacted)",
   "Role-specific resume management with public reachability checks and automated PDF attachment",
-  `Paced single and batch Gmail delivery (up to ${LIMITS.perBatch} per batch, ${LIMITS.perDay}/day free tier) with approval gates or autopilot`,
+  `Paced single and batch Gmail delivery (up to ${LIMITS.perBatch} per batch, ${LIMITS.freePerDay}/day Free, ${LIMITS.proPerDay}/day Pro) with approval gates or autopilot`,
   "Privacy-friendly link-open tracking (hot, warm, opened, cold) without spy pixels and bot-prefetch filtering",
   "Same-thread Gmail follow-ups using threadId, In-Reply-To, and References headers (get_followups_due + send_followup)",
   "Public Google Sheets CSV recipient import (load_recipients_from_sheet) with MX & duplicate checks",
@@ -164,7 +164,7 @@ const jsonLd = {
         "@type": "Offer",
         price: "0",
         priceCurrency: "USD",
-        description: `Free up to ${LIMITS.perDay} emails/day & 100% open-source self-hostable; Pro plan $5/month for unlimited sends`,
+        description: `Free up to ${LIMITS.freePerDay} emails/day & 100% open-source self-hostable; Pro plan $5/month for ${LIMITS.proPerDay} emails/day`,
       },
       author: {
         "@type": "Person",

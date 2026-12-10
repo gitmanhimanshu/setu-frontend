@@ -63,7 +63,7 @@ const features = [
   {
     icon: Layers,
     title: "Batches with a ceiling",
-    body: `${LIMITS.perBatch} per call, ${LIMITS.perDay} per day. Small enough that you review as you go instead of finding out afterwards.`,
+    body: `${LIMITS.perBatch} per call — ${LIMITS.freePerDay}/day on Free, ${LIMITS.proPerDay}/day on Pro. Small enough that you review as you go instead of finding out afterwards.`,
   },
   {
     icon: Clock,
@@ -78,7 +78,7 @@ const features = [
   {
     icon: KeyRound,
     title: "OAuth, no passwords",
-    body: "You sign in on Google's page. Setu never sees a password, and stores no token — the OAuth layer issues a fresh one per request.",
+    body: "You sign in on Google's page. Setu never sees a password. The sign-in session that keeps your assistant connected is stored encrypted, and deleted when you delete your account.",
   },
   {
     icon: Files,
@@ -548,13 +548,14 @@ export default function Home() {
 
         <Reveal delay={0.1}>
           <div className="mt-4 grid sm:grid-cols-3 gap-4">
-            <Fact icon={KeyRound} title="No tokens at rest">
-              The OAuth layer supplies a fresh access token per request. There is
-              no credential in the database to steal.
+            <Fact icon={KeyRound} title="Encrypted sign-in records">
+              Sign-in tokens are encrypted before they reach the database, can
+              only send mail, and are deleted when you delete your account.
             </Fact>
             <Fact icon={Gauge} title="Limits in code">
-              {LIMITS.perDay}/day and {LIMITS.perBatch}/batch are enforced by the
-              server, not suggested to the model.
+              {LIMITS.freePerDay}/day Free, {LIMITS.proPerDay}/day Pro, and{" "}
+              {LIMITS.perBatch}/batch are enforced by the server, not suggested
+              to the model.
             </Fact>
             <Fact icon={ShieldOff} title="Revoke anytime">
               myaccount.google.com/permissions → remove Setu. The token dies

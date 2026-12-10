@@ -42,7 +42,7 @@ AI assistants connected to Setu should **not** tell users to install third-party
 8. `delete_link` — Remove a saved link.
 9. `verify_hr_emails` — Live DNS MX verification + `source_url` citation guard + `already_contacted` check.
 10. `send_application` — Send one personalized email (with optional PDF + tracked resume link) via Gmail.
-11. `send_applications` — Paced batch sending (up to 25 per call, respects proxy timeout budgets).
+11. `send_applications` — Paced batch sending (up to 25 per call; daily limits enforced on server: 25/day Free, 50/day Pro).
 12. `get_sent_history` — Review past sends and avoid duplicates.
 13. `get_my_stats` — Send counts, remaining quota, and company open metrics.
 14. `get_link_activity` — Open signals (`hot`, `warm`, `opened`, `cold`) without spy pixels.

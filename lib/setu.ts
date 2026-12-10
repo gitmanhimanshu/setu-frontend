@@ -49,6 +49,8 @@ export type Stats = {
   subscription_ends_at: string | null;
   free_email_limit: number | null;
   free_remaining: number | null;
+  pro_email_limit?: number | null;
+  remaining_today?: number | null;
   total_sent: number;
   total_failed: number;
   total_opens: number;
@@ -366,4 +368,31 @@ export async function deleteFile(
     headers: { Authorization: `Bearer ${accessToken}` },
   });
   return parseResponse(res);
+}
+
+/* --- Account deletion -----------------------------------------------------
+ *
+ * Permanent. The server requires the literal word DELETE so a stray request
+ * cannot do it, and it also revokes Setu's Google access on the way out.
+ */
+
+export type DeleteAccountResponse = {
+  success: boolean;
+  deleted: Record<string, number>;
+  google_access_revoked: boolean;
+  note?: string;
+};
+
+export async function deleteAccount(
+  accessToken: string
+): Promise<DeleteAccountResponse> {
+  const res = await fetch(`${SETU_URL}/api/account`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ confirm: "DELETE" }),
+  });
+  return parseResponse<DeleteAccountResponse>(res);
 }

@@ -47,6 +47,7 @@ import {
 } from "@/lib/setu";
 import { requestAccessToken } from "@/lib/google";
 import FilesCard from "@/components/FilesCard";
+import DeleteAccountCard from "@/components/DeleteAccountCard";
 
 const TOKEN_KEY = "setu_token";
 
@@ -239,31 +240,11 @@ function Panel({
               />
 
               <div className="mt-8 grid sm:grid-cols-2 gap-4">
-                {stats.plan === "pro" ? (
-                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 flex flex-col justify-between">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <p className="text-sm text-[var(--text-secondary)]">Today&apos;s quota</p>
-                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                        Unlimited
-                      </span>
-                    </div>
-                    <div className="mt-3">
-                      <p className="text-3xl font-semibold tracking-tight">
-                        {(stats.sent_last_24h ?? 0).toLocaleString()}
-                        <span className="text-sm font-normal text-[var(--text-muted)] ml-2">sent today</span>
-                      </p>
-                    </div>
-                    <p className="mt-2 text-xs text-[var(--text-muted)]">
-                      Pro plan has no daily sending limit
-                    </p>
-                  </div>
-                ) : (
-                  <Meter
-                    label="Today's quota"
-                    used={stats.sent_last_24h ?? 0}
-                    total={stats.daily_limit ?? 80}
-                  />
-                )}
+                <Meter
+                  label={stats.plan === "pro" ? "Today's Pro quota" : "Today's Free quota"}
+                  used={stats.sent_last_24h ?? 0}
+                  total={stats.daily_limit ?? (stats.plan === "pro" ? 50 : 25)}
+                />
                 <div className="grid grid-cols-2 gap-4">
                   <StatTile
                     label="Resume opens"
@@ -271,14 +252,20 @@ function Panel({
                     note={`${(stats.opened_sends ?? 0).toLocaleString()} ${(stats.opened_sends ?? 0) === 1 ? "send" : "sends"} opened`}
                   />
                   <StatTile
-                    label={stats.plan === "pro" ? "Plan" : "Free left"}
-                    value={stats.plan === "pro" ? "Pro" : `${stats.free_remaining ?? Math.max(0, (stats.daily_limit ?? 80) - (stats.sent_last_24h ?? 0))}`}
+                    label={stats.plan === "pro" ? "Pro left" : "Free left"}
+                    value={`${
+                      stats.remaining_today ??
+                      stats.free_remaining ??
+                      Math.max(
+                        0,
+                        (stats.daily_limit ?? (stats.plan === "pro" ? 50 : 25)) -
+                          (stats.sent_last_24h ?? 0)
+                      )
+                    }`}
                     note={
                       stats.plan === "pro" && stats.subscription_ends_at
-                        ? `renews ${new Date(stats.subscription_ends_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
-                        : stats.plan === "pro"
-                          ? "Unlimited sends"
-                          : `of ${stats.free_email_limit ?? 80} today`
+                        ? `of ${stats.daily_limit ?? 50}/day · renews ${new Date(stats.subscription_ends_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
+                        : `of ${stats.daily_limit ?? (stats.plan === "pro" ? 50 : 25)} today`
                     }
                   />
                 </div>
@@ -295,6 +282,7 @@ function Panel({
           <ProfileCard stats={stats} token={token} onSaved={load} />
           <LinksCard stats={stats} token={token} onSaved={load} />
           <FilesCard token={token} onExpired={onSignOut} />
+          <DeleteAccountCard token={token} email={stats.email} onDeleted={onSignOut} />
         </aside>
       </div>
     </main>
@@ -469,7 +457,7 @@ function AccountCard({
           <div className="flex items-center justify-between gap-3">
             <dt className="text-[var(--text-secondary)]">Daily limit</dt>
             <dd className="font-medium text-[var(--text-primary)] tabular">
-              {stats.plan === "pro" ? "Unlimited" : `${stats.daily_limit ?? 80} / day`}
+              {stats.daily_limit ?? (stats.plan === "pro" ? 50 : 25)} / day
             </dd>
           </div>
 

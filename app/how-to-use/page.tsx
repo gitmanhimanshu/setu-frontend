@@ -97,7 +97,7 @@ const PIPELINE_STEPS = [
     step: "04",
     tool: "send_application / send_applications",
     title: "Approve tailored drafts & send from your Gmail",
-    badge: `Max ${LIMITS.perBatch}/batch • ${LIMITS.perDay}/day`,
+    badge: `Max ${LIMITS.perBatch}/batch • ${LIMITS.freePerDay}/day Free • ${LIMITS.proPerDay}/day Pro`,
     description:
       "Your AI drafts personalized ~100-word emails using the matching resume slot (`backend`, `frontend`, `general`). You preview and approve first (or enable autopilot), then Setu sends directly from your Gmail with paced delays.",
     tip: "Attach role-tuned resumes in Step 2 so every job gets the closest matching PDF.",

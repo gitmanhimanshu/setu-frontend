@@ -142,7 +142,8 @@ export default function ApiPage() {
   "total_sent": 42,
   "total_failed": 1,
   "sent_last_24h": 12,
-  "daily_limit": 80,
+  "daily_limit": 25,
+  "remaining_today": 13,
   "companies": 38,
   "recent": [
     {
@@ -267,9 +268,10 @@ export default function ApiPage() {
           <h2 className="text-2xl font-semibold tracking-tight">Rate limits</h2>
           <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
             Sending limits are per user and enforced in the server, not in the
-            HTTP layer: 80 emails per rolling 24 hours, 25 per batch call. Over
-            the limit, the tool returns <Code>success: false</Code> with a reason
-            — not an HTTP error.
+            HTTP layer: 25 emails/day on Free, 50 emails/day on Pro (resetting
+            daily at UTC midnight), and 25 per batch call. Over the limit, the
+            tool returns <Code>success: false</Code> with a reason — not an HTTP
+            error.
           </p>
         </section>
       </article>

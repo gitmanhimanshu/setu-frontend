@@ -16,7 +16,7 @@ GitHub: https://github.com/gitmanhimanshu/Email_automation
 3. **Anti-Hallucination & Deliverability Guards:**
    - `verify_hr_emails` validates email format, rejects guessed `source_url` markers, flags personal webmail domains, and runs live DNS MX lookups.
    - `already_contacted` prevents duplicate outreach to previously emailed contacts.
-   - Paced delays (`send_applications`) protect Gmail sender reputation.
+   - Paced delays (`send_applications`) protect Gmail sender reputation; server enforces daily caps (**25/day on Free**, **50/day on Pro**, resetting at UTC midnight).
 4. **SSRF-Safe Crawling:** Blocks `localhost`, loopback, link-local, RFC1918 private IPs, and cloud metadata endpoints across every redirect hop.
 
 ---
