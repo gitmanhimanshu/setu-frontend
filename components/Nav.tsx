@@ -87,33 +87,6 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
                 </Link>
               );
             })}
-
-            <div className="hidden xl:flex items-center gap-1.5">
-              <span className="mx-1.5 h-4 w-px bg-[var(--border)]" aria-hidden="true" />
-
-              <span className="flex items-center gap-1.5 px-2 py-1 rounded-md text-[var(--text-muted)] text-xs whitespace-nowrap">
-                <span>built and maintained by</span>
-                <span className="font-semibold text-[var(--text-primary)]">{AUTHOR.name}</span>
-              </span>
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="grid place-items-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-                aria-label="Repository GitHub"
-              >
-                <GithubMark />
-              </a>
-              <a
-                href={AUTHOR.linkedin}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="grid place-items-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-                aria-label="Author LinkedIn"
-              >
-                <LinkedInMark />
-              </a>
-            </div>
           </div>
 
           <div className="flex items-center gap-2">
@@ -123,7 +96,7 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
             <Link
               href="/tutorials"
               data-tour="tutorials"
-              className="hidden sm:inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-all whitespace-nowrap"
+              className="hidden xl:inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-all whitespace-nowrap"
             >
               <Play size={12} fill="currentColor" />
               Tutorials
