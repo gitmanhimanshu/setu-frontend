@@ -47,7 +47,7 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
         🎉 Setu is now 100% Open-Source! <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:opacity-80 transition-opacity font-semibold ml-1">Star us on GitHub</a>
       </div>
       <div className="glass border-b border-[var(--border)]">
-        <nav className="mx-auto max-w-6xl px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+        <nav className="mx-auto max-w-6xl xl:max-w-7xl px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
           <Link
             href="/"
             className="flex items-center gap-2 font-semibold tracking-tight shrink-0"
@@ -87,6 +87,30 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
                 </Link>
               );
             })}
+
+            <div className="hidden xl:flex items-center gap-1.5">
+              <span className="mx-1.5 h-4 w-px bg-[var(--border)]" aria-hidden="true" />
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="grid place-items-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+                aria-label="Repository GitHub"
+                title="GitHub"
+              >
+                <GithubMark />
+              </a>
+              <a
+                href={AUTHOR.linkedin}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="grid place-items-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+                aria-label="Author LinkedIn"
+                title="LinkedIn"
+              >
+                <LinkedInMark />
+              </a>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
