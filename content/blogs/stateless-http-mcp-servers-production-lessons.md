@@ -1,5 +1,6 @@
 ---
 title: "Why Hosted MCP Servers Need Stateless HTTP & Persistent OAuth Token Storage"
+seoTitle: "Stateless HTTP for Hosted MCP Servers: Lessons"
 date: "2026-12-05"
 description: "Engineering lessons from deploying FastMCP + GoogleProvider on Render behind Cloudflare: solving 404 session drops, invalid_token after sleep, and 100s timeouts."
 author: "Himanshu Yadav"

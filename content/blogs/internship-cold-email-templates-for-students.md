@@ -1,5 +1,6 @@
 ---
 title: "How to Email for an Internship: Templates for Students (With Examples)"
+seoTitle: "Internship Email Templates for Students"
 date: "2026-12-08"
 description: "Many internships are never posted. Here is how students can email companies for one, who to write to, what to say, and five templates for different situations."
 author: "Himanshu Yadav"

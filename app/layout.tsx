@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Setu — Open-Source Gmail MCP Server, Job Search & Deep HR Crawler",
-    template: "%s | Setu AI Assistant",
+    template: "%s | Setu",
   },
   description,
   applicationName: "Setu",

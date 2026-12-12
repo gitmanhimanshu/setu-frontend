@@ -1,5 +1,6 @@
 ---
 title: "How to Mention Your Notice Period in a Job Application Email (India Guide)"
+seoTitle: "Notice Period in a Job Application Email (India)"
 date: "2026-12-11"
 description: "In India, notice period is often the first filter. Here is how to state yours in an application email, when to mention a buyout or early release, and ready-to-use wording."
 author: "Himanshu Yadav"

@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const resolvedParams = await params;
     const postData = await getBlogData(resolvedParams.slug);
     return buildPageMetadata({
-      title: postData.title,
+      title: postData.seoTitle ?? postData.title,
       description: postData.description,
       path: `/blog/${postData.slug}`,
       keywords: postData.tags,
@@ -46,7 +46,16 @@ export default async function BlogPost({ params }: Props) {
   }
 
   const allPosts = getSortedBlogsData();
-  const related = allPosts.filter((p) => p.slug !== postData.slug).slice(0, 3);
+const myTags = new Set((postData.tags ?? []).map((t) => t.toLowerCase()));
+  const related = allPosts
+    .filter((p) => p.slug !== postData.slug)
+    .map((p) => ({
+      post: p,
+      score: (p.tags ?? []).filter((t) => myTags.has(t.toLowerCase())).length,
+    }))
+    .sort((a, b) => b.score - a.score || (a.post.date < b.post.date ? 1 : -1))
+    .slice(0, 3)
+    .map((x) => x.post);
   const wordCount = postData.content.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
   const readingMinutes = Math.max(1, Math.round(wordCount / 200));
 

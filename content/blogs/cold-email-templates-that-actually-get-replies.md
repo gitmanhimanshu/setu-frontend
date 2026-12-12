@@ -1,5 +1,6 @@
 ---
 title: "5 Cold Email Templates That Actually Get Replies in 2026"
+seoTitle: "5 Cold Email Templates That Get Replies (2026)"
 date: "2026-09-18"
 description: "Stop getting ignored by recruiters and decision-makers. Here are five proven cold email templates you can use to boost your response rate."
 author: "Himanshu Yadav"

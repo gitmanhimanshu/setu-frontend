@@ -1,5 +1,6 @@
 ---
 title: "How to Ask for a Job Referral by Email (With Templates That Don't Feel Pushy)"
+seoTitle: "How to Ask for a Job Referral by Email"
 date: "2026-12-05"
 description: "A referral can move your application to the top of the pile. Here is how to ask for one politely, who to ask, what to include, and five templates for different relationships."
 author: "Himanshu Yadav"

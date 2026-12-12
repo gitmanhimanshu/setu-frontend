@@ -1,5 +1,6 @@
 ---
 title: "Applying by Email vs Job Portals: Which Gets You More Interviews?"
+seoTitle: "Apply by Email or Job Portal: Which Works Better?"
 date: "2026-12-06"
 description: "Job portals are convenient but crowded. Emailing a hiring manager directly can work better in some situations and worse in others. Here is an honest comparison and a combined approach."
 author: "Himanshu Yadav"

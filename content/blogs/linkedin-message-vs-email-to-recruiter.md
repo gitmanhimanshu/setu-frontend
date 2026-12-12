@@ -1,5 +1,6 @@
 ---
 title: "LinkedIn Message or Email? How to Contact a Recruiter the Right Way"
+seoTitle: "LinkedIn Message or Email to a Recruiter?"
 date: "2026-12-12"
 description: "Should you reach out to a recruiter on LinkedIn or by email? How each channel works, when to use which, and templates for both, plus how to follow up without being annoying."
 author: "Himanshu Yadav"

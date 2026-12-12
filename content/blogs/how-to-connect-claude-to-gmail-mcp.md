@@ -1,5 +1,6 @@
 ---
 title: "How to Connect Claude to Gmail Using Setu MCP (Zero-Install Guide)"
+seoTitle: "Connect Claude to Gmail With Setu MCP (Guide)"
 date: "2026-12-06"
 description: "Step-by-step guide to connecting Claude (claude.ai and Claude Code) to your Gmail via Setu's remote MCP server—send verified, user-approved emails without giving inbox read access."
 author: "Himanshu Yadav"

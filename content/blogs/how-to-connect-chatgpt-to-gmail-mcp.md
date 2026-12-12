@@ -1,5 +1,6 @@
 ---
 title: "How to Connect ChatGPT to Gmail with Setu MCP (Developer Mode Guide)"
+seoTitle: "Connect ChatGPT to Gmail With Setu MCP (Guide)"
 date: "2026-12-05"
 description: "Learn how to connect ChatGPT directly to your Gmail using Setu's remote MCP server in Developer Mode—research companies, draft tailored outreach, and send from your own inbox."
 author: "Himanshu Yadav"

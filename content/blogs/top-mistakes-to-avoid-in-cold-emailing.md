@@ -1,5 +1,6 @@
 ---
 title: "The Top 3 Mistakes to Avoid in Cold Emailing"
+seoTitle: "3 Top Cold Emailing Mistakes to Avoid"
 date: "2026-09-15"
 description: "Cold emailing is an art. Make sure you aren't sabotaging your own outreach by making these three incredibly common, yet easily avoidable mistakes."
 author: "Himanshu Yadav"

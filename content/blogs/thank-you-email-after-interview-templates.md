@@ -1,5 +1,6 @@
 ---
 title: "Thank-You Email After an Interview: Templates and Timing That Work"
+seoTitle: "Thank-You Email After an Interview: Templates"
 date: "2026-12-02"
 description: "When to send a thank-you email after an interview, what to put in it, and five ready-to-use templates for phone screens, panel rounds and final interviews."
 author: "Himanshu Yadav"

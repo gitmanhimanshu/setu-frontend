@@ -1,5 +1,6 @@
 ---
 title: "How to Automate LinkedIn and Naukri Job Applications with Setu AI"
+seoTitle: "Automate LinkedIn and Naukri Job Applications"
 date: "2026-09-22"
 description: "A complete guide on using Claude, ChatGPT, and Setu to automatically scrape job postings from LinkedIn and Naukri and send highly personalized cold emails."
 author: "Himanshu Yadav"

@@ -1,5 +1,6 @@
 ---
 title: "15 High-Open Cold Email Subject Lines for Software Engineers & Interns"
+seoTitle: "15 Cold Email Subject Lines for Software Engineers"
 date: "2026-12-05"
 description: "Real subject line formulas that get opened by engineering managers and startup founders—plus what words silently push your applications into Spam."
 author: "Himanshu Yadav"

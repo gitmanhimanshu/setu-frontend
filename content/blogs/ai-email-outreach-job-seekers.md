@@ -1,5 +1,6 @@
 ---
 title: "How AI is Revolutionizing Email Outreach for Job Seekers"
+seoTitle: "AI Email Outreach for Job Seekers: How It Works"
 date: "2026-09-21"
 description: "Discover how AI-powered email automation can help you land your dream job by writing personalized, context-aware emails at scale."
 author: "Himanshu Yadav"

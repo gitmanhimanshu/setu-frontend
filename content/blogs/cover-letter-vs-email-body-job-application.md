@@ -1,5 +1,6 @@
 ---
 title: "Cover Letter or Email Body? How to Handle Both When Applying by Email"
+seoTitle: "Cover Letter or Email Body When Applying by Email"
 date: "2026-12-11"
 description: "When you apply by email, should you attach a cover letter, paste it into the email, or skip it? A clear answer, with examples of each approach and when to use them."
 author: "Himanshu Yadav"

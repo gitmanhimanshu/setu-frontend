@@ -1,5 +1,6 @@
 ---
 title: "How to Search Remotive, Arbeitnow, Remote OK & Hacker News Jobs With AI"
+seoTitle: "Search Remote Jobs on 8 Boards With AI"
 date: "2026-12-07"
 description: "Search four live public tech job boards inside Claude, ChatGPT, or Antigravity using Setu's cached search_jobs MCP tool—with direct hiring email extraction."
 author: "Himanshu Yadav"

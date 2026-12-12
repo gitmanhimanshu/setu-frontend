@@ -1,5 +1,6 @@
 ---
 title: "How to Automate Your Job Search Without Losing the Human Touch"
+seoTitle: "Automate Your Job Search With AI, Keep It Human"
 date: "2026-09-17"
 description: "Automation is a superpower for job seekers, but relying purely on generic bots will hurt your chances. Learn how to balance AI automation with genuine personalization."
 author: "Himanshu Yadav"

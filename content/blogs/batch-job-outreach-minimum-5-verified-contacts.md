@@ -1,5 +1,6 @@
 ---
 title: "Automated Outreach Loops: Collect at Least 5 Verified Company Emails in One Run"
+seoTitle: "Batch Job Outreach: Find 5+ Verified HR Emails"
 date: "2026-12-06"
 description: "Stop getting stuck after 1 or 2 HR emails. Use Setu's find_multiple_company_emails tool to crawl companies in waves until at least 5 verified, uncontacted emails are ready."
 author: "Himanshu Yadav"

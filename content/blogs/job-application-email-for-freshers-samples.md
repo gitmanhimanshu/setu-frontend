@@ -1,5 +1,6 @@
 ---
 title: "Job Application Email for Freshers: Samples With Zero Experience"
+seoTitle: "Job Application Email for Freshers: 5 Samples"
 date: "2026-12-03"
 description: "How a fresher can write a job application email that stands out without work experience, with five samples for campus graduates, career starters and students."
 author: "Himanshu Yadav"

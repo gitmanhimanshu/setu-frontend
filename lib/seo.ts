@@ -28,11 +28,12 @@ export function buildPageMetadata({
 }: PageMetaInput): Metadata {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const url = normalizedPath === "/" ? SITE_URL : `${SITE_URL}${normalizedPath}`;
-  const fullTitle = title ? `${title} | Setu AI Assistant` : "Setu — Automate Email Outreach with AI via Gmail MCP";
+  const description_ = trimDescription(description);
+  const fullTitle = title ? `${title} | Setu` : "Setu — Automate Email Outreach with AI via Gmail MCP";
 
   return {
     ...(title ? { title } : {}),
-    description,
+    description: description_,
     ...(keywords?.length ? { keywords } : {}),
     ...(authors?.length ? { authors: authors.map((name) => ({ name })) } : {}),
     alternates: {
@@ -56,16 +57,26 @@ export function buildPageMetadata({
       url,
       siteName: "Setu",
       title: fullTitle,
-      description,
+      description: description_,
       ...(type === "article" && publishedTime ? { publishedTime } : {}),
       ...(type === "article" && authors?.length ? { authors } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
-      description,
+      description: description_,
     },
   };
+}
+
+/** Search results cut descriptions near 160 characters. Trim on a word boundary
+ *  so the snippet ends cleanly instead of mid-word. */
+export function trimDescription(text: string, max = 158): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 100 ? lastSpace : cut.length).replace(/[,;:\-–—\s]+$/, "")}…`;
 }
 
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {

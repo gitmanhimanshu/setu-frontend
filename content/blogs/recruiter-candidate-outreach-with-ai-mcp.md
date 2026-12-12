@@ -1,5 +1,6 @@
 ---
 title: "AI Recruiter Outreach: How Technical Recruiters Source & Email Candidates via Gmail MCP"
+seoTitle: "AI Recruiter Outreach via Gmail MCP"
 date: "2026-12-01"
 description: "See how technical recruiters and startup founders use Setu's recruiter role with Claude or ChatGPT to personalize candidate outreach from GitHub and LinkedIn and send straight from Gmail."
 author: "Setu Team"

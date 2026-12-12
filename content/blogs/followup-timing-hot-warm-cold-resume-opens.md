@@ -1,5 +1,6 @@
 ---
 title: "How Many Days Before Following Up on a Job Application? (Data-Backed Cadence)"
+seoTitle: "When to Follow Up on a Job Application (Timing)"
 date: "2026-12-05"
 description: "Stop guessing when to follow up with recruiters. Use resume link-open signals and Setu's 3-to-5 day cadence to turn silence into interviews."
 author: "Himanshu Yadav"

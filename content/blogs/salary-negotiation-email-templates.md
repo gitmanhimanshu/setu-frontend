@@ -1,5 +1,6 @@
 ---
 title: "Salary Negotiation Email: 5 Templates for Asking for More (Without Losing the Offer)"
+seoTitle: "Salary Negotiation Email: 5 Templates"
 date: "2026-12-09"
 description: "How to negotiate a job offer by email, what to research first, when to ask, and five templates for counter-offers, equity, joining bonus and a raise at your current company."
 author: "Himanshu Yadav"

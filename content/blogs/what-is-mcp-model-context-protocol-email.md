@@ -1,5 +1,6 @@
 ---
 title: "The Ultimate Guide to Model Context Protocol (MCP) for Email Automation"
+seoTitle: "What Is MCP? Model Context Protocol for Email"
 date: "2026-09-22"
 description: "Learn what the Model Context Protocol is and how it enables AI assistants like Claude and Cursor to directly interact with external tools like your Gmail inbox."
 author: "Setu Team"

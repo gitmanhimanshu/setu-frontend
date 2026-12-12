@@ -1,5 +1,6 @@
 ---
 title: "How to Explain Why You Are Leaving Your Job in an Application Email"
+seoTitle: "Why You Are Leaving Your Job: Email Wording"
 date: "2026-12-10"
 description: "Hiring managers often wonder why you are leaving. Here is how to explain a job change honestly and positively in an email, with examples for layoffs, burnout, growth and relocation."
 author: "Himanshu Yadav"

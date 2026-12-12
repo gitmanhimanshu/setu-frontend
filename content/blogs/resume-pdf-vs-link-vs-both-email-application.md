@@ -1,5 +1,6 @@
 ---
 title: "Resume as a PDF Attachment or a Link? What to Send in a Job Application Email"
+seoTitle: "Resume: PDF Attachment or Link in an Email?"
 date: "2026-12-04"
 description: "Should you attach your resume to a job application email, paste a link, or do both? The trade-offs, the failure cases, and a simple rule to follow."
 author: "Himanshu Yadav"

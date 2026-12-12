@@ -1,5 +1,6 @@
 ---
 title: "How to Accept or Decline a Job Offer by Email (Templates for Every Situation)"
+seoTitle: "Accept or Decline a Job Offer by Email"
 date: "2026-12-09"
 description: "Accepting a job offer, declining one politely, and asking for more time are all emails you only write a few times in your career. Here are clear templates and what to avoid."
 author: "Himanshu Yadav"

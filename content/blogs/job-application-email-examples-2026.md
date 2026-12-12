@@ -1,5 +1,6 @@
 ---
 title: "How to Write a Job Application Email: 6 Examples You Can Copy (2026)"
+seoTitle: "Job Application Email: 6 Examples to Copy (2026)"
 date: "2026-12-01"
 description: "A practical guide to writing a job application email that gets opened and answered, with the exact structure, subject lines and six examples for different situations."
 author: "Himanshu Yadav"

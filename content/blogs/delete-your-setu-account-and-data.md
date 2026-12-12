@@ -1,5 +1,6 @@
 ---
 title: "How to Delete Your Setu Account and Data (And What Gets Removed)"
+seoTitle: "Delete Your Setu Account and Data"
 date: "2026-12-10"
 description: "You can delete your Setu account yourself, in one step, from the dashboard. Here is exactly what is deleted, what is not, and how to also revoke Setu's access in your Google account."
 author: "Himanshu Yadav"

@@ -1,5 +1,6 @@
 ---
 title: "Why Send-Only Gmail Access (gmail.send) Matters for AI Email Security"
+seoTitle: "Why gmail.send (Send-Only) Access Matters"
 date: "2026-12-03"
 description: "Most AI email extensions ask to read your entire Gmail inbox. Learn the security difference between gmail.send and gmail.readonly, and why Setu enforces send-only access by design."
 author: "Setu Team"

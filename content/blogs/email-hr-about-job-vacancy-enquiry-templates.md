@@ -1,5 +1,6 @@
 ---
 title: "How to Email HR to Ask If There Is a Job Opening (Vacancy Enquiry Templates)"
+seoTitle: "Email HR to Ask About a Job Opening: Templates"
 date: "2026-12-12"
 description: "Not every job is advertised. Here is how to email a company's HR team to ask about openings, what to say, who to write to, and five templates, with examples for freshers and experienced candidates."
 author: "Himanshu Yadav"

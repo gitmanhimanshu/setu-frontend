@@ -1,5 +1,6 @@
 ---
 title: "How to Write 100-Word Cold Emails That Startup Founders Actually Reply To"
+seoTitle: "How to Cold Email Startup Founders (100 Words)"
 date: "2026-12-05"
 description: "Founders read emails on their phones between meetings. Use this 3-part 100-word structure with Setu MCP to turn cold startup pitches into 15-minute intro calls."
 author: "Himanshu Yadav"

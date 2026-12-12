@@ -1,5 +1,6 @@
 ---
 title: "Zero-Plugin AI Job Outreach: Find Jobs, Crawl HR Emails & Apply in One Chat"
+seoTitle: "Zero-Plugin AI Job Outreach in One Chat"
 date: "2026-12-07"
 description: "Replace paid scraping plugins with Setu's built-in end-to-end job search, deep company crawler, MX verification, Gmail delivery, and same-thread follow-ups."
 author: "Himanshu Yadav"

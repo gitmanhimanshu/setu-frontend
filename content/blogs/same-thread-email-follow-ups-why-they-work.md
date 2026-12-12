@@ -1,5 +1,6 @@
 ---
 title: "Same-Thread Email Follow-Ups: Why Replying in Thread Triples Replies"
+seoTitle: "Same-Thread Email Follow-Ups: Why They Work"
 date: "2026-12-04"
 description: "Learn why sending follow-ups in the same Gmail thread using threadId and In-Reply-To beats fresh emails for warm leads—and when to switch subject lines for cold emails."
 author: "Himanshu Yadav"

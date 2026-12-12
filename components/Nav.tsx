@@ -17,6 +17,7 @@ const links = [
   { href: "/how-to-use", label: "How to Use", tourId: "how-to-use" },
   { href: "/docs", label: "Docs", tourId: "docs" },
   { href: "/docs/tools", label: "Tools", tourId: "tools" },
+  { href: "/blog", label: "Blog" },
   { href: "/dashboard", label: "Dashboard", tourId: "dashboard" },
 ];
 

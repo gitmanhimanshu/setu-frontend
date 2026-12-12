@@ -1,5 +1,6 @@
 ---
 title: "Is It OK to Cold Email Recruiters and Hiring Managers? Spam Rules Explained"
+seoTitle: "Is It OK to Cold Email Recruiters? Spam Rules"
 date: "2026-12-07"
 description: "A plain-language look at what is generally acceptable when you email a recruiter you do not know, how spam laws treat individual job applications, and how to stay on the right side of Gmail's rules."
 author: "Himanshu Yadav"

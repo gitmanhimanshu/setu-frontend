@@ -1,5 +1,6 @@
 ---
 title: "Email Signature for Job Seekers: What to Include (With 5 Examples)"
+seoTitle: "Email Signature for Job Seekers: 5 Examples"
 date: "2026-12-12"
 description: "A good email signature makes it easy for a recruiter to reach you and quietly shows that you are professional. Here is what to include, what to leave out, and examples."
 author: "Himanshu Yadav"

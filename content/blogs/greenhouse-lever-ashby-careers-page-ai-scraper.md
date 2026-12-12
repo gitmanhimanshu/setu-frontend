@@ -1,5 +1,6 @@
 ---
 title: "Scraping Greenhouse, Lever & Ashby Job Boards With Built-In AI Tools"
+seoTitle: "Scrape Greenhouse, Lever and Ashby Job Boards"
 date: "2026-12-06"
 description: "How Setu reads structured open roles and embedded recruiter emails from Greenhouse, Lever, and Ashby job boards automatically—no browser extensions needed."
 author: "Himanshu Yadav"

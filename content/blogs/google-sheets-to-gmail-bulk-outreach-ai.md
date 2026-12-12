@@ -1,5 +1,6 @@
 ---
 title: "Google Sheets to Gmail Outreach: Bulk Apply Without Duplicates or Bounces"
+seoTitle: "Google Sheets to Gmail: Apply Without Duplicates"
 date: "2026-12-06"
 description: "Import recruiter contacts straight from a public Google Sheet into Setu MCP, verify MX records automatically, filter already-contacted emails, and send paced batches."
 author: "Himanshu Yadav"

@@ -10,6 +10,7 @@ const blogsDirectory = path.join(process.cwd(), 'content/blogs');
 export type BlogPost = {
   slug: string;
   title: string;
+  seoTitle?: string;
   date: string;
   description: string;
   content: string;
@@ -35,6 +36,7 @@ export function getSortedBlogsData(): Omit<BlogPost, 'content'>[] {
       return {
         slug,
         title: matterResult.data.title,
+        seoTitle: matterResult.data.seoTitle,
         date: matterResult.data.date,
         description: matterResult.data.description,
         author: matterResult.data.author || 'Setu Team',
@@ -67,6 +69,7 @@ export async function getBlogData(slug: string): Promise<BlogPost> {
     slug,
     content: contentHtml,
     title: matterResult.data.title,
+    seoTitle: matterResult.data.seoTitle,
     date: matterResult.data.date,
     description: matterResult.data.description,
     author: matterResult.data.author || 'Setu Team',

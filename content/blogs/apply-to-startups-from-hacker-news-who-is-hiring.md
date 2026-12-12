@@ -1,5 +1,6 @@
 ---
 title: "How to Land Startup Interviews From Hacker News 'Who is Hiring' Automatically"
+seoTitle: "Apply to HN Who Is Hiring Startups Automatically"
 date: "2026-12-06"
 description: "Why HN Who is Hiring is one of the highest-reply startup job sources, and how Setu extracts founder emails and company domains automatically."
 author: "Himanshu Yadav"

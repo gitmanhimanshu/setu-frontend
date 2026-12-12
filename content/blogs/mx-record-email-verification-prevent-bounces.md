@@ -1,5 +1,6 @@
 ---
 title: "Why MX Record & Citation Checks Save Your Gmail Reputation in Cold Outreach"
+seoTitle: "MX Record Checks to Prevent Cold Email Bounces"
 date: "2026-12-06"
 description: "AI models love guessing emails like hr@company.com. Here is how Setu's MX checks and source_url citation guards stop bounces before they hurt your Gmail deliverability."
 author: "Himanshu Yadav"

@@ -26,6 +26,7 @@ import OnboardingTour from "@/components/OnboardingTour";
 import Logo from "@/components/Logo";
 import { AnimatedTerminal } from "@/components/CodeWindow";
 import Faq from "@/components/Faq";
+import LatestGuides from "@/components/LatestGuides";
 import Reveal from "@/components/Reveal";
 import SignalPreview from "@/components/SignalPreview";
 import ContextFirewallAnnouncement from "@/components/ContextFirewallAnnouncement";
@@ -564,6 +565,8 @@ export default function Home() {
           </div>
         </Reveal>
       </section>
+
+      <LatestGuides />
 
       {/* FAQ */}
       <section id="faq" className="mx-auto max-w-6xl px-6 py-20 border-t border-[var(--border)] scroll-mt-20">

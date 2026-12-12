@@ -1,5 +1,6 @@
 ---
 title: "Using Gmail Inside Cursor and VS Code: Developer Outreach via MCP"
+seoTitle: "Gmail Outreach in Cursor and VS Code via MCP"
 date: "2026-11-28"
 description: "Configure Setu's remote MCP server in VS Code, Cursor, or Windsurf to send job applications, startup pitches, and follow-ups without ever leaving your editor."
 author: "Himanshu Yadav"

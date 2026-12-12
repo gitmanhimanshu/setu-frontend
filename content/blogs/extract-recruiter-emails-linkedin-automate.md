@@ -1,5 +1,6 @@
 ---
 title: "How to Find Recruiter Emails on LinkedIn and Automate Outreach"
+seoTitle: "How to Find Recruiter Emails on LinkedIn"
 date: "2026-09-22"
 description: "Learn the strategies to extract recruiter emails directly from LinkedIn and Naukri, and how to use Setu to automate your introduction."
 author: "Himanshu Yadav"

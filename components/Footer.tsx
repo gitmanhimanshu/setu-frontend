@@ -11,6 +11,7 @@ const columns = [
       { href: "/how-it-works", label: "How it Works (Live)" },
       { href: "/how-to-use", label: "How to Use" },
       { href: "/tutorials", label: "Tutorials" },
+      { href: "/blog", label: "Blog and guides" },
       { href: "/docs", label: "Documentation" },
       { href: "/docs#install", label: "Installation" },
       { href: "/docs/tools", label: "Tools" },

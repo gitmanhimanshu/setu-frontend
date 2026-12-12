@@ -1,5 +1,6 @@
 ---
 title: "Deep Company Crawling: How Setu Extracts Hidden Career & HR Emails Safely"
+seoTitle: "Find Verified HR Emails With Deep Company Crawling"
 date: "2026-12-07"
 description: "Learn how Setu's 2-hop crawler uncovers obfuscated, Cloudflare-protected, JSON-LD, sitemap, and ATS hiring emails without external paid scrapers."
 author: "Himanshu Yadav"

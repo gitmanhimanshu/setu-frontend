@@ -1,5 +1,6 @@
 ---
 title: "LinkedIn + Naukri + Indeed + Setu = Your Dream Job"
+seoTitle: "LinkedIn, Naukri, Indeed and Setu: Land the Job"
 date: "2026-09-22"
 description: "Discover the ultimate job-hunting workflow. Learn how to extract job details from LinkedIn, Naukri, and Indeed using LLMs, and automate your applications with Setu."
 author: "Himanshu Yadav"

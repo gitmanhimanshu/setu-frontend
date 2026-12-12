@@ -1,5 +1,6 @@
 ---
 title: "How to Connect Google Antigravity IDE to Setu Gmail MCP (Zero Local Setup)"
+seoTitle: "Connect Google Antigravity IDE to Gmail MCP"
 date: "2026-12-05"
 description: "Connect Google Antigravity IDE directly to Setu's hosted Streamable HTTP MCP server with Google OAuth, persistent tokens, and full Gemini tool-schema compatibility."
 author: "Himanshu Yadav"

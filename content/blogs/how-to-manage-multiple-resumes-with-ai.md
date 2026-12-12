@@ -1,5 +1,6 @@
 ---
 title: "How to Manage Multiple Tailored Resumes with AI (Without Sending the Wrong PDF)"
+seoTitle: "Manage Multiple Tailored Resumes With AI"
 date: "2026-11-25"
 description: "Stop sending one generic resume to every job. Learn how to store role-specific resumes (backend, frontend, fullstack) in Setu so Claude and ChatGPT automatically match and attach the right PDF."
 author: "Himanshu Yadav"

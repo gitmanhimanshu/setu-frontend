@@ -1,5 +1,6 @@
 ---
 title: "How to Prevent Cold Emails from Going to Spam in Gmail (2026 Checklist)"
+seoTitle: "Stop Cold Emails Going to Spam in Gmail (2026)"
 date: "2026-12-02"
 description: "Protect your Gmail sender reputation when sending job applications or cold outreach. Learn how paced sending, MX verification, bounce prevention, and avoiding duplicate blasts keep you in the Primary inbox."
 author: "Himanshu Yadav"

@@ -1,5 +1,6 @@
 ---
 title: "Tracking Email Opens Without Spy Pixels: A Better Approach"
+seoTitle: "Track Email Opens Without Spy Pixels"
 date: "2026-09-20"
 description: "Why traditional invisible tracking pixels are failing, and how link-based tracking provides a more reliable and privacy-friendly way to measure email engagement."
 author: "Himanshu Yadav"
