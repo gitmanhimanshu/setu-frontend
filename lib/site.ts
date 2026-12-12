@@ -30,6 +30,10 @@ export const TAGLINE = {
   en: "A guide, between your dreams and your opportunities.",
 };
 
+// Public price label. The amount actually charged is PRO_PRICE_PAISE on the
+// server, so change both together.
+export const PRO_PRICE_LABEL = "₹499";
+
 export const LIMITS = {
   perDay: 25, // Free tier daily limit
   freePerDay: 25,

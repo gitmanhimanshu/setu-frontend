@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage, { Section } from "@/components/LegalPage";
 import { buildPageMetadata } from "@/lib/seo";
-import { CONTACT_EMAIL, GITHUB_URL, LIMITS } from "@/lib/site";
+import { CONTACT_EMAIL, GITHUB_URL, LIMITS, PRO_PRICE_LABEL } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service",
@@ -123,14 +123,20 @@ export default function Terms() {
 
       <Section title="Plans and payment">
         <p>
-          The Free tier includes up to {LIMITS.freePerDay} successful emails per day. Upgrading to Pro ($5/month) increases your daily sending cap to {LIMITS.proPerDay} emails per day. Only successfully delivered emails count against your daily allowance — a send that fails does not.
+          The Free tier includes up to {LIMITS.freePerDay} successful emails per day. Upgrading to Pro ({PRO_PRICE_LABEL} for 30 days) increases your daily sending cap to {LIMITS.proPerDay} emails per day. Only successfully delivered emails count against your daily allowance — a send that fails does not.
         </p>
         <p>
-          Payment is currently arranged manually by contacting us; there is no
-          automated billing yet. When that changes, this page will say so before
-          it applies to you. Paid plans are prepaid for the period shown on your
-          dashboard, and fees already paid are not automatically refundable —
-          though if something goes genuinely wrong, write to us.
+          Pro is bought on the dashboard and paid through Razorpay. It is a
+          single payment for 30 days. It does not renew automatically, and you
+          are never charged again unless you choose to add more time. When the
+          period ends your account returns to the Free plan. Setu never sees or
+          stores your card or bank details; Razorpay handles them under its own
+          terms and privacy policy.
+        </p>
+        <p>
+          Fees already paid are not automatically refundable, though if
+          something genuinely goes wrong, such as a payment that was taken but
+          did not upgrade your account, write to us and we will fix it.
         </p>
       </Section>
 

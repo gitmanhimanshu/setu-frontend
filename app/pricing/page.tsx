@@ -3,11 +3,12 @@ import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import RolesSection from "@/components/RolesSection";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { PRO_PRICE_LABEL } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Pricing",
   description:
-    "Start free with Setu (25 emails/day) and send personalized outreach from your own Gmail. Upgrade to Pro ($5/month) for 50 emails/day.",
+    `Start free with Setu (25 emails/day) and send personalized outreach from your own Gmail. Upgrade to Pro (${PRO_PRICE_LABEL} for 30 days) for 50 emails/day.`,
   path: "/pricing",
   keywords: ["Setu pricing", "free AI email automation", "Gmail MCP pricing"],
 });
@@ -31,9 +32,9 @@ const plans = [
   },
   {
     name: "Pro",
-    price: "$5",
-    period: "per month",
-    description: "Double your daily outreach capacity for high-volume job hunts. Manual upgrade for now.",
+    price: PRO_PRICE_LABEL,
+    period: "for 30 days, paid once",
+    description: "Double your daily outreach capacity for high-volume job hunts. One payment, no automatic renewal.",
     features: [
       "Up to 50 emails per day (2x Free tier)",
       "Send directly from your own Gmail",
@@ -42,8 +43,8 @@ const plans = [
       "Paced sending (5s gap) for deliverability",
       "Priority email support",
     ],
-    button: "Contact to Upgrade",
-    href: "mailto:himanshuyada70@gmail.com?subject=Setu Pro Upgrade",
+    button: "Upgrade to Pro",
+    href: "/dashboard#upgrade",
     primary: true,
   },
 ];
@@ -67,7 +68,7 @@ export default function Pricing() {
         <p className="mt-6 text-lg text-[var(--text-secondary)] leading-relaxed">
           Start free with <strong>25 emails per day</strong> from your own Gmail,
           or upgrade to Pro for <strong>50 emails per day</strong>. No hidden fees,
-          no credit card required to start.
+          no payment details needed to start.
         </p>
       </div>
 
@@ -128,8 +129,8 @@ export default function Pricing() {
             </Link>
             {plan.primary && (
               <div className="mt-4 text-xs text-center text-[var(--text-secondary)] space-y-1">
-                <p>or call/WhatsApp: <strong>+91 7080159181</strong></p>
-                <p>email: <strong>himanshuyada70@gmail.com</strong></p>
+                <p>Sign in with Google, then pay securely with Razorpay.</p>
+                <p>Questions: <strong>himanshuyada70@gmail.com</strong></p>
               </div>
             )}
           </div>
@@ -146,9 +147,9 @@ export default function Pricing() {
             </p>
           </div>
           <div>
-            <h3 className="font-semibold text-sm">Can I cancel anytime?</h3>
+            <h3 className="font-semibold text-sm">Does Pro renew automatically?</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-              Yes, if you upgrade to Pro, you can cancel anytime. You retain your 50 emails/day allowance until the end of your billing period.
+              No. Pro is a single payment for 30 days. When it ends you return to the Free plan, and you can add another 30 days whenever you like. There is nothing to cancel.
             </p>
           </div>
           <div>

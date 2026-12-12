@@ -48,6 +48,7 @@ import {
 import { requestAccessToken } from "@/lib/google";
 import FilesCard from "@/components/FilesCard";
 import DeleteAccountCard from "@/components/DeleteAccountCard";
+import UpgradeCard from "@/components/UpgradeCard";
 
 const TOKEN_KEY = "setu_token";
 
@@ -279,6 +280,7 @@ function Panel({
 
         <aside className="space-y-4 lg:sticky lg:top-24 min-w-0">
           <AccountCard stats={stats} token={token} onSaved={load} />
+          <UpgradeCard stats={stats} token={token} onUpgraded={load} onExpired={onSignOut} />
           <ProfileCard stats={stats} token={token} onSaved={load} />
           <LinksCard stats={stats} token={token} onSaved={load} />
           <FilesCard token={token} onExpired={onSignOut} />

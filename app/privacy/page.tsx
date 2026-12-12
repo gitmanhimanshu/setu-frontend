@@ -119,8 +119,8 @@ export default function Privacy() {
               "To tell you when a follow-up is worth making.",
             ],
             [
-              "Plan and subscription dates",
-              "To apply the free allowance and any paid plan.",
+              "Plan and subscription dates, and the Razorpay order and payment IDs of Pro purchases",
+              "To apply the free allowance and any paid plan, and to fix a payment problem if one occurs.",
             ],
           ]}
         />
@@ -187,6 +187,7 @@ export default function Privacy() {
           rows={[
             ["Google", "Sign-in and the Gmail API that delivers your email."],
             ["Neon", "The database where the data above is stored."],
+            ["Razorpay", "Processes Pro plan payments. It receives your email address and name to pre-fill checkout, and handles your card or bank details itself. Setu never sees or stores them."],
             ["Render", "Hosting for the Setu server."],
             ["Vercel", "Hosting for this website."],
             ["ip-api.com", "Turns a visitor IP into an approximate location."],

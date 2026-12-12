@@ -50,6 +50,10 @@ export type Stats = {
   free_email_limit: number | null;
   free_remaining: number | null;
   pro_email_limit?: number | null;
+  payments_enabled?: boolean;
+  pro_price_paise?: number;
+  pro_currency?: string;
+  pro_period_days?: number;
   remaining_today?: number | null;
   total_sent: number;
   total_failed: number;
@@ -395,4 +399,70 @@ export async function deleteAccount(
     body: JSON.stringify({ confirm: "DELETE" }),
   });
   return parseResponse<DeleteAccountResponse>(res);
+}
+
+/* --- Pro plan checkout (Razorpay) -----------------------------------------
+ *
+ * The server sets the price and returns the public key id with the order. The
+ * key secret never reaches the browser.
+ */
+
+export type CreateOrderResponse = {
+  order_id: string;
+  amount: number;
+  currency: string;
+  key_id: string;
+  plan: string;
+  period_days: number;
+};
+
+export type VerifyPaymentResponse = {
+  success: boolean;
+  plan?: string;
+  subscription_ends_at?: string | null;
+  already_applied?: boolean;
+  payment_id?: string;
+};
+
+export async function createOrder(accessToken: string): Promise<CreateOrderResponse> {
+  const res = await fetch(`${SETU_URL}/api/create-order`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json",
+    },
+    body: "{}",
+  });
+  return parseResponse<CreateOrderResponse>(res);
+}
+
+export async function verifyPayment(
+  accessToken: string,
+  payload: {
+    razorpay_order_id: string;
+    razorpay_payment_id: string;
+    razorpay_signature: string;
+  }
+): Promise<VerifyPaymentResponse> {
+  const res = await fetch(`${SETU_URL}/api/verify-payment`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  return parseResponse<VerifyPaymentResponse>(res);
+}
+
+export function formatMoney(paise: number, currency = "INR"): string {
+  try {
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency,
+      maximumFractionDigits: paise % 100 === 0 ? 0 : 2,
+    }).format(paise / 100);
+  } catch {
+    return `${(paise / 100).toFixed(2)} ${currency}`;
+  }
 }
