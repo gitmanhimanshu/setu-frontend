@@ -129,7 +129,7 @@ export default function UpgradeCard({
   }
 
   return (
-    <section id="upgrade" className="rounded-xl border border-line bg-surface p-5">
+    <section id="upgrade" className="scroll-mt-24 rounded-xl border border-line bg-surface p-5">
       <div className="flex items-center gap-2">
         {isPro ? (
           <BadgeCheck size={15} className="text-ink-2" aria-hidden="true" />

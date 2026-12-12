@@ -179,6 +179,13 @@ function Panel({
     load();
   }, [load]);
 
+  // Arriving from /pricing#upgrade: the card only exists once stats have loaded.
+  useEffect(() => {
+    if (stats && window.location.hash === "#upgrade") {
+      document.getElementById("upgrade")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [stats]);
+
   if (error) {
     return (
       <main className="min-h-[60vh] grid place-items-center px-6">
@@ -210,7 +217,16 @@ function Panel({
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">Dashboard</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {stats.payments_enabled && stats.plan !== "pro" && (
+            <a
+              href="#upgrade"
+              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--accent)] text-white text-sm font-semibold hover:opacity-90 transition-opacity"
+            >
+              <Sparkles size={14} />
+              Upgrade
+            </a>
+          )}
           <button
             onClick={load}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line bg-surface text-sm font-medium hover:border-[var(--border-strong)] transition-colors"

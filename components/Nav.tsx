@@ -56,7 +56,7 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
             Setu
           </Link>
 
-          <div className="hidden md:flex items-center gap-0.5 text-sm">
+          <div className="hidden lg:flex items-center gap-0.5 text-sm">
             {links.map((link) => {
               const active =
                 link.href === "/" || link.href === "/docs"
@@ -139,7 +139,7 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
             <button
               data-tour="mobile-menu"
               onClick={() => setOpen((v) => !v)}
-              className="md:hidden grid place-items-center w-8 h-8 rounded-md text-[var(--text-secondary)]"
+              className="lg:hidden grid place-items-center w-8 h-8 rounded-md text-[var(--text-secondary)]"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
             >
@@ -149,7 +149,7 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
         </nav>
 
         {open && (
-          <div className="md:hidden border-t border-[var(--border)] px-6 py-3 flex flex-col gap-1 text-sm">
+          <div className="lg:hidden border-t border-[var(--border)] px-6 py-3 flex flex-col gap-1 text-sm">
             {links.map((link) => (
               <Link
                 key={link.href}

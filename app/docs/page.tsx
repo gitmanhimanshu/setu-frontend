@@ -424,7 +424,7 @@ function B({ children }: { children: React.ReactNode }) {
 
 function Code({ children }: { children: React.ReactNode }) {
   return (
-    <code className="rounded bg-[var(--surface-2)] border border-[var(--border)] px-1.5 py-0.5 text-[0.85em]">
+    <code className="rounded bg-[var(--surface-2)] border border-[var(--border)] px-1.5 py-0.5 text-[0.85em] [overflow-wrap:anywhere]">
       {children}
     </code>
   );

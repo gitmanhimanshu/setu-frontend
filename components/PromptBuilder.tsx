@@ -212,31 +212,31 @@ Filter out invalid MX domains and anyone marked \`already_contacted\`, take up t
       </div>
 
       {/* How to Write a Good Prompt: Weak vs Strong */}
-      <div className="grid gap-5 md:grid-cols-2 items-stretch">
-        <div className="flex flex-col rounded-2xl border border-[var(--critical)]/25 bg-[var(--surface)] p-6">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 items-stretch">
+        <div className="flex min-w-0 flex-col rounded-2xl border border-[var(--critical)]/25 bg-[var(--surface)] p-6">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--critical)]">
             <XCircle size={14} />
             Weak Prompt (Avoid)
           </div>
-          <p className="mt-3 rounded-xl bg-[var(--surface-2)] p-3.5 text-xs font-mono text-[var(--text-secondary)] leading-relaxed">
+          <p className="mt-3 rounded-xl bg-[var(--surface-2)] p-3.5 text-xs font-mono text-[var(--text-secondary)] leading-relaxed [overflow-wrap:anywhere]">
             &ldquo;Find remote tech jobs and email HR my resume.&rdquo;
           </p>
-          <ul className="mt-4 space-y-2 text-xs text-[var(--text-secondary)]">
+          <ul className="mt-4 space-y-2 text-xs text-[var(--text-secondary)] [overflow-wrap:anywhere]">
             <li>• Too vague — AI stops after finding 1–2 jobs or asks repeated clarifying questions.</li>
             <li>• Doesn&apos;t specify word length, so models write 350-word generic cover letters recruiters skip.</li>
             <li>• Doesn&apos;t remind the model to verify MX records or check `already_contacted`.</li>
           </ul>
         </div>
 
-        <div className="flex flex-col rounded-2xl border border-[var(--good)]/25 bg-[var(--surface)] p-6">
+        <div className="flex min-w-0 flex-col rounded-2xl border border-[var(--good)]/25 bg-[var(--surface)] p-6">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--good-text)]">
             <CheckCircle2 size={14} />
             Strong Prompt (High Reply Rate)
           </div>
-          <p className="mt-3 rounded-xl bg-[var(--surface-2)] p-3.5 text-xs font-mono text-[var(--text-primary)] leading-relaxed">
+          <p className="mt-3 rounded-xl bg-[var(--surface-2)] p-3.5 text-xs font-mono text-[var(--text-primary)] leading-relaxed [overflow-wrap:anywhere]">
             &ldquo;Call `search_jobs(query=&apos;Python FastAPI&apos;, remote_only=True)` + `find_multiple_company_emails(min_emails=5)`. Pick my backend resume, skip contacted emails, keep each pitch under 110 words referencing 1 real metric, and show drafts first.&rdquo;
           </p>
-          <ul className="mt-4 space-y-2 text-xs text-[var(--text-secondary)]">
+          <ul className="mt-4 space-y-2 text-xs text-[var(--text-secondary)] [overflow-wrap:anywhere]">
             <li className="flex items-start gap-1.5">
               <Sparkles size={12} className="text-[var(--accent)] shrink-0 mt-0.5" />
               Forces a minimum batch (`min_emails=5`) and exact tech stack match.
