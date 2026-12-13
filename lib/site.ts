@@ -509,7 +509,7 @@ export const TOOLS: Tool[] = [
     input: [
       { name: "company_domain", type: "string", required: true, desc: "Company domain or URL (e.g. 'razorpay.com')" },
       { name: "max_pages", type: "int", required: false, desc: "Max pages to crawl on the domain. Default 6" },
-      { name: "exhaustive", type: "bool", required: false, desc: "Also try Certificate-Transparency subdomains, ~40 extra career/contact paths (incl. /career, /vacancies, German/Spanish/French pages), gzipped sitemaps, job-description PDFs and archived copies of the site. Slower (up to ~30s). Emails with archived=true came from an old snapshot. Default false" },
+      { name: "exhaustive", type: "bool", required: false, desc: "Also try Certificate-Transparency subdomains, ~40 extra career/contact paths (incl. /career, /vacancies, German/Spanish/French pages), JavaScript-only pages rendered by Jina Reader, gzipped sitemaps, job-description PDFs, job boards that publish the address (web search) and archived copies of the site. Slower (up to ~30s). Emails with archived=true came from an old snapshot. Default false" },
     ],
     output: "success, domain, pages_checked[], emails[], ats_links[], exhaustive_sources[]",
     example: `{
@@ -579,7 +579,7 @@ export const TOOLS: Tool[] = [
       { name: "min_emails", type: "int", required: false, desc: "Minimum verified uncontacted emails to collect (1-30). Default 5" },
       { name: "max_pages_per_company", type: "int", required: false, desc: "Max deep pages per domain (1-15). Default 8" },
       { name: "max_companies", type: "int", required: false, desc: "Max companies to crawl per run (1-20). Default 12" },
-      { name: "exhaustive", type: "bool", required: false, desc: "If the target is still not met, re-crawl up to 4 companies that gave nothing with the slower sources (CT-log subdomains, extra paths, gz sitemaps, PDFs, web archive). Default true" },
+      { name: "exhaustive", type: "bool", required: false, desc: "If the target is still not met, re-crawl up to 4 companies that gave nothing with the slower sources (CT-log subdomains, extra paths, JS-rendered pages, gz sitemaps, PDFs, web search, web archive). Default true" },
     ],
     output: "success, target_met, usable_emails_count, companies_crawled[], emails[], rescue_pass, next_step_hint",
     example: `{
