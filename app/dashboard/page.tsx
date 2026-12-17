@@ -260,7 +260,7 @@ function Panel({
                 <Meter
                   label={stats.plan === "pro" ? "Today's Pro quota" : "Today's Free quota"}
                   used={stats.sent_last_24h ?? 0}
-                  total={stats.daily_limit ?? (stats.plan === "pro" ? 50 : 25)}
+                  total={stats.daily_limit ?? (stats.plan === "pro" ? 80 : 25)}
                 />
                 <div className="grid grid-cols-2 gap-4">
                   <StatTile
@@ -275,14 +275,14 @@ function Panel({
                       stats.free_remaining ??
                       Math.max(
                         0,
-                        (stats.daily_limit ?? (stats.plan === "pro" ? 50 : 25)) -
+                        (stats.daily_limit ?? (stats.plan === "pro" ? 80 : 25)) -
                           (stats.sent_last_24h ?? 0)
                       )
                     }`}
                     note={
                       stats.plan === "pro" && stats.subscription_ends_at
-                        ? `of ${stats.daily_limit ?? 50}/day · renews ${new Date(stats.subscription_ends_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
-                        : `of ${stats.daily_limit ?? (stats.plan === "pro" ? 50 : 25)} today`
+                        ? `of ${stats.daily_limit ?? 80}/day · renews ${new Date(stats.subscription_ends_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
+                        : `of ${stats.daily_limit ?? (stats.plan === "pro" ? 80 : 25)} today`
                     }
                   />
                 </div>
@@ -475,7 +475,7 @@ function AccountCard({
           <div className="flex items-center justify-between gap-3">
             <dt className="text-[var(--text-secondary)]">Daily limit</dt>
             <dd className="font-medium text-[var(--text-primary)] tabular">
-              {stats.daily_limit ?? (stats.plan === "pro" ? 50 : 25)} / day
+              {stats.daily_limit ?? (stats.plan === "pro" ? 80 : 25)} / day
             </dd>
           </div>
 

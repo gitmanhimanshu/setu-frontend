@@ -37,7 +37,7 @@ export const PRO_PRICE_LABEL = "₹499";
 export const LIMITS = {
   perDay: 25, // Free tier daily limit
   freePerDay: 25,
-  proPerDay: 50,
+  proPerDay: 80,
   perBatch: 25,
   defaultDelaySeconds: 5,
   freeEmails: 25, // alias kept for backwards compatibility
@@ -124,7 +124,7 @@ export const TOOLS: Tool[] = [
   "total_sent": 3,
   "free_email_limit": 25,
   "free_remaining": 22,
-  "pro_email_limit": 50,
+  "pro_email_limit": 80,
   "sent_last_24h": 3,
   "daily_limit": 25,
   "remaining_today": 22,
