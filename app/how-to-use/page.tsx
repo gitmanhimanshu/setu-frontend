@@ -349,6 +349,16 @@ export default function HowToUsePage() {
                   </code>
                 </div>
               </div>
+
+              <div className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--plane)] p-4">
+                <div>
+                  <p className="font-semibold text-sm">OpenCode / Codex CLI / Gemini CLI</p>
+                  <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                    Add <code className="font-mono text-[11px] break-all">{MCP_URL}</code> as a remote MCP server and sign in with Google. Exact commands for each CLI are in the{" "}
+                    <Link href="/docs#install" className="underline underline-offset-2">docs</Link>.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>

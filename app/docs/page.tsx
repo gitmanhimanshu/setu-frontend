@@ -9,7 +9,7 @@ import { LIMITS, MCP_URL } from "@/lib/site";
 export const metadata: Metadata = buildPageMetadata({
   title: "Documentation — Connect Claude, ChatGPT, Cursor & VS Code",
   description:
-    "Connect Setu MCP to Claude, ChatGPT, Claude Code, VS Code, or Windsurf. One URL, one Google sign-in — zero local install.",
+    "Connect Setu MCP to Claude, ChatGPT, Claude Code, OpenCode, Codex CLI, Gemini CLI, VS Code, or Windsurf. One URL, one Google sign-in — zero local install.",
   path: "/docs",
   keywords: [
     "Setu MCP documentation",
@@ -79,6 +79,72 @@ export default function Docs() {
               code={`claude mcp add --transport http setu ${MCP_URL}`}
             />
           </div>
+
+          <H3>OpenCode</H3>
+          <p className="mt-3 text-ink-2 leading-relaxed">
+            Add Setu as a remote server in <Code>opencode.json</Code>. OpenCode
+            handles OAuth on its own.
+          </p>
+          <div className="mt-3">
+            <CodeBlock
+              lang="json"
+              filename="opencode.json"
+              code={`{
+  "mcp": {
+    "setu": {
+      "type": "remote",
+      "url": "${MCP_URL}",
+      "enabled": true
+    }
+  }
+}`}
+            />
+          </div>
+          <p className="mt-3 text-sm text-ink-2 leading-relaxed">
+            Then run <Code>opencode mcp auth setu</Code> to sign in with Google.
+            If your OpenCode version nests servers under{" "}
+            <Code>mcp.servers</Code>, put the same entry there.
+          </p>
+
+          <H3>Codex CLI</H3>
+          <div className="mt-3">
+            <CodeBlock
+              lang="bash"
+              code={`codex mcp add setu --url ${MCP_URL}
+codex mcp login setu`}
+            />
+          </div>
+          <p className="mt-3 text-sm text-ink-2 leading-relaxed">
+            Or add it by hand to <Code>~/.codex/config.toml</Code>:
+          </p>
+          <div className="mt-3">
+            <CodeBlock
+              lang="toml"
+              filename="config.toml"
+              code={`[mcp_servers.setu]
+url = "${MCP_URL}"`}
+            />
+          </div>
+          <p className="mt-3 text-sm text-ink-2 leading-relaxed">
+            On older Codex versions, OAuth login may also need{" "}
+            <Code>experimental_use_rmcp_client = true</Code> at the top of that
+            file.
+          </p>
+
+          <H3>Gemini CLI</H3>
+          <div className="mt-3">
+            <CodeBlock
+              lang="bash"
+              code={`gemini mcp add --transport http setu ${MCP_URL}`}
+            />
+          </div>
+          <p className="mt-3 text-sm text-ink-2 leading-relaxed">
+            Start <Code>gemini</Code>, run <Code>/mcp auth setu</Code>, and
+            finish the Google sign-in in your browser. Check the connection
+            with <Code>/mcp</Code>. To edit by hand, use an{" "}
+            <Code>httpUrl</Code> entry under <Code>mcpServers</Code> in{" "}
+            <Code>~/.gemini/settings.json</Code>.
+          </p>
 
           <H3>VS Code</H3>
           <p className="mt-3 text-ink-2 leading-relaxed">
