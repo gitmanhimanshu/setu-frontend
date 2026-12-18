@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Shield, ArrowRight, Sparkles, Layers, Zap } from "lucide-react";
+import { Shield, ArrowRight } from "lucide-react";
 import { SETU_URL } from "@/lib/site";
 
 const TEASER_HINTS = [
@@ -53,107 +53,48 @@ export default function ContextFirewallAnnouncement() {
       aria-label="New Product Announcement"
       className="relative w-full max-w-5xl mx-auto"
     >
-      {/* Outer animated neon glow wrapper */}
-      <div className="relative group">
-        {/* Continuous subtle animated glow behind the border */}
-        <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-blue-500 via-cyan-400 to-violet-600 opacity-40 blur-sm group-hover:opacity-85 transition duration-500 animate-pulse pointer-events-none" />
-
-        <a
-          href="https://context-firewall.vercel.app/"
-          target="_blank"
-          rel="noreferrer noopener"
-          onClick={trackClick}
-          className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 rounded-2xl border border-cyan-400/50 bg-[#070d1e]/95 px-4 py-3 sm:px-5 sm:py-3 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-cyan-300 hover:shadow-[0_0_35px_-5px_rgba(6,182,212,0.45)]"
-        >
-          {/* Subtle animated light flare */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
-            <div className="absolute -top-10 left-1/4 h-24 w-48 rounded-full bg-cyan-500/10 blur-xl animate-pulse" />
-          </div>
-
-          {/* Left: "WE ARE BUILDING" badge + Shield + Product Name + Tagline */}
-          <div className="relative z-10 flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
-            {/* "WE ARE BUILDING" highlighted badge */}
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/15 px-2.5 py-1 text-[11px] font-mono font-bold tracking-wider text-cyan-300 border border-cyan-400/40 shadow-sm shrink-0">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-80" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400" />
-              </span>
-              WE ARE BUILDING
-            </span>
-
-            {/* Shield Icon + Context Firewall */}
-            <div className="flex items-center gap-2 shrink-0">
-              <div className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/20 border border-cyan-400/50 shadow-inner group-hover:scale-105 transition-transform">
-                <Shield className="h-4 w-4 text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
-              </div>
-              <span className="font-mono font-bold text-sm sm:text-base text-white tracking-tight">
-                Context<span className="text-cyan-400">Firewall</span>
-              </span>
-            </div>
-
-            <span className="hidden sm:inline text-white/20">|</span>
-
-            {/* Rotating Supporting Message */}
-            <div className="hidden md:flex items-center gap-1.5 text-xs text-gray-300 truncate">
-              <span className="text-gray-400">AI coding agents don&apos;t need more context:</span>
-              <div className="overflow-hidden h-5 inline-flex items-center">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={hintIndex}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.25 }}
-                    className="font-semibold text-cyan-300 text-xs flex items-center gap-1"
-                  >
-                    <Sparkles className="w-3 h-3 text-cyan-400 shrink-0" />
-                    {TEASER_HINTS[hintIndex]}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Micro Data-Stream + HIGHLIGHTED GO BUTTON */}
-          <div className="relative z-10 flex items-center justify-between sm:justify-end gap-3 shrink-0">
-            {/* Micro Data-Stream particles (visible on lg screens) */}
-            <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/50 border border-white/10 text-[10px] font-mono text-gray-400">
-              <span className="text-red-400/90 font-medium">Messy</span>
+      {/* Thin one-line strip */}
+      <a
+        href="https://context-firewall.vercel.app/"
+        target="_blank"
+        rel="noreferrer noopener"
+        onClick={trackClick}
+        className="group flex h-8 items-center justify-between gap-3 rounded-full border border-indigo-400/30 bg-gradient-to-r from-indigo-950 via-[#14123a] to-violet-950 px-3 sm:px-4 text-xs shadow-md shadow-indigo-500/10 ring-1 ring-inset ring-white/5 transition-all duration-200 hover:border-violet-300/60 hover:shadow-indigo-500/25"
+      >
+        <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+          <span className="relative flex h-1.5 w-1.5 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-80" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          </span>
+          <span className="hidden sm:inline shrink-0 font-mono text-[10px] font-bold tracking-wider text-violet-200/90">
+            WE ARE BUILDING
+          </span>
+          <Shield className="h-3.5 w-3.5 shrink-0 text-violet-300" />
+          <span className="shrink-0 font-mono text-xs font-bold tracking-tight text-white">
+            Context<span className="bg-gradient-to-r from-sky-300 to-violet-300 bg-clip-text text-transparent">Firewall</span>
+          </span>
+          <span className="hidden md:inline text-white/20">|</span>
+          <span className="hidden md:block h-4 min-w-0 overflow-hidden">
+            <AnimatePresence mode="wait">
               <motion.span
-                animate={{ x: [0, 3, 0] }}
-                transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-                className="text-cyan-400"
+                key={hintIndex}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.25 }}
+                className="block truncate text-[11px] font-medium leading-4 text-indigo-100/80"
               >
-                →
+                {TEASER_HINTS[hintIndex]}
               </motion.span>
-              <span className="text-cyan-300 font-semibold px-1 py-0.5 rounded bg-blue-500/20 border border-blue-400/30">
-                🛡️ Filter
-              </span>
-              <motion.span
-                animate={{ x: [0, 3, 0] }}
-                transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut", delay: 0.3 }}
-                className="text-cyan-400"
-              >
-                →
-              </motion.span>
-              <span className="text-emerald-400 font-medium">Relevant</span>
-            </div>
+            </AnimatePresence>
+          </span>
+        </div>
 
-            {/* Highly Highlighted GO / EXPLORE Button */}
-            <div className="relative flex items-center">
-              {/* Glowing Aura behind button */}
-              <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-600 opacity-70 blur-sm group-hover:opacity-100 transition duration-300 animate-pulse pointer-events-none" />
-
-              <span className="relative inline-flex items-center gap-2 px-4 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 text-xs sm:text-sm font-bold text-white tracking-wide shadow-lg border border-cyan-200/50 group-hover:scale-105 active:scale-95 transition-all duration-200">
-                <span>Explore</span>
-                <div className="flex items-center justify-center w-5 h-5 rounded-full bg-white/20 border border-white/40 group-hover:bg-white group-hover:text-blue-900 transition-all">
-                  <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
-                </div>
-              </span>
-            </div>
-          </div>
-        </a>
-      </div>
+        <span className="flex shrink-0 items-center gap-1 text-[11px] font-semibold text-sky-200 group-hover:text-white">
+          Explore
+          <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </a>
     </aside>
   );
 }
