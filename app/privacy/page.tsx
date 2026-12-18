@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage, { Section, Table } from "@/components/LegalPage";
 import { buildPageMetadata } from "@/lib/seo";
-import { CONTACT_EMAIL, GITHUB_URL } from "@/lib/site";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/privacy",
 });
 
-const UPDATED = "10 December 2026";
+const UPDATED = "18 December 2026";
 
 export default function Privacy() {
   return (
@@ -242,7 +242,7 @@ export default function Privacy() {
       <Section title="How your data is protected">
         <p>
           Setu protects the data it holds with these measures. They are
-          implemented in the open-source code, so you can verify them.
+          built into how Setu works, not just promised on this page.
         </p>
         <ul className="list-disc pl-5 space-y-1.5">
           <li>
@@ -427,22 +427,6 @@ export default function Privacy() {
         <p>
           Emails already delivered cannot be recalled — they are in the
           recipient&apos;s mailbox, outside Setu&apos;s reach.
-        </p>
-      </Section>
-
-      <Section title="Reading the code">
-        <p>
-          Setu is open source. If a claim on this page matters to you, you can
-          check it against the implementation rather than take our word for it:{" "}
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="text-[var(--accent)] hover:underline"
-          >
-            {GITHUB_URL.replace("https://", "")}
-          </a>
-          .
         </p>
       </Section>
 

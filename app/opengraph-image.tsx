@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Setu — Open-Source Gmail MCP Server for AI Assistants";
+export const alt = "Setu — Gmail MCP Server for AI Assistants";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -76,7 +76,7 @@ export default function OpenGraphImage() {
             Bridge AI to Opportunity.
           </div>
           <div style={{ fontSize: "28px", color: "#cbd5e1", lineHeight: 1.4 }}>
-            Open-source Gmail MCP server for Claude, ChatGPT, and Cursor. Send personalized
+            Gmail MCP server for Claude, ChatGPT, and Cursor. Send personalized
             job applications, outreach, and same-thread follow-ups directly from your Gmail.
           </div>
         </div>
@@ -88,7 +88,7 @@ export default function OpenGraphImage() {
           <span>|</span>
           <span>Same-Thread Follow-ups</span>
           <span>|</span>
-          <span>Free Open Source</span>
+          <span>Free to start</span>
         </div>
       </div>
     ),

@@ -36,7 +36,7 @@ import { CLIENTS, FAQS, LIMITS, MCP_URL, TAGLINE, GITHUB_URL } from "@/lib/site"
 
 export const metadata: Metadata = buildPageMetadata({
   description:
-    "Setu is a 100% open-source Gmail MCP server for Claude, ChatGPT, and Cursor. Send personalized job applications, recruiter outreach, and same-thread follow-ups directly from your own Gmail — send-only access, never reads your inbox.",
+    "Setu is a Gmail MCP server for Claude, ChatGPT, and Cursor. Send personalized job applications, recruiter outreach, and same-thread follow-ups directly from your own Gmail — send-only access, never reads your inbox.",
   path: "/",
 });
 
@@ -146,10 +146,12 @@ export default function Home() {
 
         <div className="mx-auto max-w-6xl px-6 pt-3 pb-16 sm:pt-5 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
+            {/* Open-source badge: hidden for now, uncomment to bring it back.
             <span className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]">
               <Sparkles size={12} className="text-[var(--accent)]" />
               100% Open-Source MCP Server
             </span>
+            */}
 
             <div className="mt-7 flex items-center gap-3">
               <Logo size={44} />
@@ -175,9 +177,11 @@ export default function Home() {
               Opportunity.
             </h1>
 
+            {/* Open-source subtitle: hidden for now, uncomment to bring it back.
             <h2 className="mt-5 text-xl sm:text-2xl font-medium text-[var(--text-primary)] tracking-tight">
               The 100% Open-Source Email MCP Server
             </h2>
+            */}
 
             <p
               lang="hi"
@@ -187,7 +191,7 @@ export default function Home() {
             </p>
 
             <p className="mt-4 text-lg text-[var(--text-secondary)] leading-relaxed max-w-xl">
-              Setu is a free, fully open-source MCP server with <strong className="text-[var(--text-primary)]">built-in job search &amp; deep company crawling</strong> — works out of the box with zero external plugins, and pairs with tools like Firecrawl, Exa, LinkedIn, or Naukri to make your outreach even more powerful.
+              Setu is a free MCP server with <strong className="text-[var(--text-primary)]">built-in job search &amp; deep company crawling</strong> — works out of the box with zero external plugins, and pairs with tools like Firecrawl, Exa, LinkedIn, or Naukri to make your outreach even more powerful.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -213,7 +217,7 @@ export default function Home() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] font-medium hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] transition-all"
               >
                 <GithubMark />
-                Open Source
+                GitHub
               </a>
             </div>
           </div>

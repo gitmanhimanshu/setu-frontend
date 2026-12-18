@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage, { Section } from "@/components/LegalPage";
 import { buildPageMetadata } from "@/lib/seo";
-import { CONTACT_EMAIL, GITHUB_URL, LIMITS, PRO_PRICE_LABEL } from "@/lib/site";
+import { CONTACT_EMAIL, LIMITS, PRO_PRICE_LABEL } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service",
@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/terms",
 });
 
-const UPDATED = "10 December 2026";
+const UPDATED = "18 December 2026";
 
 export default function Terms() {
   return (
@@ -189,21 +189,10 @@ export default function Terms() {
         </p>
       </Section>
 
-      <Section title="The code">
+      <Section title="Name and logo">
         <p>
-          Setu is open source and released under the MIT licence. The licence
-          covers the code — it does not grant use of the Setu name or logo, and
-          it is separate from these terms, which cover the hosted service at this
-          domain. You are free to read, fork, and self-host:{" "}
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="text-[var(--accent)] hover:underline"
-          >
-            {GITHUB_URL.replace("https://", "")}
-          </a>
-          .
+          The Setu name and logo are not licensed for use without permission.
+          These terms cover the hosted service at this domain.
         </p>
       </Section>
 

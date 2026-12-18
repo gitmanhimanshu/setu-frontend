@@ -43,9 +43,11 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
         scrolled && "shadow-[0_1px_0_var(--border)]"
       )}
     >
+      {/* Open-source announcement banner: hidden for now, uncomment to bring it back.
       <div className="bg-[var(--text-primary)] text-[var(--plane)] text-center py-2.5 px-4 text-sm font-medium">
         🎉 Setu is now 100% Open-Source! <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:opacity-80 transition-opacity font-semibold ml-1">Star us on GitHub</a>
       </div>
+      */}
       <div className="glass border-b border-[var(--border)]">
         <nav className="mx-auto max-w-6xl xl:max-w-7xl px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
           <Link
