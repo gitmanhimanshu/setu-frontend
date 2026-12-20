@@ -80,11 +80,20 @@ export const CLIENTS = [
   { name: "Claude", note: "claude.ai connectors", tested: true },
   { name: "Claude Code", note: "CLI", tested: true },
   { name: "ChatGPT", note: "Developer mode, paid plans", tested: true },
+  { name: "OpenCode", note: "remote MCP", tested: true },
+  { name: "Antigravity", note: "via mcp-remote bridge", tested: true },
   { name: "Cursor", note: "remote MCP", tested: false },
   { name: "VS Code", note: "MCP extension", tested: false },
   { name: "Windsurf", note: "remote MCP", tested: false },
+  { name: "Codex CLI", note: "remote MCP", tested: false },
+  { name: "Antigravity CLI", note: "agy", tested: false },
+  { name: "Gemini CLI", note: "paid API key only", tested: false },
   { name: "Cline", note: "remote MCP", tested: false },
   { name: "Continue.dev", note: "remote MCP", tested: false },
+  { name: "Roo Code", note: "remote MCP", tested: false },
+  { name: "Zed", note: "remote MCP", tested: false },
+  { name: "Goose", note: "Streamable HTTP", tested: false },
+  { name: "Le Chat", note: "Mistral custom connector", tested: false },
 ];
 
 export type Tool = {
@@ -606,7 +615,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Which assistants work with Setu?",
-    a: "Claude (claude.ai connectors), Claude Code, and ChatGPT (Developer mode, paid plans) are tested. Setu speaks standard Streamable HTTP MCP with OAuth, so other spec-compliant clients — Cursor, VS Code, Windsurf, Cline, Continue.dev — should work, but we haven't verified each one.",
+    a: "Claude (claude.ai connectors), Claude Code, ChatGPT (Developer mode, paid plans), OpenCode and Antigravity (through the mcp-remote bridge) are tested. Setu speaks standard Streamable HTTP MCP with OAuth, so other spec-compliant clients — Cursor, VS Code, Windsurf, Codex CLI, Cline, Continue.dev, Roo Code, Zed, Goose, Le Chat — should work, but we haven't verified each one. The docs have a setup section for every client listed.",
   },
   {
     q: "How is Gmail authenticated?",

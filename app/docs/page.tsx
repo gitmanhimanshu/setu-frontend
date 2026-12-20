@@ -9,7 +9,7 @@ import { LIMITS, MCP_URL } from "@/lib/site";
 export const metadata: Metadata = buildPageMetadata({
   title: "Documentation — Connect Claude, ChatGPT, Cursor & VS Code",
   description:
-    "Connect Setu MCP to Claude, ChatGPT, Claude Code, OpenCode, Codex CLI, Gemini CLI, VS Code, or Windsurf. One URL, one Google sign-in — zero local install.",
+    "Connect Setu MCP to Claude, ChatGPT, Claude Code, OpenCode, Cursor, Codex CLI, Antigravity, VS Code, Windsurf, Cline, Zed, Goose, or Le Chat. One URL, one Google sign-in — zero local install.",
   path: "/docs",
   keywords: [
     "Setu MCP documentation",
@@ -145,6 +145,11 @@ url = "${MCP_URL}"`}
             <Code>httpUrl</Code> entry under <Code>mcpServers</Code> in{" "}
             <Code>~/.gemini/settings.json</Code>.
           </p>
+          <Note>
+            Since June 2026, Gemini CLI no longer signs in individual Google
+            accounts; it needs a paid Gemini API key. Free users should use
+            Antigravity CLI (below) or another client.
+          </Note>
 
           <H3>VS Code</H3>
           <p className="mt-3 text-ink-2 leading-relaxed">
@@ -213,6 +218,172 @@ url = "${MCP_URL}"`}
             built-in OAuth misbehaves — Cursor and Cline included. Requires
             Node.js installed.
           </Note>
+
+          <H3>Cursor</H3>
+          <p className="mt-3 text-ink-2 leading-relaxed">
+            Add Setu to <Code>~/.cursor/mcp.json</Code> (or the project&apos;s{" "}
+            <Code>.cursor/mcp.json</Code>), then approve the Google sign-in when
+            Cursor asks.
+          </p>
+          <div className="mt-3">
+            <CodeBlock
+              lang="json"
+              filename="mcp.json"
+              code={`{
+  "mcpServers": {
+    "setu": { "url": "${MCP_URL}" }
+  }
+}`}
+            />
+          </div>
+          <Note>
+            Cursor&apos;s OAuth for remote servers has had bugs in some versions.
+            If the sign-in never starts, use the <Code>mcp-remote</Code> bridge
+            from the Antigravity section above.
+          </Note>
+
+          <H3>Cline, Continue.dev, Roo Code</H3>
+          <p className="mt-3 text-ink-2 leading-relaxed">
+            Each tool takes the same URL in its own config file.
+          </p>
+          <p className="mt-4 text-sm font-medium">Cline</p>
+          <p className="mt-1 text-sm text-ink-2 leading-relaxed">
+            MCP Servers icon → Configure → Configure MCP Servers, then add:
+          </p>
+          <div className="mt-3">
+            <CodeBlock
+              lang="json"
+              filename="cline_mcp_settings.json"
+              code={`{
+  "mcpServers": {
+    "setu": {
+      "type": "streamableHttp",
+      "url": "${MCP_URL}",
+      "disabled": false
+    }
+  }
+}`}
+            />
+          </div>
+          <p className="mt-5 text-sm font-medium">Continue.dev</p>
+          <p className="mt-1 text-sm text-ink-2 leading-relaxed">
+            In <Code>~/.continue/config.yaml</Code> (<Code>mcpServers</Code> is a
+            list, and the type is spelled with a hyphen):
+          </p>
+          <div className="mt-3">
+            <CodeBlock
+              lang="yaml"
+              filename="config.yaml"
+              code={`mcpServers:
+  - name: Setu
+    type: streamable-http
+    url: ${MCP_URL}`}
+            />
+          </div>
+          <p className="mt-5 text-sm font-medium">Roo Code</p>
+          <p className="mt-1 text-sm text-ink-2 leading-relaxed">
+            MCP settings → Edit Global MCP. Roo Code needs the transport type
+            written out:
+          </p>
+          <div className="mt-3">
+            <CodeBlock
+              lang="json"
+              filename="mcp_settings.json"
+              code={`{
+  "mcpServers": {
+    "setu": { "type": "streamable-http", "url": "${MCP_URL}" }
+  }
+}`}
+            />
+          </div>
+          <Note>
+            We have not run these three against Setu. Whether they start the
+            Google sign-in on their own differs by version. If yours does not,
+            use the <Code>mcp-remote</Code> bridge from the Antigravity section.
+          </Note>
+
+          <H3>Zed</H3>
+          <p className="mt-3 text-ink-2 leading-relaxed">
+            Open the settings file (<Code>zed: open settings file</Code>) and add
+            a remote context server. With no <Code>Authorization</Code> header,
+            Zed starts the standard MCP sign-in on its own.
+          </p>
+          <div className="mt-3">
+            <CodeBlock
+              lang="json"
+              filename="settings.json"
+              code={`{
+  "context_servers": {
+    "setu": { "url": "${MCP_URL}" }
+  }
+}`}
+            />
+          </div>
+          <p className="mt-3 text-sm text-ink-2 leading-relaxed">
+            Check Settings → AI → MCP Servers: a green dot beside{" "}
+            <Code>setu</Code> means it is connected.
+          </p>
+
+          <H3>Goose</H3>
+          <p className="mt-3 text-ink-2 leading-relaxed">
+            Run <Code>goose configure</Code>, choose <B>Add Extension</B> →{" "}
+            <B>Remote Extension (Streamable HTTP)</B>, name it <Code>Setu</Code>{" "}
+            and paste the URL. Or edit <Code>~/.config/goose/config.yaml</Code>:
+          </p>
+          <div className="mt-3">
+            <CodeBlock
+              lang="yaml"
+              filename="config.yaml"
+              code={`extensions:
+  setu:
+    type: streamable_http
+    name: Setu
+    enabled: true
+    uri: ${MCP_URL}
+    timeout: 300`}
+            />
+          </div>
+          <p className="mt-3 text-sm text-ink-2 leading-relaxed">
+            Goose does not take SSE-only servers; Setu uses Streamable HTTP, so
+            it fits. In the desktop app: Extensions → Add custom extension.
+          </p>
+
+          <H3>Antigravity CLI (agy)</H3>
+          <p className="mt-3 text-ink-2 leading-relaxed">
+            Google replaced Gemini CLI with Antigravity CLI. Add Setu as a remote
+            HTTP server, then open <Code>/mcp</Code> inside it to check the
+            connection:
+          </p>
+          <div className="mt-3">
+            <CodeBlock
+              lang="bash"
+              code={`agy mcp add --type http setu ${MCP_URL}`}
+            />
+          </div>
+          <p className="mt-3 text-sm text-ink-2 leading-relaxed">
+            By hand, the entry goes in <Code>~/.gemini/config/mcp_config.json</Code>{" "}
+            and the address key is <Code>serverUrl</Code> — plain{" "}
+            <Code>url</Code> is not read there.
+          </p>
+          <Note>
+            Untested by us. The Antigravity IDE&apos;s own sign-in for remote
+            servers is broken (see above), and the CLI may behave the same way.
+            If it does, use the <Code>mcp-remote</Code> bridge.
+          </Note>
+
+          <H3>Mistral Le Chat</H3>
+          <Steps
+            items={[
+              <>Le Chat → Intelligence → <B>Connectors</B> → <B>Add Connector</B></>,
+              <>Open the <B>Custom MCP Connector</B> tab</>,
+              <>Name it <Code>Setu</Code> (no spaces or special characters) and paste the URL</>,
+              <>Sign in with Google when asked</>,
+            ]}
+          />
+          <p className="mt-3 text-sm text-ink-2 leading-relaxed">
+            Adding a connector needs an admin of the Le Chat workspace; on a
+            personal account that is you. Mistral has not reviewed Setu.
+          </p>
         </section>
 
         {/* The warning */}
