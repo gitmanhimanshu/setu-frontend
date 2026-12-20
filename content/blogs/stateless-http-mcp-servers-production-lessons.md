@@ -25,4 +25,4 @@ Because Google OAuth does not support Dynamic Client Registration (DCR), FastMCP
 
 Edge proxies like Cloudflare enforce a 100-second HTTP read ceiling. Wrapping blocking Gmail API calls in `asyncio.to_thread(...)`, bounding Drive PDF fetches, and adding a 70-second batch budget prevents mid-batch `524` drops.
 
-Browse the open-source implementation on [GitHub](https://github.com/gitmanhimanshu/Email_automation) or explore our [API Reference](/docs/api).
+Explore the [API Reference](/docs/api) for the tools and their limits.

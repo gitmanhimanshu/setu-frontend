@@ -45,4 +45,4 @@ Because Setu sends directly through your own Gmail account:
 2. Every recruiter or client reply lands directly in **your Gmail Inbox**.
 3. You stay 100% in control—and can revoke Setu's access anytime in one click at `myaccount.google.com/permissions`.
 
-Read our full [Privacy Policy](/privacy) or inspect the open-source code on [GitHub](https://github.com/gitmanhimanshu/Email_automation) to verify every line yourself.
+Read our full [Privacy Policy](/privacy) for exactly what Setu collects, how it is protected, and how to delete it.

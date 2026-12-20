@@ -98,11 +98,11 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
             <div className="hidden xl:flex items-center gap-1.5">
               <span className="mx-1.5 h-4 w-px bg-[var(--border)]" aria-hidden="true" />
               <a
-                href={GITHUB_URL}
+                href={AUTHOR.github}
                 target="_blank"
                 rel="noreferrer noopener"
                 className="grid place-items-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-                aria-label="Repository GitHub"
+                aria-label="Himanshu Yadav on GitHub"
                 title="GitHub"
               >
                 <GithubMark />

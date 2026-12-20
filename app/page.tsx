@@ -210,6 +210,7 @@ export default function Home() {
               >
                 How to use
               </Link>
+              {/* Repository link hidden for now; restore it when the source link should be public again.
               <a
                 href={GITHUB_URL}
                 target="_blank"
@@ -219,6 +220,7 @@ export default function Home() {
                 <GithubMark />
                 GitHub
               </a>
+              */}
             </div>
           </div>
 

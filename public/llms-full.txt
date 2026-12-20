@@ -5,7 +5,6 @@ Setu is an open-source, send-only Gmail Model Context Protocol (MCP) server (`ht
 Website: https://setu.mimanasa.online  
 Playbook & Prompt Builder: https://setu.mimanasa.online/how-to-use  
 Live Job Explorer API (Frontend): https://setu.mimanasa.online/api/jobs?q=python  
-GitHub: https://github.com/gitmanhimanshu/Email_automation
 
 ---
 
