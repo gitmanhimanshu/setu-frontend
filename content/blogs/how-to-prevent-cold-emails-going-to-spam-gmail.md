@@ -27,7 +27,7 @@ One of the biggest spam triggers for a personal Gmail account is a **high bounce
 
 Sending 30 emails in 3 seconds is an unmistakable bot signature. Humans take time to read, review, and click Send.
 
-- **Setu's default:** A **5-second delay** between consecutive sends in a batch (`send_applications`), capped at **25 emails per batch** and **80 per day** on the free tier—well below Gmail's daily ceiling.
+- **Setu's default:** A **5-second delay** between consecutive sends in a batch (`send_applications`), capped at **25 emails per batch**, **10 per day** on the free tier and **100 per day** on Pro—well below Gmail's daily ceiling.
 
 ---
 

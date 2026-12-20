@@ -40,7 +40,7 @@ Even if a message is legal, your email provider can restrict you for behaviour t
 - Watch your bounce rate. Emails to non-existent addresses are a signal of poor list quality.
 - Keep your volume modest. A normal person applying for jobs does not need to send hundreds of emails a day.
 
-This is exactly why [Setu](/how-to-use) has built-in limits: 25 emails a day on the Free plan and 80 on Pro, a maximum batch size, pauses between sends, and a rule that the same address is never emailed twice. It also asks you to approve what goes out. The limits exist to protect your Gmail account, not to restrict you.
+This is exactly why [Setu](/how-to-use) has built-in limits: 10 emails a day on the Free plan and 100 on Pro, a maximum batch size, pauses between sends, and a rule that the same address is never emailed twice. It also asks you to approve what goes out. The limits exist to protect your Gmail account, not to restrict you.
 
 ## How to find addresses responsibly
 

@@ -8,7 +8,7 @@ import { PRO_PRICE_LABEL } from "@/lib/site";
 export const metadata: Metadata = buildPageMetadata({
   title: "Pricing",
   description:
-    `Start free with Setu (25 emails/day) and send personalized outreach from your own Gmail. Upgrade to Pro (${PRO_PRICE_LABEL} for 30 days) for 80 emails/day.`,
+    `Start free with Setu (10 emails/day) and send personalized outreach from your own Gmail. Upgrade to Pro (${PRO_PRICE_LABEL} for 30 days) for 100 emails/day.`,
   path: "/pricing",
   keywords: ["Setu pricing", "free AI email automation", "Gmail MCP pricing"],
 });
@@ -20,7 +20,7 @@ const plans = [
     period: "forever",
     description: "Everything you need to run daily job outreach and follow-ups from your Gmail.",
     features: [
-      "Up to 25 emails per day (resets at UTC midnight)",
+      "Up to 10 emails per day (resets at UTC midnight)",
       "Send directly from your own Gmail",
       "Full AI job search, crawling & email generation",
       "Resume / JD / portfolio link validation & PDF attach",
@@ -36,7 +36,7 @@ const plans = [
     period: "for 30 days, paid once",
     description: "More than triple your daily outreach capacity for high-volume job hunts. One payment, no automatic renewal.",
     features: [
-      "Up to 80 emails per day (over 3x Free tier)",
+      "Up to 100 emails per day (10x the Free tier)",
       "Send directly from your own Gmail",
       "Full AI job search, crawling & email generation",
       "Duplicate send prevention & same-thread follow-ups",
@@ -66,8 +66,8 @@ export default function Pricing() {
           Simple, transparent pricing
         </h1>
         <p className="mt-6 text-lg text-[var(--text-secondary)] leading-relaxed">
-          Start free with <strong>25 emails per day</strong> from your own Gmail,
-          or upgrade to Pro for <strong>80 emails per day</strong>. No hidden fees,
+          Start free with <strong>10 emails per day</strong> from your own Gmail,
+          or upgrade to Pro for <strong>100 emails per day</strong>. No hidden fees,
           no payment details needed to start.
         </p>
       </div>
@@ -143,7 +143,7 @@ export default function Pricing() {
           <div>
             <h3 className="font-semibold text-sm">What counts toward my daily limit?</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-              Only emails successfully handed off to Gmail count toward your 25/day (Free) or 80/day (Pro) quota, resetting every day at UTC midnight. Failed attempts do not consume quota.
+              Only emails successfully handed off to Gmail count toward your 10/day (Free) or 100/day (Pro) quota, resetting every day at UTC midnight. Failed attempts do not consume quota.
             </p>
           </div>
           <div>
@@ -153,9 +153,9 @@ export default function Pricing() {
             </p>
           </div>
           <div>
-            <h3 className="font-semibold text-sm">Why are Free (25/day) and Pro (80/day) capped?</h3>
+            <h3 className="font-semibold text-sm">Why are Free (10/day) and Pro (100/day) capped?</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-              Enforcing 25/day on Free and 80/day on Pro—alongside a 5-second delay between sends—keeps your Gmail sender reputation healthy and prevents spam flags.
+              Enforcing 10/day on Free and 100/day on Pro—alongside a 5-second delay between sends—keeps your Gmail sender reputation healthy and prevents spam flags.
             </p>
           </div>
           <div>

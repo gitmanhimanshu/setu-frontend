@@ -281,7 +281,7 @@ function Panel({
                     }`}
                     note={
                       stats.plan === "pro" && stats.subscription_ends_at
-                        ? `of ${stats.daily_limit ?? 80}/day · renews ${new Date(stats.subscription_ends_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
+                        ? `of ${stats.daily_limit ?? 100}/day · renews ${new Date(stats.subscription_ends_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
                         : `of ${stats.daily_limit ?? (stats.plan === "pro" ? 80 : 25)} today`
                     }
                   />

@@ -32,15 +32,15 @@ export const TAGLINE = {
 
 // Public price label. The amount actually charged is PRO_PRICE_PAISE on the
 // server, so change both together.
-export const PRO_PRICE_LABEL = "₹499";
+export const PRO_PRICE_LABEL = "₹299";
 
 export const LIMITS = {
   perDay: 25, // Free tier daily limit
-  freePerDay: 25,
-  proPerDay: 80,
+  freePerDay: 10,
+  proPerDay: 100,
   perBatch: 25,
   defaultDelaySeconds: 5,
-  freeEmails: 25, // alias kept for backwards compatibility
+  freeEmails: 10, // alias kept for backwards compatibility
 };
 
 /** Mirrors ROLES in remote/config.py — keep the two in step. */
@@ -122,11 +122,11 @@ export const TOOLS: Tool[] = [
   },
   "plan": "free",
   "total_sent": 3,
-  "free_email_limit": 25,
-  "free_remaining": 22,
-  "pro_email_limit": 80,
+  "free_email_limit": 10,
+  "free_remaining": 7,
+  "pro_email_limit": 100,
   "sent_last_24h": 3,
-  "daily_limit": 25,
+  "daily_limit": 10,
   "remaining_today": 22,
   "setup_needed": null
 }`,
@@ -403,9 +403,9 @@ export const TOOLS: Tool[] = [
   "total_failed": 1,
   "companies_reached": 9,
   "sent_last_24h": 3,
-  "daily_limit": 25,
-  "remaining_today": 22,
-  "free_remaining": 22,
+  "daily_limit": 10,
+  "remaining_today": 7,
+  "free_remaining": 7,
   "recent": [
     { "to_email": "careers@acme.com", "company": "Acme",
       "success": true, "sent_at": "2026-07-19T09:22:04+00:00" }
@@ -444,8 +444,8 @@ export const TOOLS: Tool[] = [
     ],
     output: "sent_last_24h, daily_limit, entries[]",
     example: `{
-  "sent_last_24h": 12,
-  "daily_limit": 25,
+  "sent_last_24h": 8,
+  "daily_limit": 10,
   "entries": [
     { "to_email": "careers@acme.com", "company": "Acme",
       "success": true, "message_id": "18f2a9c4d5e6b7a8",

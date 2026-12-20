@@ -17,7 +17,6 @@ const links = [
   { href: "/how-to-use", label: "How to Use", tourId: "how-to-use" },
   { href: "/docs", label: "Docs", tourId: "docs" },
   { href: "/docs/tools", label: "Tools", tourId: "tools" },
-  { href: "/blog", label: "Blog" },
   { href: "/dashboard", label: "Dashboard", tourId: "dashboard" },
 ];
 
@@ -43,6 +42,12 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
         scrolled && "shadow-[0_1px_0_var(--border)]"
       )}
     >
+      <div className="bg-[var(--text-primary)] text-[var(--plane)] text-center py-2 px-4 text-xs sm:text-sm font-medium">
+        Built and maintained by{" "}
+        <a href={AUTHOR.linkedin} target="_blank" rel="noreferrer noopener" className="font-semibold underline underline-offset-4 hover:opacity-80 transition-opacity">
+          {AUTHOR.name}
+        </a>
+      </div>
       {/* Open-source announcement banner: hidden for now, uncomment to bring it back.
       <div className="bg-[var(--text-primary)] text-[var(--plane)] text-center py-2.5 px-4 text-sm font-medium">
         🎉 Setu is now 100% Open-Source! <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:opacity-80 transition-opacity font-semibold ml-1">Star us on GitHub</a>

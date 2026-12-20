@@ -142,7 +142,7 @@ export default function UpgradeCard({
       <p className="mt-2 text-xs text-ink-2 leading-relaxed">
         {isPro
           ? `You are on Pro${ends ? ` until ${ends}` : ""}. Add another ${days} days any time; it is added after your current period.`
-          : `Send up to ${stats.pro_email_limit ?? 80} emails a day instead of ${stats.free_email_limit ?? 25}. ${price} for ${days} days, paid once. It does not renew automatically.`}
+          : `Send up to ${stats.pro_email_limit ?? 100} emails a day instead of ${stats.free_email_limit ?? 10}. ${price} for ${days} days, paid once. It does not renew automatically.`}
       </p>
 
       <button

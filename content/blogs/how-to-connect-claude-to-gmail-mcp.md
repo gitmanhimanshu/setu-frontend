@@ -72,6 +72,6 @@ Before sending, Setu enforces mechanical guardrails on the server—not just pro
 - **Draft review first:** Claude displays the recipient, subject, and full email body for your approval.
 - **Address verification (`verify_hr_emails`):** Checks MX records and flags guessed email patterns before you burn your Gmail sender reputation.
 - **Duplicate protection (`get_sent_history`):** Tracks every sent recipient across sessions so you never accidentally email the same company twice.
-- **Paced delivery:** Batch sends (`send_applications`) pause between emails and cap at 25 per batch and 80 per day on the free tier.
+- **Paced delivery:** Batch sends (`send_applications`) pause between emails and cap at 25 per batch, 10 per day on the free tier and 100 per day on Pro.
 
 Ready to try it? Follow the full setup instructions in the [Setu Docs](/docs), explore every available tool in the [MCP Tools Reference](/docs/tools), or watch the walkthrough on the [Tutorials](/tutorials) page.
