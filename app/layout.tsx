@@ -4,7 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import VisitTracker from "@/components/VisitTracker";
 import { getSortedBlogsData } from "@/lib/markdown";
-import { AUTHOR, LIMITS, MCP_URL, PRO_PRICE_LABEL, SITE_URL, TOOLS } from "@/lib/site";
+import { AUTHOR, LIMITS, MCP_URL, SITE_URL, TOOLS } from "@/lib/site";
 
 const description =
   "Setu is a Gmail MCP server for Claude, ChatGPT, Cursor, VS Code, and Google Antigravity IDE. Includes built-in job search across 8 free boards, 2-hop deep company email crawling (min 5 verified HR contacts), MX verification, Google Sheets CSV import, resume open tracking, and same-thread Gmail follow-ups — send-only OAuth (gmail.send), never reads your inbox.";
@@ -164,7 +164,7 @@ const jsonLd = {
         "@type": "Offer",
         price: "0",
         priceCurrency: "USD",
-        description: `Free up to ${LIMITS.freePerDay} emails/day; Pro plan ${PRO_PRICE_LABEL}/30 days for ${LIMITS.proPerDay} emails/day`,
+        description: `Free to use, up to ${LIMITS.freePerDay} emails/day`,
       },
       author: {
         "@type": "Person",

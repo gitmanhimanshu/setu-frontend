@@ -3,12 +3,11 @@ import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import RolesSection from "@/components/RolesSection";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { PRO_PRICE_LABEL } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Pricing",
   description:
-    `Start free with Setu (10 emails/day) and send personalized outreach from your own Gmail. Upgrade to Pro (${PRO_PRICE_LABEL} for 30 days) for 100 emails/day.`,
+    "Setu is free to use: send up to 10 personalized emails per day from your own Gmail. No payment details needed.",
   path: "/pricing",
   keywords: ["Setu pricing", "free AI email automation", "Gmail MCP pricing"],
 });
@@ -30,23 +29,6 @@ const plans = [
     href: "/docs",
     primary: false,
   },
-  {
-    name: "Pro",
-    price: PRO_PRICE_LABEL,
-    period: "for 30 days, paid once",
-    description: "More than triple your daily outreach capacity for high-volume job hunts. One payment, no automatic renewal.",
-    features: [
-      "Up to 100 emails per day (10x the Free tier)",
-      "Send directly from your own Gmail",
-      "Full AI job search, crawling & email generation",
-      "Duplicate send prevention & same-thread follow-ups",
-      "Paced sending (5s gap) for deliverability",
-      "Priority email support",
-    ],
-    button: "Upgrade to Pro",
-    href: "/dashboard#upgrade",
-    primary: true,
-  },
 ];
 
 export default function Pricing() {
@@ -66,13 +48,12 @@ export default function Pricing() {
           Simple, transparent pricing
         </h1>
         <p className="mt-6 text-lg text-[var(--text-secondary)] leading-relaxed">
-          Start free with <strong>10 emails per day</strong> from your own Gmail,
-          or upgrade to Pro for <strong>100 emails per day</strong>. No hidden fees,
-          no payment details needed to start.
+          Setu is <strong>free to use</strong>: up to <strong>10 emails per day</strong> from
+          your own Gmail. No hidden fees, no payment details needed.
         </p>
       </div>
 
-      <div className="mt-20 grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <div className="mt-20 grid gap-8 max-w-md mx-auto">
         {plans.map((plan) => (
           <div
             key={plan.name}
@@ -127,12 +108,6 @@ export default function Pricing() {
             >
               {plan.button}
             </Link>
-            {plan.primary && (
-              <div className="mt-4 text-xs text-center text-[var(--text-secondary)] space-y-1">
-                <p>Sign in with Google, then pay securely with Razorpay.</p>
-                <p>Questions: <strong>himanshuyada70@gmail.com</strong></p>
-              </div>
-            )}
           </div>
         ))}
       </div>
@@ -143,19 +118,19 @@ export default function Pricing() {
           <div>
             <h3 className="font-semibold text-sm">What counts toward my daily limit?</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-              Only emails successfully handed off to Gmail count toward your 10/day (Free) or 100/day (Pro) quota, resetting every day at UTC midnight. Failed attempts do not consume quota.
+              Only emails successfully handed off to Gmail count toward your 10/day quota, resetting every day at UTC midnight. Failed attempts do not consume quota.
             </p>
           </div>
           <div>
-            <h3 className="font-semibold text-sm">Does Pro renew automatically?</h3>
+            <h3 className="font-semibold text-sm">Will there be a paid plan?</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-              No. Pro is a single payment for 30 days. When it ends you return to the Free plan, and you can add another 30 days whenever you like. There is nothing to cancel.
+              Not right now. Setu is free today. If higher daily limits are offered later, the free plan will stay available.
             </p>
           </div>
           <div>
-            <h3 className="font-semibold text-sm">Why are Free (10/day) and Pro (100/day) capped?</h3>
+            <h3 className="font-semibold text-sm">Why is the daily limit capped at 10?</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-              Enforcing 10/day on Free and 100/day on Pro—alongside a 5-second delay between sends—keeps your Gmail sender reputation healthy and prevents spam flags.
+              A 10/day cap, alongside a 5-second delay between sends, keeps your Gmail sender reputation healthy and prevents spam flags.
             </p>
           </div>
           <div>
