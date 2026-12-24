@@ -1,4 +1,5 @@
 import { getBlogData, getSortedBlogsData } from "@/lib/markdown";
+import { buildRelatedPosts } from "@/lib/related";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -45,17 +46,7 @@ export default async function BlogPost({ params }: Props) {
     notFound();
   }
 
-  const allPosts = getSortedBlogsData();
-const myTags = new Set((postData.tags ?? []).map((t) => t.toLowerCase()));
-  const related = allPosts
-    .filter((p) => p.slug !== postData.slug)
-    .map((p) => ({
-      post: p,
-      score: (p.tags ?? []).filter((t) => myTags.has(t.toLowerCase())).length,
-    }))
-    .sort((a, b) => b.score - a.score || (a.post.date < b.post.date ? 1 : -1))
-    .slice(0, 3)
-    .map((x) => x.post);
+  const related = buildRelatedPosts(getSortedBlogsData()).get(postData.slug) ?? [];
   const wordCount = postData.content.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
   const readingMinutes = Math.max(1, Math.round(wordCount / 200));
 
@@ -116,7 +107,7 @@ const myTags = new Set((postData.tags ?? []).map((t) => t.toLowerCase()));
       </header>
 
       <div
-        className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-semibold prose-a:text-[var(--accent)]"
+        className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-semibold prose-a:text-[var(--accent)] prose-table:block prose-table:overflow-x-auto"
         dangerouslySetInnerHTML={{ __html: postData.content }}
       />
 
@@ -143,8 +134,8 @@ const myTags = new Set((postData.tags ?? []).map((t) => t.toLowerCase()));
 
       {related.length > 0 && (
         <section className="mt-12 border-t border-[var(--border)] pt-10">
-          <h2 className="text-lg font-semibold mb-5">More from the Setu blog</h2>
-          <div className="grid sm:grid-cols-3 gap-4">
+          <h2 className="text-lg font-semibold mb-5">Related guides</h2>
+          <div className="grid sm:grid-cols-2 gap-4">
             {related.map((post) => (
               <Link
                 key={post.slug}

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { remark } from 'remark';
+import remarkGfm from 'remark-gfm';
 // @ts-ignore
 import html from 'remark-html';
 
@@ -60,6 +61,7 @@ export async function getBlogData(slug: string): Promise<BlogPost> {
   const matterResult = matter(fileContents);
   
   const processedContent = await remark()
+    .use(remarkGfm)
     .use(html)
     .process(matterResult.content);
     
