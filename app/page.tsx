@@ -31,6 +31,7 @@ import Reveal from "@/components/Reveal";
 import SignalPreview from "@/components/SignalPreview";
 import ContextFirewallAnnouncement from "@/components/ContextFirewallAnnouncement";
 import ContextFirewallFloatingCard from "@/components/ContextFirewallFloatingCard";
+import FaltuBotAnnouncement from "@/components/FaltuBotAnnouncement";
 import { buildPageMetadata, faqJsonLd } from "@/lib/seo";
 import { CLIENTS, FAQS, LIMITS, MCP_URL, TAGLINE, GITHUB_URL } from "@/lib/site";
 
@@ -142,6 +143,9 @@ export default function Home() {
         {/* Context Firewall Teaser Announcement */}
         <div className="mx-auto max-w-6xl px-6 pt-3 sm:pt-5">
           <ContextFirewallAnnouncement />
+          <div className="mt-2">
+            <FaltuBotAnnouncement />
+          </div>
         </div>
 
         <div className="mx-auto max-w-6xl px-6 pt-3 pb-16 sm:pt-5 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
