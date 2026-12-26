@@ -140,11 +140,11 @@ export default function Home() {
       <section className="relative isolate">
         <Aurora />
 
-        {/* Context Firewall Teaser Announcement */}
+        {/* Faltu Bot, then Context Firewall announcement */}
         <div className="mx-auto max-w-6xl px-6 pt-3 sm:pt-5">
-          <ContextFirewallAnnouncement />
+          <FaltuBotAnnouncement />
           <div className="mt-2">
-            <FaltuBotAnnouncement />
+            <ContextFirewallAnnouncement />
           </div>
         </div>
 
