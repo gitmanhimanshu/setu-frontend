@@ -19,7 +19,7 @@ Before MCP, integrating AI with email meant passing your API keys to a third-par
 3. **No Middlemen**: The AI talks directly to the MCP server, which talks directly to Google's API. 
 
 ## Setu: The Free Gmail MCP Server
-**Setu** was built from the ground up as a fully open-source MCP server specifically for Gmail. It exposes endpoints that allow AI models to send emails, check quotas, and track open signals—without ever needing permission to read your private inbox.
+**Setu** was built from the ground up as an MCP server specifically for Gmail. It exposes endpoints that allow AI models to send emails, check quotas, and track open signals—without ever needing permission to read your private inbox.
 
 Because Setu is built on MCP, it works natively with Claude, ChatGPT (via compatible clients), and Cursor. You simply paste the Setu URL into your MCP configuration file, authenticate with Google once, and your AI suddenly has the superpower of automated outreach.
 

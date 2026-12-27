@@ -9,7 +9,7 @@ tags: ["Claude", "MCP", "Gmail", "Tutorial"]
 
 If you use Claude to draft job applications, follow-ups, or client outreach, copying and pasting every message into Gmail slows you down. With the **Model Context Protocol (MCP)**, Claude can draft each email in context and hand it straight to your Gmail—while still showing you every draft for approval before anything leaves.
 
-**Setu** is a free, open-source remote Gmail MCP server built specifically for this workflow. There is nothing to install locally, and Setu only requests Google's send-only permission (`gmail.send`), meaning it **cannot read your inbox**.
+**Setu** is a free, hosted remote Gmail MCP server built specifically for this workflow. There is nothing to install locally, and Setu only requests Google's send-only permission (`gmail.send`), meaning it **cannot read your inbox**.
 
 ---
 

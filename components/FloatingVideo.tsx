@@ -4,6 +4,9 @@ import { useState, useEffect } from "react";
 import { X, Maximize2, Minimize2 } from "lucide-react";
 import { SETU_URL } from "@/lib/site";
 
+/** Fired when the visitor closes the video, so the card that shares this corner can appear. */
+export const VIDEO_CLOSED_EVENT = "setu:video-closed";
+
 export default function FloatingVideo() {
   const [isDismissed, setIsDismissed] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -60,7 +63,11 @@ export default function FloatingVideo() {
             {isExpanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
           </button>
           <button 
-            onClick={() => setIsDismissed(true)} 
+            onClick={() => {
+              setIsDismissed(true);
+              window.dispatchEvent(new Event(VIDEO_CLOSED_EVENT));
+            }}
+            aria-label="Close video"
             className="p-1 hover:bg-[var(--surface)] hover:text-[var(--text-primary)] rounded transition-colors"
             title="Close"
           >

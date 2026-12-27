@@ -8,9 +8,6 @@ export const MCP_URL = `${SETU_URL}/mcp`;
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://setu.mimanasa.online";
 
-export const GITHUB_URL =
-  process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/gitmanhimanshu/Email_automation";
-
 export const CONTACT_EMAIL = "himanshuyada70@gmail.com";
 
 export const AUTHOR = {

@@ -1,6 +1,6 @@
 # Setu — Complete AI & Developer Context (`llms-full.txt`)
 
-Setu is an open-source, send-only Gmail Model Context Protocol (MCP) server (`https://api.mimanasa.online/mcp`) for **Claude, ChatGPT, Cursor, VS Code, and Google Antigravity IDE**.
+Setu is a free, hosted, send-only Gmail Model Context Protocol (MCP) server (`https://api.mimanasa.online/mcp`) for **Claude, ChatGPT, Cursor, VS Code, and Google Antigravity IDE**.
 
 Website: https://setu.mimanasa.online  
 Playbook & Prompt Builder: https://setu.mimanasa.online/how-to-use  

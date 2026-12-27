@@ -8,7 +8,7 @@ import ThemeToggle from "./ThemeToggle";
 import VideoModal from "./VideoModal";
 import Logo from "./Logo";
 import SiteSearch, { type SearchBlogEntry } from "./SiteSearch";
-import { AUTHOR, GITHUB_URL } from "@/lib/site";
+import { AUTHOR } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 const links = [
@@ -58,11 +58,6 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
           </a>
         </span>
       </div>
-      {/* Open-source announcement banner: hidden for now, uncomment to bring it back.
-      <div className="bg-[var(--text-primary)] text-[var(--plane)] text-center py-2.5 px-4 text-sm font-medium">
-        🎉 Setu is now 100% Open-Source! <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:opacity-80 transition-opacity font-semibold ml-1">Star us on GitHub</a>
-      </div>
-      */}
       <div className="glass border-b border-[var(--border)]">
         <nav className="mx-auto max-w-6xl xl:max-w-7xl px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
           <Link
@@ -105,29 +100,6 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
               );
             })}
 
-            <div className="hidden xl:flex items-center gap-1.5">
-              <span className="mx-1.5 h-4 w-px bg-[var(--border)]" aria-hidden="true" />
-              <a
-                href={AUTHOR.github}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="grid place-items-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-                aria-label="Himanshu Yadav on GitHub"
-                title="GitHub"
-              >
-                <GithubMark />
-              </a>
-              <a
-                href={AUTHOR.linkedin}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="grid place-items-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-                aria-label="Author LinkedIn"
-                title="LinkedIn"
-              >
-                <LinkedInMark />
-              </a>
-            </div>
           </div>
 
           <div className="flex items-center gap-2">

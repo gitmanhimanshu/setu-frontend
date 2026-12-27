@@ -2,7 +2,7 @@
 
 > "एक मार्गदर्शक, आपके सपनों और अवसरों के बीच।" — A guide, between your dreams and your opportunities.
 
-Setu is a 100% open-source Model Context Protocol (MCP) server built by **Himanshu Yadav** that allows AI assistants (Claude, ChatGPT, Cursor, VS Code, Google Antigravity) to automate personalized email outreach, job discovery, deep company email crawling, and same-thread Gmail follow-ups directly from the user's own Gmail account using **send-only** OAuth (`gmail.send`, never `gmail.readonly`).
+Setu is a free, hosted Model Context Protocol (MCP) server built by **Himanshu Yadav** that allows AI assistants (Claude, ChatGPT, Cursor, VS Code, Google Antigravity) to automate personalized email outreach, job discovery, deep company email crawling, and same-thread Gmail follow-ups directly from the user's own Gmail account using **send-only** OAuth (`gmail.send`, never `gmail.readonly`).
 
 - **Website:** https://setu.mimanasa.online
 - **Email MCP server overview:** https://setu.mimanasa.online/email-mcp-server

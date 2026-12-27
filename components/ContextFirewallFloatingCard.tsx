@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Shield, ArrowRight, X, Sparkles } from "lucide-react";
+import { VIDEO_CLOSED_EVENT } from "@/components/FloatingVideo";
 import { SETU_URL } from "@/lib/site";
 
 const STORAGE_KEY = "setu_cf_teaser_dismissed";
@@ -11,15 +12,18 @@ export default function ContextFirewallFloatingCard() {
   const [dismissed, setDismissed] = useState(true);
 
   useEffect(() => {
-    // Only show if not previously dismissed by user
-    try {
-      const isDismissed = localStorage.getItem(STORAGE_KEY) === "true";
-      if (!isDismissed) {
-        setDismissed(false);
+    // Shares a corner with the video, so wait until that is closed. Never
+    // return for someone who already dismissed the card.
+    const show = () => {
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === "true") return;
+      } catch {
+        // Ignore if localStorage unavailable
       }
-    } catch {
       setDismissed(false);
-    }
+    };
+    window.addEventListener(VIDEO_CLOSED_EVENT, show);
+    return () => window.removeEventListener(VIDEO_CLOSED_EVENT, show);
   }, []);
 
   const handleDismiss = (e: React.MouseEvent) => {
