@@ -1,0 +1,198 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { CodeBlock } from "@/components/CodeWindow";
+import { breadcrumbJsonLd, buildPageMetadata, faqJsonLd } from "@/lib/seo";
+import { AUTHOR, CLIENTS, LIMITS, MCP_URL } from "@/lib/site";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Email MCP Server for Gmail: Claude, ChatGPT, Cursor",
+  description:
+    "Setu is a free hosted email MCP server. Add one URL to Claude, ChatGPT or Cursor and send email from your own Gmail. Send-only access, no install.",
+  path: "/email-mcp-server",
+  keywords: ["email MCP server", "Gmail MCP server", "MCP server to send email", "Claude email MCP", "ChatGPT email MCP"],
+});
+
+const faqs = [
+  {
+    q: "What is an email MCP server?",
+    a: "It is a server that gives an AI assistant email tools through the Model Context Protocol (MCP), an open standard. The assistant calls a tool such as send_application, and the server delivers the message through your email account. Setu is an email MCP server for Gmail.",
+  },
+  {
+    q: "Is Setu free?",
+    a: `Yes. You can send up to ${LIMITS.freePerDay} emails per day for free, and no payment details are needed.`,
+  },
+  {
+    q: "Can this MCP server read my Gmail inbox?",
+    a: "No. Setu asks Google for one Gmail permission, gmail.send. Reading mail needs a different permission that Setu does not request. If you need an assistant that searches or summarises your inbox, Setu is not the right tool.",
+  },
+  {
+    q: "Do I need my own Google Cloud project or an app password?",
+    a: "No, not for the hosted server. You add the connector URL and sign in on Google's own page. Setu never sees your password.",
+  },
+  {
+    q: "Does it work with Outlook or other email providers?",
+    a: "Not today. Setu sends through Gmail and Google sign-in only. Recipients can be on any email provider.",
+  },
+  {
+    q: "Who built Setu?",
+    a: `Setu is built and maintained by ${AUTHOR.name}, a software developer.`,
+  },
+];
+
+const comparison = [
+  ["Send email from your Gmail", "Yes", "Yes"],
+  ["Read, search or label your inbox", "No", "Yes"],
+  ["Gmail permission needed", "gmail.send only", "Read or modify access"],
+  ["Best for", "Applications, outreach, follow-ups", "Inbox triage and summaries"],
+];
+
+const capabilities = [
+  ["Send one email or a batch", `Up to ${LIMITS.perBatch} recipients per batch within your daily limit, with a gap between sends.`],
+  ["Follow up in the same thread", "Follow-ups are sent as replies inside the original Gmail conversation."],
+  ["Search jobs", "Eight public job sources, searched from inside your assistant."],
+  ["Find published hiring addresses", "Setu reads a company's careers and contact pages and checks that the domain accepts mail."],
+  ["Avoid duplicates", "Send history is recorded, so a list can be checked before anything goes out."],
+  ["See link opens", "Know when the resume or portfolio link in an email was opened."],
+];
+
+export default function EmailMcpServerPage() {
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Email MCP Server", path: "/email-mcp-server" },
+    ]),
+    faqJsonLd(faqs),
+  ];
+
+  return (
+    <main className="mx-auto max-w-3xl px-6 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
+        Email MCP server for Gmail
+      </h1>
+      <p className="mt-5 text-lg text-[var(--text-secondary)] leading-relaxed">
+        Setu is a free, hosted email MCP server. Add one URL to Claude, ChatGPT, Cursor or another
+        MCP client, sign in with Google, and your assistant can send email from your own Gmail
+        account. It cannot read your inbox.
+      </p>
+      <div className="mt-7 flex flex-wrap gap-3">
+        <Link
+          href="/docs"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--text-primary)] text-[var(--plane)] font-medium hover:opacity-90 transition-opacity"
+        >
+          Connect your assistant <ArrowRight size={15} aria-hidden="true" />
+        </Link>
+        <Link
+          href="/docs/tools"
+          className="inline-flex items-center px-5 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)] font-medium hover:border-[var(--border-strong)] transition-colors"
+        >
+          See all tools
+        </Link>
+      </div>
+
+      <section className="mt-14">
+        <h2 className="text-2xl font-semibold tracking-tight">Set up the email MCP server</h2>
+        <ol className="mt-4 list-decimal space-y-2 pl-5 text-[var(--text-secondary)] leading-relaxed">
+          <li>Copy the connector URL below into your assistant&apos;s MCP or connector settings.</li>
+          <li>Sign in on Google&apos;s page and allow Setu to send email.</li>
+          <li>Ask your assistant to draft an email, review it, then approve the send.</li>
+        </ol>
+        <div className="mt-5">
+          <CodeBlock lang="text" filename="Connector URL" code={MCP_URL} />
+        </div>
+        <p className="mt-5 text-sm text-[var(--text-secondary)]">With Claude Code, one command is enough:</p>
+        <div className="mt-3">
+          <CodeBlock lang="bash" code={`claude mcp add --transport http setu ${MCP_URL}`} />
+        </div>
+        <p className="mt-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+          Step-by-step guides:{" "}
+          <TextLink href="/blog/how-to-connect-claude-to-gmail-mcp">Claude</TextLink>,{" "}
+          <TextLink href="/blog/how-to-connect-chatgpt-to-gmail-mcp">ChatGPT</TextLink>,{" "}
+          <TextLink href="/blog/cursor-and-vscode-mcp-gmail-outreach">Cursor and VS Code</TextLink>,{" "}
+          <TextLink href="/blog/connect-opencode-to-gmail-mcp-setu">OpenCode</TextLink>.
+        </p>
+      </section>
+
+      <section className="mt-14">
+        <h2 className="text-2xl font-semibold tracking-tight">What your assistant can do with it</h2>
+        <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+          {capabilities.map(([name, body]) => (
+            <div key={name} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <dt className="font-semibold">{name}</dt>
+              <dd className="mt-1.5 text-sm text-[var(--text-secondary)] leading-relaxed">{body}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="mt-14">
+        <h2 className="text-2xl font-semibold tracking-tight">Send-only or full-inbox: which Gmail MCP server do you need?</h2>
+        <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
+          Gmail MCP servers fall into two groups. Some can read your whole mailbox. Setu can only send,
+          so a mistake or a malicious instruction cannot expose your messages.{" "}
+          <TextLink href="/blog/why-send-only-gmail-scope-matters-privacy">Why send-only access matters</TextLink>.
+        </p>
+        <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--border)]">
+          <table className="w-full min-w-[520px] text-left text-sm">
+            <thead className="bg-[var(--surface-2)]">
+              <tr>
+                <th scope="col" className="p-3 font-semibold">Feature</th>
+                <th scope="col" className="p-3 font-semibold">Setu (send-only)</th>
+                <th scope="col" className="p-3 font-semibold">Full-inbox servers</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map(([feature, setu, other]) => (
+                <tr key={feature} className="border-t border-[var(--border)]">
+                  <th scope="row" className="p-3 font-medium">{feature}</th>
+                  <td className="p-3 text-[var(--text-secondary)]">{setu}</td>
+                  <td className="p-3 text-[var(--text-secondary)]">{other}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="mt-14">
+        <h2 className="text-2xl font-semibold tracking-tight">Supported MCP clients</h2>
+        <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
+          Tested with {CLIENTS.filter((c) => c.tested).map((c) => c.name).join(", ")}. Other clients that
+          support remote MCP with OAuth, such as{" "}
+          {CLIENTS.filter((c) => !c.tested).slice(0, 5).map((c) => c.name).join(", ")}, should work but have
+          not each been verified. <TextLink href="/docs">Setup for every client</TextLink>.
+        </p>
+      </section>
+
+      <section className="mt-14">
+        <h2 className="text-2xl font-semibold tracking-tight">Questions about the email MCP server</h2>
+        <div className="mt-5 space-y-6">
+          {faqs.map((faq) => (
+            <div key={faq.q}>
+              <h3 className="font-semibold">{faq.q}</h3>
+              <p className="mt-1.5 text-[var(--text-secondary)] leading-relaxed">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-sm text-[var(--text-secondary)]">
+          New to MCP? Read{" "}
+          <TextLink href="/blog/what-is-mcp-model-context-protocol-email">what MCP is and how it works for email</TextLink>
+          , or more about <TextLink href={AUTHOR.path}>{AUTHOR.name}</TextLink>, who built Setu.
+        </p>
+      </section>
+    </main>
+  );
+}
+
+function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link href={href} className="text-[var(--accent)] underline underline-offset-4">
+      {children}
+    </Link>
+  );
+}

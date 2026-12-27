@@ -44,9 +44,19 @@ export default function Nav({ searchBlogs = [] }: { searchBlogs?: SearchBlogEntr
     >
       <div className="bg-[var(--text-primary)] text-[var(--plane)] text-center py-2 px-4 text-xs sm:text-sm font-medium">
         Built and maintained by{" "}
-        <a href={AUTHOR.linkedin} target="_blank" rel="noreferrer noopener" className="font-semibold underline underline-offset-4 hover:opacity-80 transition-opacity">
+        <Link href={AUTHOR.path} className="font-semibold underline underline-offset-4 hover:opacity-80 transition-opacity">
           {AUTHOR.name}
-        </a>
+        </Link>
+        <span className="ml-3 inline-flex items-center gap-3 whitespace-nowrap">
+          <a href={AUTHOR.linkedin} target="_blank" rel="me noopener" className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-80 transition-opacity">
+            <LinkedInMark />
+            LinkedIn
+          </a>
+          <a href={AUTHOR.github} target="_blank" rel="me noopener" className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-80 transition-opacity">
+            <GithubMark />
+            GitHub
+          </a>
+        </span>
       </div>
       {/* Open-source announcement banner: hidden for now, uncomment to bring it back.
       <div className="bg-[var(--text-primary)] text-[var(--plane)] text-center py-2.5 px-4 text-sm font-medium">

@@ -8,6 +8,7 @@ const columns = [
   {
     title: "Product",
     links: [
+      { href: "/email-mcp-server", label: "Email MCP server" },
       { href: "/how-it-works", label: "How it Works (Live)" },
       { href: "/how-to-use", label: "How to Use" },
       { href: "/tutorials", label: "Tutorials" },
@@ -60,7 +61,11 @@ export default function Footer() {
 
             <div className="mt-6">
               <p className="text-xs text-[var(--text-muted)]">{AUTHOR.role}</p>
-              <p className="mt-1 text-sm font-medium">{AUTHOR.name}</p>
+              <p className="mt-1 text-sm font-medium">
+                <Link href={AUTHOR.path} className="hover:text-[var(--accent)] transition-colors">
+                  {AUTHOR.name}
+                </Link>
+              </p>
               <div className="mt-3 flex items-center gap-2">
                 <a
                   href={AUTHOR.github}

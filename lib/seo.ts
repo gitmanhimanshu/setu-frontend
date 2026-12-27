@@ -1,6 +1,20 @@
 import type { Metadata } from "next";
 import { AUTHOR, SITE_URL } from "./site";
 
+export const HOME_TITLE = "Setu — Email MCP Server for Gmail, Claude & ChatGPT";
+
+/** One Person entity, reused everywhere by @id so search engines see one author. */
+export function personJsonLd() {
+  return {
+    "@type": "Person",
+    "@id": `${SITE_URL}${AUTHOR.path}#person`,
+    name: AUTHOR.name,
+    url: `${SITE_URL}${AUTHOR.path}`,
+    jobTitle: "Software Developer",
+    sameAs: [AUTHOR.linkedin, AUTHOR.github, AUTHOR.leetcode],
+  };
+}
+
 type PageMetaInput = {
   title?: string;
   description: string;
@@ -29,7 +43,7 @@ export function buildPageMetadata({
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const url = normalizedPath === "/" ? SITE_URL : `${SITE_URL}${normalizedPath}`;
   const description_ = trimDescription(description);
-  const fullTitle = title ? `${title} | Setu` : "Setu — Automate Email Outreach with AI via Gmail MCP";
+  const fullTitle = title ? `${title} | Setu` : HOME_TITLE;
 
   return {
     ...(title ? { title } : {}),
@@ -131,11 +145,10 @@ export function articleJsonLd(post: {
     },
     image: `${SITE_URL}/opengraph-image`,
     keywords: (post.tags ?? []).join(", "),
-    author: {
-      "@type": "Person",
-      name: authorName,
-      ...(authorName === AUTHOR.name ? { url: AUTHOR.github } : {}),
-    },
+    author:
+      authorName === AUTHOR.name
+        ? personJsonLd()
+        : { "@type": "Organization", name: authorName, url: SITE_URL },
     publisher: {
       "@type": "Organization",
       name: "Setu",

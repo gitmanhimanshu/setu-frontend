@@ -4,25 +4,28 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import VisitTracker from "@/components/VisitTracker";
 import { getSortedBlogsData } from "@/lib/markdown";
+import { HOME_TITLE, personJsonLd } from "@/lib/seo";
 import { AUTHOR, LIMITS, MCP_URL, SITE_URL, TOOLS } from "@/lib/site";
 
 const description =
-  "Setu is a Gmail MCP server for Claude, ChatGPT, Cursor, VS Code, and Google Antigravity IDE. Includes built-in job search across 8 free boards, 2-hop deep company email crawling (min 5 verified HR contacts), MX verification, Google Sheets CSV import, resume open tracking, and same-thread Gmail follow-ups — send-only OAuth (gmail.send), never reads your inbox.";
+  "Setu is an email MCP server for Gmail that works with Claude, ChatGPT, Cursor, VS Code, and Google Antigravity IDE. Includes built-in job search across 8 free boards, 2-hop deep company email crawling (min 5 verified HR contacts), MX verification, Google Sheets CSV import, resume open tracking, and same-thread Gmail follow-ups — send-only OAuth (gmail.send), never reads your inbox.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Setu — Gmail MCP Server, Job Search & Deep HR Crawler",
+    default: HOME_TITLE,
     template: "%s | Setu",
   },
   description,
   applicationName: "Setu",
   creator: AUTHOR.name,
   publisher: AUTHOR.name,
-  authors: [{ name: AUTHOR.name, url: AUTHOR.github }],
+  authors: [{ name: AUTHOR.name, url: `${SITE_URL}${AUTHOR.path}` }],
   category: "Developer Tools & AI Career Automation",
   keywords: [
     "Setu Gmail MCP",
+    "Email MCP server",
+    "Himanshu Yadav",
     "AI email outreach sender",
     "Built-in job search MCP",
     "Deep company HR email crawler",
@@ -50,13 +53,13 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Setu",
-    title: "Setu — Gmail MCP Server, Job Search & Deep HR Crawler",
+    title: HOME_TITLE,
     description,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Setu — Gmail MCP Server, Job Search & Deep HR Crawler",
+    title: HOME_TITLE,
     description,
   },
   robots: {
@@ -103,6 +106,8 @@ const SITE_SECTIONS = [
   { name: "API Reference", url: `${SITE_URL}/docs/api` },
   { name: "Blog & Outreach Guides", url: `${SITE_URL}/blog` },
   { name: "Pricing", url: `${SITE_URL}/pricing` },
+  { name: "Email MCP Server for Gmail", url: `${SITE_URL}/email-mcp-server` },
+  { name: "Himanshu Yadav, creator of Setu", url: `${SITE_URL}${AUTHOR.path}` },
 ];
 
 /* JSON-LD exposes Setu's verifiable organization, site search, navigation sections,
@@ -114,12 +119,13 @@ const jsonLd = {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: "Setu",
+      alternateName: ["सेतु", "Setu MCP"],
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/icon.png`,
       },
-      sameAs: [AUTHOR.github],
+      founder: { "@id": `${SITE_URL}${AUTHOR.path}#person` },
     },
     {
       "@type": "WebSite",
@@ -145,7 +151,8 @@ const jsonLd = {
     {
       "@type": "SoftwareApplication",
       "@id": `${SITE_URL}/#software`,
-      name: "Setu Gmail MCP Server",
+      name: "Setu",
+      alternateName: ["Setu Email MCP Server", "Setu Gmail MCP Server"],
       applicationCategory: "DeveloperApplication",
       applicationSubCategory: "Model Context Protocol (MCP) Server",
       operatingSystem: "Any",
@@ -166,12 +173,7 @@ const jsonLd = {
         priceCurrency: "USD",
         description: `Free to use, up to ${LIMITS.freePerDay} emails/day`,
       },
-      author: {
-        "@type": "Person",
-        name: AUTHOR.name,
-        url: AUTHOR.github,
-        sameAs: [AUTHOR.github, AUTHOR.linkedin],
-      },
+      author: personJsonLd(),
     },
   ],
 };

@@ -37,7 +37,7 @@ import { CLIENTS, FAQS, LIMITS, MCP_URL, TAGLINE, GITHUB_URL } from "@/lib/site"
 
 export const metadata: Metadata = buildPageMetadata({
   description:
-    "Setu is a Gmail MCP server for Claude, ChatGPT, and Cursor. Send personalized job applications, recruiter outreach, and same-thread follow-ups directly from your own Gmail — send-only access, never reads your inbox.",
+    "Setu is a free email MCP server by Himanshu Yadav. Send job applications and follow-ups from your own Gmail with Claude, ChatGPT or Cursor. Send-only access.",
   path: "/",
 });
 
@@ -172,10 +172,11 @@ export default function Home() {
               </div>
             </div>
 
-            {/* The <h1> carries the name for search and screen readers; the
-                background wordmark is decoration and is aria-hidden. */}
+            {/* The first line of the <h1> says what Setu is; the slogan follows. */}
             <h1 className="mt-5 text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.03]">
-              <span className="sr-only">Setu — </span>
+              <span className="mb-3 block text-base sm:text-lg font-medium tracking-normal leading-normal text-[var(--text-secondary)]">
+                Setu, the email MCP server for Gmail
+              </span>
               Bridge AI to
               <br />
               Opportunity.
@@ -195,7 +196,7 @@ export default function Home() {
             </p>
 
             <p className="mt-4 text-lg text-[var(--text-secondary)] leading-relaxed max-w-xl">
-              Setu is a free MCP server with <strong className="text-[var(--text-primary)]">built-in job search &amp; deep company crawling</strong> — works out of the box with zero external plugins, and pairs with tools like Firecrawl, Exa, LinkedIn, or Naukri to make your outreach even more powerful.
+              Setu is a free <Link href="/email-mcp-server" className="underline underline-offset-4 hover:text-[var(--text-primary)]">email MCP server</Link> with <strong className="text-[var(--text-primary)]">built-in job search &amp; deep company crawling</strong> — works out of the box with zero external plugins, and pairs with tools like Firecrawl, Exa, LinkedIn, or Naukri to make your outreach even more powerful.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">

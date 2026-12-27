@@ -3,6 +3,7 @@ import { buildRelatedPosts } from "@/lib/related";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AUTHOR } from "@/lib/site";
 import { articleJsonLd, breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 type Props = {
@@ -88,7 +89,13 @@ export default async function BlogPost({ params }: Props) {
             })}
           </time>
           <span>•</span>
-          <span className="font-medium text-[var(--text-primary)]">{postData.author}</span>
+          {postData.author === AUTHOR.name ? (
+            <Link href={AUTHOR.path} rel="author" className="font-medium text-[var(--text-primary)] hover:text-[var(--accent)]">
+              {postData.author}
+            </Link>
+          ) : (
+            <span className="font-medium text-[var(--text-primary)]">{postData.author}</span>
+          )}
           <span>•</span>
           <span>{readingMinutes} min read</span>
         </div>

@@ -18,6 +18,9 @@ export const AUTHOR = {
   role: "Built and maintained by",
   github: "https://github.com/gitmanhimanshu",
   linkedin: "https://www.linkedin.com/in/himanshu-yadav-5ba28921b/",
+  leetcode: "https://leetcode.com/u/himanshuyadav45/",
+  /** On-site profile page; also the base of the Person @id in structured data. */
+  path: "/himanshu-yadav",
 };
 
 export const MIMANASA = {
@@ -605,6 +608,10 @@ export const TOOLS: Tool[] = [
 ];
 
 export const FAQS: { q: string; a: string }[] = [
+  {
+    q: "What is Setu and who built it?",
+    a: "Setu is a free email MCP server that lets AI assistants such as Claude and ChatGPT send email from your own Gmail account. It is built and maintained by Himanshu Yadav, a software developer.",
+  },
   {
     q: "What is MCP?",
     a: "Model Context Protocol — an open standard for connecting AI assistants to external tools. Instead of every assistant building its own Gmail integration, a tool exposes an MCP server once and any compatible client can use it. Setu is such a server.",
