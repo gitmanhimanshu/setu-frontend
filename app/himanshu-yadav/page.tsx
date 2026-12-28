@@ -37,6 +37,11 @@ const projects = [
     body: "A digital library on the web.",
   },
   {
+    name: "Faltu Bot",
+    href: "https://faltu.mimanasa.online/",
+    body: "A just-for-fun Hinglish chatbot with two browser games. It is rule-based, not an AI model: it picks from thousands of handwritten jokes and avoids repeating one to the same person.",
+  },
+  {
     name: "django-rmeditor",
     href: "https://pypi.org/project/django-rmeditor/",
     body: "A lightweight, self-hosted rich text editor for Django, published on PyPI.",
