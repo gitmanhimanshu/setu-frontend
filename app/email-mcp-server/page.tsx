@@ -204,6 +204,16 @@ export default function EmailMcpServerPage() {
           <TextLink href="/blog/what-is-mcp-model-context-protocol-email">what MCP is and how it works for email</TextLink>
           , or more about <TextLink href={AUTHOR.path}>{AUTHOR.name}</TextLink>, who built Setu.
         </p>
+        <p className="mt-3 text-sm text-[var(--text-secondary)]">
+          Setu is also listed in the official MCP Registry and on{" "}
+          <a
+            href="https://glama.ai/mcp/connectors/io.github.gitmanhimanshu/setu-email-mcp"
+            className="text-[var(--accent)] underline underline-offset-4"
+          >
+            Glama, as an email MCP connector
+          </a>
+          .
+        </p>
       </section>
     </main>
   );
