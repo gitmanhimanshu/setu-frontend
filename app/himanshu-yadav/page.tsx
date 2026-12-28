@@ -6,13 +6,13 @@ import { breadcrumbJsonLd, buildPageMetadata, personJsonLd } from "@/lib/seo";
 import { AUTHOR, CONTACT_EMAIL, MIMANASA, SITE_URL } from "@/lib/site";
 
 const description =
-  "Himanshu Yadav is the developer who built Setu, an email MCP server that lets Claude, ChatGPT and Cursor send email from your own Gmail. GitHub, LinkedIn, projects.";
+  "Himanshu Yadav is a Full-Stack & GenAI Engineer from India and the creator of Setu. LinkedIn profile, GitHub, work experience, skills, projects and education.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Himanshu Yadav — Developer and Creator",
+  title: `${AUTHOR.name} — ${AUTHOR.jobTitle}`,
   description,
   path: AUTHOR.path,
-  keywords: ["Himanshu Yadav", "Himanshu Yadav Setu", "Himanshu Yadav developer", "gitmanhimanshu"],
+  keywords: ["Himanshu Yadav", "Himanshu Yadav LinkedIn", "Himanshu Yadav Full-Stack Engineer", "Himanshu Yadav GenAI", "Himanshu Yadav Setu", "gitmanhimanshu"],
   authors: [AUTHOR.name],
 });
 
@@ -34,11 +34,51 @@ const projects = [
     body: "A digital library on the web.",
   },
   {
+    name: "django-rmeditor",
+    href: "https://pypi.org/project/django-rmeditor/",
+    body: "A lightweight, self-hosted rich text editor for Django, published on PyPI.",
+  },
+  {
+    name: "CodeStats Analyzer",
+    href: "https://pypi.org/project/codestats-analyzer/",
+    body: "A command-line tool, published on PyPI, that measures the complexity and quality of Python code.",
+  },
+  {
     name: "Context Firewall",
     href: "https://context-firewall.vercel.app/",
     body: "An upcoming developer tool about context overload in AI coding agents.",
   },
 ];
+
+const experience = [
+  {
+    role: "Full-Stack GenAI Developer",
+    org: "Romegamart (ROMEGA MART LLP)",
+    when: "Jun 2026 – Present · Gurugram, Haryana",
+    body: "Builds web and mobile features for a B2B marketplace with React, Python, Django and PostgreSQL, including a custom MCP server for the sales team.",
+  },
+  {
+    role: "Full-Stack GenAI Developer",
+    org: "PRP WEBS",
+    when: "Feb 2025 – Mar 2026 · Jaipur, Rajasthan",
+    body: "Built web applications with Django, Node.js, React and MongoDB, with GenAI features such as chatbots and a speech-to-text pipeline.",
+  },
+  {
+    role: "Teaching Assistant, DSA with Java",
+    org: "Apna College",
+    when: "Dec 2024 – May 2025 · Remote",
+    body: "Mentored students in data structures and algorithms.",
+  },
+];
+
+const skills = [
+  { group: "AI and GenAI", items: ["LangChain", "LangGraph", "RAG", "Multi-agent systems", "MCP servers", "OpenAI", "Claude", "Gemini"] },
+  { group: "Backend", items: ["Python", "Django", "FastAPI", "Node.js", "NestJS", "REST APIs"] },
+  { group: "Frontend", items: ["TypeScript", "React", "Next.js", "Tailwind CSS"] },
+  { group: "Data and DevOps", items: ["PostgreSQL", "MongoDB", "Redis", "Docker", "AWS"] },
+];
+
+const COLLEGE = "R R Institute of Modern Technology (AKTU), Lucknow";
 
 export default function HimanshuYadavPage() {
   const guides = getSortedBlogsData()
@@ -54,8 +94,15 @@ export default function HimanshuYadavPage() {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
       url: `${SITE_URL}${AUTHOR.path}`,
-      name: `${AUTHOR.name}, creator of Setu`,
-      mainEntity: { ...personJsonLd(), description },
+      name: `${AUTHOR.name} — ${AUTHOR.jobTitle}`,
+      mainEntity: {
+        ...personJsonLd(),
+        description,
+        worksFor: { "@type": "Organization", name: "Romegamart", url: "https://romegamart.com" },
+        alumniOf: { "@type": "CollegeOrUniversity", name: "R R Institute of Modern Technology" },
+        address: { "@type": "PostalAddress", addressCountry: "IN" },
+        knowsAbout: skills.flatMap((s) => s.items),
+      },
     },
   ];
 
@@ -66,10 +113,11 @@ export default function HimanshuYadavPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <p className="text-sm font-medium text-[var(--accent)]">Creator of Setu</p>
+      <p className="text-sm font-medium text-[var(--accent)]">{AUTHOR.jobTitle} · Creator of Setu</p>
       <h1 className="mt-2 text-4xl sm:text-5xl font-semibold tracking-tight">{AUTHOR.name}</h1>
       <p className="mt-5 text-lg text-[var(--text-secondary)] leading-relaxed">
-        Himanshu Yadav is a software developer who built and maintains{" "}
+        Himanshu Yadav is a Full-Stack &amp; GenAI Engineer from India, working as a Full-Stack GenAI Developer
+        at Romegamart, and the developer who built and maintains{" "}
         <Link href="/" className="text-[var(--accent)] underline underline-offset-4">Setu</Link>, an{" "}
         <Link href="/email-mcp-server" className="text-[var(--accent)] underline underline-offset-4">
           email MCP server
@@ -105,6 +153,38 @@ export default function HimanshuYadavPage() {
           <a href={`mailto:${CONTACT_EMAIL}`} className="text-[var(--accent)] underline underline-offset-4">
             {CONTACT_EMAIL}
           </a>
+        </p>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold tracking-tight">Work experience</h2>
+        <ul className="mt-4 space-y-3">
+          {experience.map((job) => (
+            <li key={job.org} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <h3 className="font-semibold">{job.role}, {job.org}</h3>
+              <p className="mt-1 text-xs text-[var(--text-muted)]">{job.when}</p>
+              <p className="mt-1.5 text-sm text-[var(--text-secondary)] leading-relaxed">{job.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold tracking-tight">Skills</h2>
+        <dl className="mt-4 space-y-3 text-sm">
+          {skills.map((skill) => (
+            <div key={skill.group} className="sm:flex sm:gap-4">
+              <dt className="font-semibold sm:w-40 shrink-0">{skill.group}</dt>
+              <dd className="text-[var(--text-secondary)] leading-relaxed">{skill.items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold tracking-tight">Education</h2>
+        <p className="mt-4 text-sm text-[var(--text-secondary)] leading-relaxed">
+          B.Tech in Computer Science &amp; Design, {COLLEGE}, 2021 – 2025.
         </p>
       </section>
 

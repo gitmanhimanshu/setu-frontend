@@ -107,7 +107,7 @@ const SITE_SECTIONS = [
   { name: "Blog & Outreach Guides", url: `${SITE_URL}/blog` },
   { name: "Pricing", url: `${SITE_URL}/pricing` },
   { name: "Email MCP Server for Gmail", url: `${SITE_URL}/email-mcp-server` },
-  { name: "Himanshu Yadav, creator of Setu", url: `${SITE_URL}${AUTHOR.path}` },
+  { name: "Himanshu Yadav, Full-Stack & GenAI Engineer", url: `${SITE_URL}${AUTHOR.path}` },
 ];
 
 /* JSON-LD exposes Setu's verifiable organization, site search, navigation sections,

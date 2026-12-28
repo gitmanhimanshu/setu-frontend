@@ -13,6 +13,7 @@ export const CONTACT_EMAIL = "himanshuyada70@gmail.com";
 export const AUTHOR = {
   name: "Himanshu Yadav",
   role: "Built and maintained by",
+  jobTitle: "Full-Stack & GenAI Engineer",
   github: "https://github.com/gitmanhimanshu",
   linkedin: "https://www.linkedin.com/in/himanshu-yadav-5ba28921b/",
   leetcode: "https://leetcode.com/u/himanshuyadav45/",

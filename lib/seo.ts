@@ -10,7 +10,9 @@ export function personJsonLd() {
     "@id": `${SITE_URL}${AUTHOR.path}#person`,
     name: AUTHOR.name,
     url: `${SITE_URL}${AUTHOR.path}`,
-    jobTitle: "Software Developer",
+    givenName: "Himanshu",
+    familyName: "Yadav",
+    jobTitle: AUTHOR.jobTitle,
     sameAs: [AUTHOR.linkedin, AUTHOR.github, AUTHOR.leetcode],
   };
 }

@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "Who built Setu?",
-    a: `Setu is built and maintained by ${AUTHOR.name}, a software developer.`,
+    a: `Setu is built and maintained by ${AUTHOR.name}, a full-stack and GenAI engineer.`,
   },
 ];
 
