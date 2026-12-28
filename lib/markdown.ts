@@ -8,6 +8,12 @@ import html from 'remark-html';
 
 const blogsDirectory = path.join(process.cwd(), 'content/blogs');
 
+/** Cover made by scripts/blog-covers.py; undefined until it has been generated. */
+export function blogCover(slug: string): string | undefined {
+  const cover = `/blog-covers/${slug}.jpg`;
+  return fs.existsSync(path.join(process.cwd(), 'public', cover)) ? cover : undefined;
+}
+
 export type BlogPost = {
   slug: string;
   title: string;

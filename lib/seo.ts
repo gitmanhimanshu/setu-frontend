@@ -27,6 +27,8 @@ type PageMetaInput = {
   publishedTime?: string;
   authors?: string[];
   noIndex?: boolean;
+  /** Social card image; the site-wide card is used when omitted. */
+  image?: { url: string; width: number; height: number; alt: string };
 };
 
 /**
@@ -42,6 +44,7 @@ export function buildPageMetadata({
   publishedTime,
   authors,
   noIndex = false,
+  image,
 }: PageMetaInput): Metadata {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const url = normalizedPath === "/" ? SITE_URL : `${SITE_URL}${normalizedPath}`;
@@ -75,6 +78,7 @@ export function buildPageMetadata({
       siteName: "Setu",
       title: fullTitle,
       description: description_,
+      ...(image ? { images: [image] } : {}),
       ...(type === "article" && publishedTime ? { publishedTime } : {}),
       ...(type === "article" && authors?.length ? { authors } : {}),
     },
@@ -82,6 +86,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description: description_,
+      ...(image ? { images: [image.url] } : {}),
     },
   };
 }
@@ -131,6 +136,7 @@ export function articleJsonLd(post: {
   date: string;
   author?: string;
   tags?: string[];
+  cover?: string;
 }) {
   const url = `${SITE_URL}/blog/${post.slug}`;
   const authorName = post.author || AUTHOR.name;
@@ -146,7 +152,7 @@ export function articleJsonLd(post: {
       "@type": "WebPage",
       "@id": url,
     },
-    image: `${SITE_URL}/opengraph-image`,
+    image: `${SITE_URL}${post.cover ?? "/opengraph-image"}`,
     keywords: (post.tags ?? []).join(", "),
     author:
       authorName === AUTHOR.name

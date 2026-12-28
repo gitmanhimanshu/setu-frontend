@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { AUTHOR, SITE_URL } from "@/lib/site";
-import { getSortedBlogsData } from "@/lib/markdown";
+import { blogCover, getSortedBlogsData } from "@/lib/markdown";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Only indexable public pages (excluded /dashboard and /admin, which are disallowed in robots.ts).
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
-    { url: `${SITE_URL}/email-mcp-server`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${SITE_URL}/email-mcp-server`, lastModified: now, changeFrequency: "weekly", priority: 0.95, images: [`${SITE_URL}/blog-covers/email-mcp-server.jpg`] },
     { url: `${SITE_URL}${AUTHOR.path}`, lastModified: now, changeFrequency: "monthly", priority: 0.9, images: [`${SITE_URL}${AUTHOR.photo}`, `${SITE_URL}${AUTHOR.poster}`] },
     { url: `${SITE_URL}/how-it-works`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${SITE_URL}/how-to-use`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
@@ -25,11 +25,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogs = getSortedBlogsData();
   const blogRoutes: MetadataRoute.Sitemap = blogs.map((blog) => {
     const parsed = new Date(blog.date);
+    const cover = blogCover(blog.slug);
     return {
       url: `${SITE_URL}/blog/${blog.slug}`,
       lastModified: Number.isNaN(parsed.getTime()) ? now : parsed,
       changeFrequency: "monthly",
       priority: 0.75,
+      ...(cover ? { images: [`${SITE_URL}${cover}`] } : {}),
     };
   });
 

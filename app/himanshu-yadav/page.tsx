@@ -8,24 +8,16 @@ import { AUTHOR, CONTACT_EMAIL, MIMANASA, SITE_URL } from "@/lib/site";
 const description =
   "Himanshu Yadav is a Full-Stack & GenAI Engineer from India and the creator of Setu. LinkedIn profile, GitHub, work experience, skills, projects and education.";
 
-const pageMetadata = buildPageMetadata({
+const photoAlt = `${AUTHOR.name}, ${AUTHOR.jobTitle} and creator of Setu`;
+
+export const metadata: Metadata = buildPageMetadata({
   title: `${AUTHOR.name} — ${AUTHOR.jobTitle}`,
   description,
   path: AUTHOR.path,
   keywords: ["Himanshu Yadav", "Himanshu Yadav LinkedIn", "Himanshu Yadav Full-Stack Engineer", "Himanshu Yadav GenAI", "Himanshu Yadav Setu", "gitmanhimanshu"],
   authors: [AUTHOR.name],
+  image: { url: AUTHOR.photo, width: 1200, height: 1200, alt: photoAlt },
 });
-
-const photoAlt = `${AUTHOR.name}, ${AUTHOR.jobTitle} and creator of Setu`;
-
-export const metadata: Metadata = {
-  ...pageMetadata,
-  openGraph: {
-    ...pageMetadata.openGraph,
-    images: [{ url: AUTHOR.photo, width: 1200, height: 1200, alt: photoAlt }],
-  },
-  twitter: { ...pageMetadata.twitter, images: [AUTHOR.photo] },
-};
 
 const profiles = [
   { label: "LinkedIn", handle: "himanshu-yadav-5ba28921b", href: AUTHOR.linkedin },

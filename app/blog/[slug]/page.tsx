@@ -1,4 +1,4 @@
-import { getBlogData, getSortedBlogsData } from "@/lib/markdown";
+import { blogCover, getBlogData, getSortedBlogsData } from "@/lib/markdown";
 import { buildRelatedPosts } from "@/lib/related";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const resolvedParams = await params;
     const postData = await getBlogData(resolvedParams.slug);
+    const cover = blogCover(postData.slug);
     return buildPageMetadata({
       title: postData.seoTitle ?? postData.title,
       description: postData.description,
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: postData.date,
       authors: postData.author ? [postData.author] : undefined,
+      image: cover ? { url: cover, width: 1200, height: 675, alt: postData.title } : undefined,
     });
   } catch {
     return {
@@ -56,7 +58,8 @@ export default async function BlogPost({ params }: Props) {
     { name: "Blog", path: "/blog" },
     { name: postData.title, path: `/blog/${postData.slug}` },
   ]);
-  const articleSchema = articleJsonLd(postData);
+  const cover = blogCover(postData.slug);
+  const articleSchema = articleJsonLd({ ...postData, cover });
 
   return (
     <article className="max-w-3xl mx-auto py-16 px-4 sm:px-6 lg:px-8 min-h-screen">
@@ -112,6 +115,18 @@ export default async function BlogPost({ params }: Props) {
           </div>
         )}
       </header>
+
+      {cover && (
+        // Plain img: a stable, crawlable URL is what gets the cover into image search.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={cover}
+          alt={postData.title}
+          width={1200}
+          height={675}
+          className="mb-10 h-auto w-full rounded-xl border border-[var(--border)]"
+        />
+      )}
 
       <div
         className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-semibold prose-a:text-[var(--accent)] prose-table:block prose-table:overflow-x-auto"

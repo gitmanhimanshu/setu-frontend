@@ -5,12 +5,20 @@ import { CodeBlock } from "@/components/CodeWindow";
 import { breadcrumbJsonLd, buildPageMetadata, faqJsonLd } from "@/lib/seo";
 import { AUTHOR, CLIENTS, LIMITS, MCP_URL } from "@/lib/site";
 
+const cover = {
+  url: "/blog-covers/email-mcp-server.jpg",
+  width: 1200,
+  height: 675,
+  alt: "Setu, an email MCP server for Gmail that works with Claude, ChatGPT and Cursor",
+};
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Email MCP Server for Gmail: Claude, ChatGPT, Cursor",
   description:
     "Setu is a free hosted email MCP server. Add one URL to Claude, ChatGPT or Cursor and send email from your own Gmail. Send-only access, no install.",
   path: "/email-mcp-server",
   keywords: ["email MCP server", "Gmail MCP server", "MCP server to send email", "Claude email MCP", "ChatGPT email MCP"],
+  image: cover,
 });
 
 const faqs = [
@@ -94,6 +102,15 @@ export default function EmailMcpServerPage() {
           See all tools
         </Link>
       </div>
+
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={cover.url}
+        alt={cover.alt}
+        width={cover.width}
+        height={cover.height}
+        className="mt-12 h-auto w-full rounded-xl border border-[var(--border)]"
+      />
 
       <section className="mt-14">
         <h2 className="text-2xl font-semibold tracking-tight">Set up the email MCP server</h2>
