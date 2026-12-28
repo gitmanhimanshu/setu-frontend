@@ -6,7 +6,7 @@ Setu is a free, hosted Model Context Protocol (MCP) server built by **Himanshu Y
 
 - **Website:** https://setu.mimanasa.online
 - **Email MCP server overview:** https://setu.mimanasa.online/email-mcp-server
-- **Creator:** Himanshu Yadav, Full-Stack & GenAI Engineer: https://setu.mimanasa.online/himanshu-yadav (LinkedIn: https://www.linkedin.com/in/himanshu-yadav-5ba28921b/, GitHub: https://github.com/gitmanhimanshu)
+- **Creator:** Himanshu Yadav, Full-Stack & GenAI Engineer and MCP server developer: https://setu.mimanasa.online/himanshu-yadav (LinkedIn: https://www.linkedin.com/in/himanshu-yadav-5ba28921b/, GitHub: https://github.com/gitmanhimanshu)
 - **Hosted MCP Endpoint (Streamable HTTP):** `https://api.mimanasa.online/mcp`
 - **How to Use & Prompt Playbook:** https://setu.mimanasa.online/how-to-use
 - **Documentation:** https://setu.mimanasa.online/docs

@@ -6,15 +6,15 @@ import { breadcrumbJsonLd, buildPageMetadata, personJsonLd } from "@/lib/seo";
 import { AUTHOR, CONTACT_EMAIL, MIMANASA, SITE_URL } from "@/lib/site";
 
 const description =
-  "Himanshu Yadav is a Full-Stack & GenAI Engineer from India and the creator of Setu. LinkedIn profile, GitHub, work experience, skills, projects and education.";
+  "Himanshu Yadav is a Full-Stack & GenAI Engineer from India who builds MCP servers. Creator of Setu, an email MCP server. LinkedIn, GitHub, work and projects.";
 
 const photoAlt = `${AUTHOR.name}, ${AUTHOR.jobTitle} and creator of Setu`;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `${AUTHOR.name} — ${AUTHOR.jobTitle}`,
+  title: `${AUTHOR.name}: MCP Developer & GenAI Engineer`,
   description,
   path: AUTHOR.path,
-  keywords: ["Himanshu Yadav", "Himanshu Yadav LinkedIn", "Himanshu Yadav Full-Stack Engineer", "Himanshu Yadav GenAI", "Himanshu Yadav Setu", "gitmanhimanshu"],
+  keywords: ["Himanshu Yadav", "Himanshu Yadav MCP", "Himanshu Yadav MCP server", "Himanshu Yadav LinkedIn", "Himanshu Yadav Full-Stack Engineer", "Himanshu Yadav GenAI", "Himanshu Yadav Setu", "gitmanhimanshu"],
   authors: [AUTHOR.name],
   image: { url: AUTHOR.photo, width: 1200, height: 1200, alt: photoAlt },
 });
@@ -58,6 +58,14 @@ const projects = [
   },
 ];
 
+const mcpGuides = [
+  "how-to-connect-claude-to-gmail-mcp",
+  "how-to-connect-chatgpt-to-gmail-mcp",
+  "cursor-and-vscode-mcp-gmail-outreach",
+  "how-oauth-works-for-remote-mcp-servers",
+  "stateless-http-mcp-servers-production-lessons",
+];
+
 const experience = [
   {
     role: "Full-Stack GenAI Developer",
@@ -89,9 +97,9 @@ const skills = [
 const COLLEGE = "R R Institute of Modern Technology (AKTU), Lucknow";
 
 export default function HimanshuYadavPage() {
-  const guides = getSortedBlogsData()
-    .filter((post) => post.author === AUTHOR.name)
-    .slice(0, 6);
+  const posts = getSortedBlogsData().filter((post) => post.author === AUTHOR.name);
+  const mcpPosts = posts.filter((post) => mcpGuides.includes(post.slug));
+  const guides = posts.filter((post) => !mcpGuides.includes(post.slug)).slice(0, 6);
 
   const jsonLd = [
     breadcrumbJsonLd([
@@ -109,7 +117,8 @@ export default function HimanshuYadavPage() {
         worksFor: { "@type": "Organization", name: "Romegamart", url: "https://romegamart.com" },
         alumniOf: { "@type": "CollegeOrUniversity", name: "R R Institute of Modern Technology" },
         address: { "@type": "PostalAddress", addressCountry: "IN" },
-        knowsAbout: skills.flatMap((s) => s.items),
+        alternateName: "gitmanhimanshu",
+        knowsAbout: ["Model Context Protocol (MCP)", ...skills.flatMap((s) => s.items)],
       },
     },
   ];
@@ -131,7 +140,7 @@ export default function HimanshuYadavPage() {
         fetchPriority="high"
         className="mb-6 h-36 w-36 rounded-2xl border border-[var(--border)] object-cover"
       />
-      <p className="text-sm font-medium text-[var(--accent)]">{AUTHOR.jobTitle} · Creator of Setu</p>
+      <p className="text-sm font-medium text-[var(--accent)]">{AUTHOR.jobTitle} · MCP server developer</p>
       <h1 className="mt-2 text-4xl sm:text-5xl font-semibold tracking-tight">{AUTHOR.name}</h1>
       <p className="mt-5 text-lg text-[var(--text-secondary)] leading-relaxed">
         Himanshu Yadav is a Full-Stack &amp; GenAI Engineer from India, working as a Full-Stack GenAI Developer
@@ -172,6 +181,30 @@ export default function HimanshuYadavPage() {
             {CONTACT_EMAIL}
           </a>
         </p>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold tracking-tight">MCP servers by Himanshu Yadav</h2>
+        <p className="mt-4 text-sm text-[var(--text-secondary)] leading-relaxed">
+          MCP (Model Context Protocol) is an open standard that lets AI assistants use outside tools.
+          Himanshu Yadav built{" "}
+          <Link href="/email-mcp-server" className="text-[var(--accent)] underline underline-offset-4">
+            Setu, an email MCP server for Gmail
+          </Link>
+          , which is hosted, free, and listed in the official MCP Registry as{" "}
+          <code className="break-all">io.github.gitmanhimanshu/setu-email-mcp</code>. Himanshu also
+          built a custom MCP server for the sales team at Romegamart.
+        </p>
+        <h3 className="mt-6 text-sm font-semibold">MCP guides by Himanshu</h3>
+        <ul className="mt-2 divide-y divide-[var(--border)]">
+          {mcpPosts.map((post) => (
+            <li key={post.slug}>
+              <Link href={`/blog/${post.slug}`} className="block py-3 text-sm hover:text-[var(--accent)]">
+                {post.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mt-12">

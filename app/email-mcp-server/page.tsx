@@ -88,6 +88,9 @@ export default function EmailMcpServerPage() {
         MCP client, sign in with Google, and your assistant can send email from your own Gmail
         account. It cannot read your inbox.
       </p>
+      <p className="mt-3 text-sm text-[var(--text-secondary)]">
+        Built by <TextLink href={AUTHOR.path}>{AUTHOR.name}</TextLink>, {AUTHOR.jobTitle}.
+      </p>
       <div className="mt-7 flex flex-wrap gap-3">
         <Link
           href="/docs"
