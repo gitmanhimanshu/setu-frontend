@@ -19,6 +19,8 @@ export const AUTHOR = {
   leetcode: "https://leetcode.com/u/himanshuyadav45/",
   /** On-site profile page; also the base of the Person @id in structured data. */
   path: "/himanshu-yadav",
+  photo: "/himanshu-yadav.jpg",
+  poster: "/setu-poster-himanshu-yadav.jpg",
 };
 
 export const MIMANASA = {

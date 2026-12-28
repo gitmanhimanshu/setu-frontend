@@ -8,13 +8,24 @@ import { AUTHOR, CONTACT_EMAIL, MIMANASA, SITE_URL } from "@/lib/site";
 const description =
   "Himanshu Yadav is a Full-Stack & GenAI Engineer from India and the creator of Setu. LinkedIn profile, GitHub, work experience, skills, projects and education.";
 
-export const metadata: Metadata = buildPageMetadata({
+const pageMetadata = buildPageMetadata({
   title: `${AUTHOR.name} — ${AUTHOR.jobTitle}`,
   description,
   path: AUTHOR.path,
   keywords: ["Himanshu Yadav", "Himanshu Yadav LinkedIn", "Himanshu Yadav Full-Stack Engineer", "Himanshu Yadav GenAI", "Himanshu Yadav Setu", "gitmanhimanshu"],
   authors: [AUTHOR.name],
 });
+
+const photoAlt = `${AUTHOR.name}, ${AUTHOR.jobTitle} and creator of Setu`;
+
+export const metadata: Metadata = {
+  ...pageMetadata,
+  openGraph: {
+    ...pageMetadata.openGraph,
+    images: [{ url: AUTHOR.photo, width: 1200, height: 1200, alt: photoAlt }],
+  },
+  twitter: { ...pageMetadata.twitter, images: [AUTHOR.photo] },
+};
 
 const profiles = [
   { label: "LinkedIn", handle: "himanshu-yadav-5ba28921b", href: AUTHOR.linkedin },
@@ -113,6 +124,16 @@ export default function HimanshuYadavPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
+      {/* Plain img: a stable, crawlable URL is what gets the photo into image search. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={AUTHOR.photo}
+        alt={photoAlt}
+        width={1200}
+        height={1200}
+        fetchPriority="high"
+        className="mb-6 h-36 w-36 rounded-2xl border border-[var(--border)] object-cover"
+      />
       <p className="text-sm font-medium text-[var(--accent)]">{AUTHOR.jobTitle} · Creator of Setu</p>
       <h1 className="mt-2 text-4xl sm:text-5xl font-semibold tracking-tight">{AUTHOR.name}</h1>
       <p className="mt-5 text-lg text-[var(--text-secondary)] leading-relaxed">
@@ -190,6 +211,17 @@ export default function HimanshuYadavPage() {
 
       <section className="mt-12">
         <h2 className="text-xl font-semibold tracking-tight">Projects by Himanshu Yadav</h2>
+        <Link href="/" className="mt-4 block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={AUTHOR.poster}
+            alt="Setu poster: ask your AI assistant and it sends from your Gmail. Setu searches job boards and deep-crawls company sites for hiring emails. Built by Himanshu Yadav, Full-Stack & GenAI Engineer."
+            width={1200}
+            height={1500}
+            loading="lazy"
+            className="h-auto w-full max-w-md rounded-xl border border-[var(--border)]"
+          />
+        </Link>
         <ul className="mt-4 space-y-3">
           {projects.map((project) => (
             <li key={project.name} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">

@@ -13,6 +13,7 @@ export function personJsonLd() {
     givenName: "Himanshu",
     familyName: "Yadav",
     jobTitle: AUTHOR.jobTitle,
+    image: `${SITE_URL}${AUTHOR.photo}`,
     sameAs: [AUTHOR.linkedin, AUTHOR.github, AUTHOR.leetcode],
   };
 }
