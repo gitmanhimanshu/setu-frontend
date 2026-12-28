@@ -1,0 +1,17 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Setu",
+    "identifier": "did:web:setu.mimanasa.online"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:setu.mimanasa.online:mcp:setu-email-mcp",
+      "displayName": "Setu: Email MCP Server for Gmail",
+      "type": "application/mcp-server-card+json",
+      "url": "https://setu.mimanasa.online/.well-known/mcp-server-card.json",
+      "description": "Send email from your own Gmail with AI. Send-only access, job search and same-thread follow-ups.",
+      "tags": ["mcp", "email", "gmail", "job-search"]
+    }
+  ]
+}
