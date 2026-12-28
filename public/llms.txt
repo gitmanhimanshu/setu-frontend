@@ -12,7 +12,7 @@ Setu is a free, hosted Model Context Protocol (MCP) server built by **Himanshu Y
 - **Documentation:** https://setu.mimanasa.online/docs
 - **Tools Reference:** https://setu.mimanasa.online/docs/tools
 - **Full AI Reference:** https://setu.mimanasa.online/llms-full.txt
-- **Blog Guides (30+ articles):** https://setu.mimanasa.online/blog
+- **Blog Guides (70+ articles):** https://setu.mimanasa.online/blog
 
 ---
 

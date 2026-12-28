@@ -59,6 +59,10 @@ const projects = [
 ];
 
 const mcpGuides = [
+  "build-mcp-server-python-fastmcp-tutorial",
+  "publish-mcp-server-to-official-registry",
+  "mcp-server-security-checklist",
+  "write-mcp-tool-descriptions-that-work",
   "how-to-connect-claude-to-gmail-mcp",
   "how-to-connect-chatgpt-to-gmail-mcp",
   "cursor-and-vscode-mcp-gmail-outreach",
