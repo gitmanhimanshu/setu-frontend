@@ -65,7 +65,7 @@ const features = [
   {
     icon: Layers,
     title: "Batches with a ceiling",
-    body: `${LIMITS.perBatch} per call — ${LIMITS.freePerDay}/day on Free, ${LIMITS.proPerDay}/day on Pro. Small enough that you review as you go instead of finding out afterwards.`,
+    body: `${LIMITS.perBatch} per call — ${LIMITS.freePerDay} emails a day. Small enough that you review as you go instead of finding out afterwards.`,
   },
   {
     icon: Clock,
@@ -541,7 +541,7 @@ export default function Home() {
               only send mail, and are deleted when you delete your account.
             </Fact>
             <Fact icon={Gauge} title="Limits in code">
-              {LIMITS.freePerDay}/day Free, {LIMITS.proPerDay}/day Pro, and{" "}
+              {LIMITS.freePerDay}/day and{" "}
               {LIMITS.perBatch}/batch are enforced by the server, not suggested
               to the model.
             </Fact>

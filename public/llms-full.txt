@@ -15,7 +15,7 @@ Live Job Explorer API (Frontend): https://setu.mimanasa.online/api/jobs?q=python
 3. **Anti-Hallucination & Deliverability Guards:**
    - `verify_hr_emails` validates email format, rejects guessed `source_url` markers, flags personal webmail domains, and runs live DNS MX lookups.
    - `already_contacted` prevents duplicate outreach to previously emailed contacts.
-   - Paced delays (`send_applications`) protect Gmail sender reputation; server enforces daily caps (**10/day on Free**, **100/day on Pro**, resetting at UTC midnight).
+   - Paced delays (`send_applications`) protect Gmail sender reputation; server enforces a daily cap (**10 emails/day**, resetting at UTC midnight).
 4. **SSRF-Safe Crawling:** Blocks `localhost`, loopback, link-local, RFC1918 private IPs, and cloud metadata endpoints across every redirect hop.
 
 ---

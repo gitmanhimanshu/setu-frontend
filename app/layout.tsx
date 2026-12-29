@@ -87,7 +87,7 @@ const CORE_CAPABILITIES = [
   "Built-in ATS board & job feed extraction: Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, and BreezyHR",
   "Live DNS MX verification and duplicate send prevention (already_contacted)",
   "Role-specific resume management with public reachability checks and automated PDF attachment",
-  `Paced single and batch Gmail delivery (up to ${LIMITS.perBatch} per batch, ${LIMITS.freePerDay}/day Free, ${LIMITS.proPerDay}/day Pro) with approval gates or autopilot`,
+  `Paced single and batch Gmail delivery (up to ${LIMITS.perBatch} per batch, ${LIMITS.freePerDay}/day) with approval gates or autopilot`,
   "Privacy-friendly link-open tracking (hot, warm, opened, cold) without spy pixels and bot-prefetch filtering",
   "Same-thread Gmail follow-ups using threadId, In-Reply-To, and References headers (get_followups_due + send_followup)",
   "Public Google Sheets CSV recipient import (load_recipients_from_sheet) with MX & duplicate checks",

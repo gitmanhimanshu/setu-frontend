@@ -650,11 +650,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can it send without me seeing the email first?",
-    a: `The tools tell the assistant to show you every recipient and a full draft, and to get approval before calling a send tool. That instruction is strong but it is guidance to a model, not a mechanical lock. The mechanical limits are elsewhere: ${LIMITS.perBatch} per batch, ${LIMITS.freePerDay}/day (Free) or ${LIMITS.proPerDay}/day (Pro), no duplicates, and no send at all without a resume link.`,
+    a: `The tools tell the assistant to show you every recipient and a full draft, and to get approval before calling a send tool. That instruction is strong but it is guidance to a model, not a mechanical lock. The mechanical limits are elsewhere: ${LIMITS.perBatch} per batch, ${LIMITS.freePerDay} per day, no duplicates, and no send at all without a resume link.`,
   },
   {
     q: "How many emails can I send?",
-    a: `${LIMITS.freePerDay} emails per day on the Free plan and ${LIMITS.proPerDay} emails per day on Pro (${LIMITS.perBatch} per batch, resetting daily at UTC midnight). Staying safely below Gmail's ceiling protects your account's sending reputation.`,
+    a: `${LIMITS.freePerDay} emails per day, free (${LIMITS.perBatch} per batch, resetting daily at UTC midnight). Staying safely below Gmail's ceiling protects your account's sending reputation.`,
   },
   {
     q: "Why the delay between emails?",
