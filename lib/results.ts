@@ -1,0 +1,10 @@
+/** Companies that replied to the author's own Setu applications, counted from
+ *  Gmail (Sept to Dec 2026). Bounces and helpdesk tickets are left out. No recruiter
+ *  names, addresses or email text belong here. */
+export const INTERVIEWS: string[] = ["Citta AI", "iZOOlogic", "JCasp Technologies", "Vessify", "WhyMinds", "Zenara Technologies"];
+
+export const NEXT_STEPS: [string, string][] = [["iCubes", "Technical screening form"], ["InCruiter", "Asked for a time to talk"], ["S3K Technologies", "Round 1 task"], ["Sagepilot AI", "Take-home assignment"], ["StyleBuddy", "Offered an introduction call"], ["Trimiti Innovations", "Online test, first step of three"]];
+
+export const OTHER_REPLIES: string[] = ["AccuFy AI", "Accurest", "Akeo Software Solutions", "Allspring Global", "AmpexWeb", "Aookly", "Aperions Technology", "AppHelix", "Aptino", "Arc", "Arcbizz", "Atologist Infotech", "Bandhan Tech", "Beroe", "BJAK", "Burnett Brücke", "Byldd", "Cognida", "Cognigain Tech", "Datadog", "DaydreamSoft", "DemandNXT", "Devnagri", "Dilectus", "Disha Consultant", "Doceree", "Duple IT Solutions", "E2M Solutions", "Element X", "EY Global Delivery Services", "Farmioc", "Hatabev Tech", "Headout", "HR Orbix", "Hunar.AI", "IAPFSAI Technologies", "Inexture", "Infosys", "InnoBoon Technologies", "Innomax IT Solutions", "Inscribe", "Inspire Infosol", "Intellemo", "InVideo", "JAGGAER", "LetzBizz", "Licious", "Macquarie", "Mirabel Technologies", "Miratech", "Modefin", "Nablon AI", "Nalatra Technologies", "NeoDove", "Neolytix", "Nexvia Technologies", "Nivid Solutions", "NTT DATA", "Ometaura", "Onelogica", "Orbit Accountants", "Particle41", "PivotX Advisors", "Policybazaar", "PulseGen", "Quantumbot", "QuickHyre AI", "QuickReply.ai", "Quros Technologies", "R1 RCM", "RecruitBots", "Rocket.new", "SAP", "Sigzen", "Simplotel", "SmartEd", "SourcingXPress", "Starbridge", "Straive", "TCS", "TeamLease", "Techtency", "The Affordable Organic Store", "Thinkwik", "Toadster", "Trinexa AI", "Web Perfection Technology", "Wipro", "WLDD", "Zerodha"];
+
+export const REPLY_TOTAL = INTERVIEWS.length + NEXT_STEPS.length + OTHER_REPLIES.length;

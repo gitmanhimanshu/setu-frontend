@@ -9,6 +9,7 @@ const columns = [
     title: "Product",
     links: [
       { href: "/email-mcp-server", label: "Email MCP server" },
+      { href: "/results", label: "Job search results" },
       { href: "/how-it-works", label: "How it Works (Live)" },
       { href: "/how-to-use", label: "How to Use" },
       { href: "/tutorials", label: "Tutorials" },
