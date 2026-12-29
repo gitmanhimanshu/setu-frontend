@@ -7,7 +7,7 @@ author: "Himanshu Yadav"
 tags: ["Cline", "Roo Code", "Continue.dev", "MCP", "Tutorial"]
 ---
 
-Cline, Roo Code and Continue.dev can all talk to a remote MCP server, but each one spells the transport differently. A wrong spelling is the most common reason a remote server silently fails to load. Here are the three configs for **Setu** side by side.
+Cline, Roo Code and Continue.dev can all talk to a remote MCP server, but each one spells the transport differently. A wrong spelling is the most common reason a remote server silently fails to load. Here are the three configs for **Setu**, a [send-only Gmail MCP server](/email-mcp-server), side by side.
 
 We have not run these three clients against Setu ourselves. The shapes come from each tool's documentation. Whether a given version starts the Google sign-in on its own varies, so the last section covers a fallback.
 

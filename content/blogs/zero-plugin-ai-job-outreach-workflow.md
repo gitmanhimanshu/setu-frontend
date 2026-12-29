@@ -9,7 +9,7 @@ tags: ["Workflow", "Job Search", "MCP", "Automation"]
 
 Until recently, automating job outreach inside an AI chat required stitching together three or four separate paid plugins: one for web scraping, one for job boards, one for spreadsheet imports, and another for sending email. Every extra plugin meant fragile handoffs and extra subscriptions.
 
-**Setu** bundles the entire pipeline natively inside a single **hosted, send-only Gmail MCP server**.
+**Setu** bundles the entire pipeline natively inside a single **hosted, [send-only Gmail MCP server](/email-mcp-server)**.
 
 ---
 

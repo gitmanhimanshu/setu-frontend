@@ -55,6 +55,31 @@ const comparison = [
   ["Best for", "Applications, outreach, follow-ups", "Inbox triage and summaries"],
 ];
 
+const hosting = [
+  ["Where it runs", "On Setu's server, nothing to install", "On your computer"],
+  ["What you set up", "One URL and a Google sign-in", "Usually a config file, plus an app password or your own Google Cloud project"],
+  ["Works in web and mobile assistants", "Yes, where custom connectors are supported", "No, only in apps on that computer"],
+  ["Email providers", "Gmail", "Often any provider with IMAP and SMTP"],
+];
+
+const examples = [
+  [
+    "Apply to a job",
+    "Read this job post, draft an application from my resume, and show it to me before sending.",
+    "The assistant writes the email. After you approve it, Setu sends it from your Gmail and attaches your saved resume.",
+  ],
+  [
+    "Email several companies",
+    "Find published hiring addresses for these five companies and draft a different email for each.",
+    "Setu reads their careers and contact pages, and says so when it finds no address. You review the drafts, then approve the batch.",
+  ],
+  [
+    "Follow up",
+    "Who have I not heard back from? Tell me what I sent them, then draft follow-ups.",
+    "Setu knows what it sent, but it cannot see replies. Tell the assistant who has answered, and it follows up with the rest in the same thread.",
+  ],
+];
+
 const capabilities = [
   ["Send one email or a batch", `Up to ${LIMITS.perBatch} recipients per batch within your daily limit, with a gap between sends.`],
   ["Follow up in the same thread", "Follow-ups are sent as replies inside the original Gmail conversation."],
@@ -151,32 +176,44 @@ export default function EmailMcpServerPage() {
       </section>
 
       <section className="mt-14">
+        <h2 className="text-2xl font-semibold tracking-tight">Examples: what to ask</h2>
+        <div className="mt-5 space-y-6">
+          {examples.map(([name, prompt, result]) => (
+            <div key={name}>
+              <h3 className="font-semibold">{name}</h3>
+              <p className="mt-2 border-l-2 border-[var(--accent)] pl-4">&ldquo;{prompt}&rdquo;</p>
+              <p className="mt-2 text-[var(--text-secondary)] leading-relaxed">{result}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-[var(--text-secondary)] leading-relaxed">
+          See it working in the <TextLink href="/tutorials">video tutorials</TextLink>, or read{" "}
+          <TextLink href="/blog/job-search-results-with-my-own-email-mcp-server">
+            how my own job search went using Setu
+          </TextLink>
+          .
+        </p>
+      </section>
+
+      <section className="mt-14">
         <h2 className="text-2xl font-semibold tracking-tight">Send-only or full-inbox: which Gmail MCP server do you need?</h2>
         <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
           Gmail MCP servers fall into two groups. Some can read your whole mailbox. Setu can only send,
           so a mistake or a malicious instruction cannot expose your messages.{" "}
           <TextLink href="/blog/why-send-only-gmail-scope-matters-privacy">Why send-only access matters</TextLink>.
         </p>
-        <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--border)]">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="bg-[var(--surface-2)]">
-              <tr>
-                <th scope="col" className="p-3 font-semibold">Feature</th>
-                <th scope="col" className="p-3 font-semibold">Setu (send-only)</th>
-                <th scope="col" className="p-3 font-semibold">Full-inbox servers</th>
-              </tr>
-            </thead>
-            <tbody>
-              {comparison.map(([feature, setu, other]) => (
-                <tr key={feature} className="border-t border-[var(--border)]">
-                  <th scope="row" className="p-3 font-medium">{feature}</th>
-                  <td className="p-3 text-[var(--text-secondary)]">{setu}</td>
-                  <td className="p-3 text-[var(--text-secondary)]">{other}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ComparisonTable head={["Feature", "Setu (send-only)", "Full-inbox servers"]} rows={comparison} />
+      </section>
+
+      <section className="mt-14">
+        <h2 className="text-2xl font-semibold tracking-tight">Hosted or local email MCP server?</h2>
+        <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
+          Many open-source email MCP servers run on your own computer. That suits you if you want full
+          control or do not use Gmail. A hosted server is quicker to start with.{" "}
+          <TextLink href="/blog/remote-vs-local-mcp-server">Remote and local MCP servers compared</TextLink>, or{" "}
+          <TextLink href="/blog/how-to-choose-an-email-mcp-server">how to choose an email MCP server</TextLink>.
+        </p>
+        <ComparisonTable head={["Feature", "Setu (hosted)", "Local servers"]} rows={hosting} />
       </section>
 
       <section className="mt-14">
@@ -224,5 +261,30 @@ function TextLink({ href, children }: { href: string; children: React.ReactNode 
     <Link href={href} className="text-[var(--accent)] underline underline-offset-4">
       {children}
     </Link>
+  );
+}
+
+function ComparisonTable({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--border)]">
+      <table className="w-full min-w-[520px] text-left text-sm">
+        <thead className="bg-[var(--surface-2)]">
+          <tr>
+            {head.map((label) => (
+              <th key={label} scope="col" className="p-3 font-semibold">{label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([feature, setu, other]) => (
+            <tr key={feature} className="border-t border-[var(--border)]">
+              <th scope="row" className="p-3 font-medium">{feature}</th>
+              <td className="p-3 text-[var(--text-secondary)]">{setu}</td>
+              <td className="p-3 text-[var(--text-secondary)]">{other}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

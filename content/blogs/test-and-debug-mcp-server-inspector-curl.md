@@ -73,7 +73,7 @@ Opening the URL in a browser is not a useful test. A browser sends a GET request
 
 ## Layer 4: sign-in
 
-A protected server should answer 401 with a header that tells the client where to find sign-in details. This is what Setu returns, shortened:
+A protected server should answer 401 with a header that tells the client where to find sign-in details. This is what [Setu's email MCP server](/email-mcp-server) returns, shortened:
 
 ```
 HTTP/1.1 401 Unauthorized

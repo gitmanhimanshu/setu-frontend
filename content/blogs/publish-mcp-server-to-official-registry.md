@@ -7,7 +7,7 @@ author: "Himanshu Yadav"
 tags: ["MCP", "MCP Registry", "Tutorial", "MCP Development"]
 ---
 
-The official MCP Registry is a public list of MCP servers that apps and directories can read from. It stores information about your server, not the code. I published Setu there as `io.github.gitmanhimanshu/setu-email-mcp`, and these are the steps, for a server that is already hosted at a public URL.
+The official MCP Registry is a public list of MCP servers that apps and directories can read from. It stores information about your server, not the code. I published [Setu, my email MCP server](/email-mcp-server), there as `io.github.gitmanhimanshu/setu-email-mcp`, and these are the steps, for a server that is already hosted at a public URL.
 
 The registry is still in preview, and its docs warn that breaking changes or data resets can happen. Keep your `server.json` in your own repository so publishing again is easy.
 

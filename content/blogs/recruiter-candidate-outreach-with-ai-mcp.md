@@ -9,7 +9,7 @@ tags: ["Recruiting", "AI", "Email Outreach", "MCP"]
 
 Candidates ignore generic InMails and automated `noreply@` recruiting blasts. A short, thoughtful email sent directly from a founder's or recruiter's real Gmail—referencing a candidate's actual GitHub repo, open-source contribution, or past system work—gets dramatically higher reply rates.
 
-The bottleneck has always been time. Researching 15 engineers, tailoring each note, attaching the job description, and tracking follow-ups takes hours. With **Setu**, recruiters and hiring managers can run that entire workflow right inside Claude or ChatGPT.
+The bottleneck has always been time. Researching 15 engineers, tailoring each note, attaching the job description, and tracking follow-ups takes hours. With **Setu**, an [email MCP server](/email-mcp-server), recruiters and hiring managers can run that entire workflow right inside Claude or ChatGPT.
 
 ---
 

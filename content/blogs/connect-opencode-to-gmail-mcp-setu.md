@@ -7,7 +7,7 @@ author: "Himanshu Yadav"
 tags: ["OpenCode", "MCP", "Gmail", "Tutorial"]
 ---
 
-OpenCode is a terminal-based AI coding agent that can also talk to MCP servers. That makes it a good home for **Setu**: you chat in the terminal, OpenCode calls Setu's tools, and Setu sends the email from your own Gmail after you approve it.
+OpenCode is a terminal-based AI coding agent that can also talk to MCP servers. That makes it a good home for **Setu**, a [Gmail MCP server](/email-mcp-server): you chat in the terminal, OpenCode calls Setu's tools, and Setu sends the email from your own Gmail after you approve it.
 
 This guide is the Windows path from nothing installed to a working connection. It was run end to end, and OpenCode showed `setu connected` at the end.
 

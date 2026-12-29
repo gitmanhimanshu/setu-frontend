@@ -13,7 +13,7 @@ With **Setu**, you can automate this entire workflow. By combining web-scraping 
 
 ## Step 1: Connect Your Plugins
 In your AI client (like Claude Desktop or Cursor), connect the following plugins:
-- **Setu MCP**: For drafting and sending emails via your Gmail account.
+- **[Setu MCP](/email-mcp-server)**: For drafting and sending emails via your Gmail account.
 - **Firecrawl (or similar)**: For extracting web page content from LinkedIn and Naukri URLs.
 
 ## Step 2: The Magic Prompt

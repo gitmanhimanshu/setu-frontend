@@ -9,7 +9,7 @@ tags: ["Engineering", "FastMCP", "OAuth", "Architecture"]
 
 Running an open-source MCP server locally on `stdio` is effortless. Deploying the same server as a **hosted HTTP MCP server** behind Cloudflare and Render's container runtime introduces three subtle failure modes that rarely show up on localhost.
 
-Here is what we fixed while scaling **Setu**:
+Here is what we fixed while scaling **Setu**, a [hosted email MCP server](/email-mcp-server):
 
 ---
 

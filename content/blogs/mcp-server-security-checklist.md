@@ -13,7 +13,7 @@ This checklist combines the official MCP security guidance with lessons from run
 
 ## Access
 
-**1. Ask for the narrowest permission.** If the tool only sends email, do not request inbox access. A leaked send-only token cannot read anyone's messages. This is [the reasoning behind Setu's send-only scope](/blog/why-send-only-gmail-scope-matters-privacy).
+**1. Ask for the narrowest permission.** If the tool [only sends email](/email-mcp-server), do not request inbox access. A leaked send-only token cannot read anyone's messages. This is [the reasoning behind Setu's send-only scope](/blog/why-send-only-gmail-scope-matters-privacy).
 
 **2. Accept only tokens issued for your server.** The MCP security guidance calls the opposite "token passthrough" and forbids it. Check the audience, not just that a token looks valid.
 

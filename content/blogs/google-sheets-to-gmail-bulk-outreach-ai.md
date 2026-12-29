@@ -9,7 +9,7 @@ tags: ["Google Sheets", "Bulk Email", "Deliverability", "Workflow"]
 
 Many job seekers maintain curated spreadsheets of startups, founders, and campus recruiters in Google Sheets. Copying each row manually into Gmail wastes hours—and blasting a raw CSV risks bouncing dead domains or double-emailing someone you contacted last week.
 
-With **`load_recipients_from_sheet`**, Setu turns any public Google Sheet into a clean, verified outreach queue in seconds.
+With **`load_recipients_from_sheet`**, a tool in the [Setu email MCP server](/email-mcp-server), Setu turns any public Google Sheet into a clean, verified outreach queue in seconds.
 
 ---
 

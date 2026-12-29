@@ -7,7 +7,7 @@ author: "Himanshu Yadav"
 tags: ["Antigravity", "MCP", "Gemini", "Setup Guide"]
 ---
 
-If you code inside **Google Antigravity IDE**, you don't need to install Node scripts or run a local SMTP relay just to send outreach emails or check hiring pipelines. Setu speaks standard **Streamable HTTP MCP with Google OAuth** out of the box.
+If you code inside **Google Antigravity IDE**, you don't need to install Node scripts or run a local SMTP relay just to send outreach emails or check hiring pipelines. Setu is a [hosted Gmail MCP server](/email-mcp-server) that speaks standard **Streamable HTTP MCP with Google OAuth** out of the box.
 
 ---
 

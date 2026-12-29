@@ -9,7 +9,7 @@ tags: ["Cursor", "VS Code", "MCP", "Developers"]
 
 Developers already spend most of their day inside **Cursor**, **VS Code (Copilot Agent Mode)**, or **Windsurf**. When you are actively applying for engineering roles, emailing startup founders, or reaching out to maintainers, switching back and forth between your editor, browser, and Gmail breaks focus.
 
-Because **Setu** speaks standard **Streamable HTTP MCP with OAuth 2.1**, you can connect your Gmail directly to your IDE in 30 seconds.
+Because **Setu**, a [Gmail MCP server](/email-mcp-server), speaks standard **Streamable HTTP MCP with OAuth 2.1**, you can connect your Gmail directly to your IDE in 30 seconds.
 
 ---
 

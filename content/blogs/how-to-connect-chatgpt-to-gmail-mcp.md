@@ -9,7 +9,7 @@ tags: ["ChatGPT", "MCP", "Gmail", "Automation"]
 
 ChatGPT is great at researching companies and writing personalized outreach—but without a mail connector, you are still stuck copying every draft into Gmail, attaching your PDF resume manually, and tracking who you already emailed in a spreadsheet.
 
-Using **ChatGPT Connectors (Developer Mode)** with **Setu**, you can turn ChatGPT into a complete, human-approved Gmail outreach assistant in two minutes.
+Using **ChatGPT Connectors (Developer Mode)** with **Setu**, a [free email MCP server](/email-mcp-server), you can turn ChatGPT into a complete, human-approved Gmail outreach assistant in two minutes.
 
 ---
 

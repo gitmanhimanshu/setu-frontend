@@ -7,7 +7,7 @@ author: "Himanshu Yadav"
 tags: ["Zed", "MCP", "Gmail", "Tutorial"]
 ---
 
-Zed calls MCP servers "context servers". Remote ones are supported, and when no authorization header is configured Zed starts the standard MCP sign-in on its own. That is exactly how **Setu** works: one URL, one Google sign-in, no local install.
+Zed calls MCP servers "context servers". Remote ones are supported, and when no authorization header is configured Zed starts the standard MCP sign-in on its own. That is exactly how **Setu**, a [hosted email MCP server](/email-mcp-server), works: one URL, one Google sign-in, no local install.
 
 This page has not been run end to end by us in Zed. The config shape below comes from Zed's own documentation, so treat the first connection as a test and check the green indicator described at the end.
 

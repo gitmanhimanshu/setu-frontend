@@ -9,7 +9,7 @@ tags: ["MCP", "OAuth", "Engineering", "Troubleshooting"]
 
 You paste a URL into an AI client, a browser opens, you sign in with Google, and the tools appear. Behind that single click is a short conversation between the client and the server. Knowing the steps makes failures much easier to diagnose.
 
-This is how it works for **Setu**, a remote MCP server that sends email through your Gmail.
+This is how it works for **Setu**, a remote [MCP server that sends email through your Gmail](/email-mcp-server).
 
 ---
 

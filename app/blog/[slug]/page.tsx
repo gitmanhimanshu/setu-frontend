@@ -136,7 +136,11 @@ export default async function BlogPost({ params }: Props) {
       <section className="mt-14 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
         <h2 className="text-lg font-semibold">Try Setu with your AI assistant</h2>
         <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-          Connect Setu to Claude, ChatGPT, or Cursor in under two minutes and send verified outreach directly from your Gmail.
+          Setu is a free{" "}
+          <Link href="/email-mcp-server" className="text-[var(--accent)] underline underline-offset-4">
+            email MCP server for Gmail
+          </Link>
+          . Connect it to Claude, ChatGPT or Cursor in about two minutes and send email from your own account.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link

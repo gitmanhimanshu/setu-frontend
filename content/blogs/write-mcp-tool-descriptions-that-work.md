@@ -9,7 +9,7 @@ tags: ["MCP", "MCP Development", "Best Practices", "FastMCP"]
 
 An AI model never sees your code. It sees a list of tool names, descriptions and input schemas, and it picks from that list. If it calls the wrong tool, the description is the first place to look.
 
-These are the habits I settled on while building Setu, which has more than twenty tools.
+These are the habits I settled on while building [Setu, an email MCP server](/email-mcp-server) with more than twenty tools.
 
 ## 1. Say when to use it, not only what it does
 

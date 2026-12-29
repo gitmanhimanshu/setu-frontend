@@ -11,7 +11,7 @@ If you look closely at the Google OAuth consent screen for most AI email tools, 
 
 Giving any third-party AI app full read access (`gmail.readonly` or `gmail.modify`) means your bank OTPs, salary slips, personal conversations, password reset links, and private recruiter offers are all technically accessible to that server.
 
-When we designed **Setu**, we made a strict architectural rule: **Setu must never be able to read your inbox.**
+When we designed **Setu**, a [send-only email MCP server](/email-mcp-server), we made a strict architectural rule: **Setu must never be able to read your inbox.**
 
 ---
 

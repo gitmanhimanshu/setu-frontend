@@ -7,7 +7,7 @@ author: "Himanshu Yadav"
 tags: ["Codex CLI", "Goose", "MCP", "Tutorial"]
 ---
 
-Two terminal agents, two different ways to add a remote MCP server. Both can talk to **Setu** over Streamable HTTP with OAuth: one URL, one Google sign-in, no local install.
+Two terminal agents, two different ways to add a remote MCP server. Both can talk to **Setu**, an [email MCP server for Gmail](/email-mcp-server), over Streamable HTTP with OAuth: one URL, one Google sign-in, no local install.
 
 The URL for both is `https://api.mimanasa.online/mcp`. The Codex CLI steps are in Setu's docs; the Goose steps come from Goose's documentation and have not been run by us.
 

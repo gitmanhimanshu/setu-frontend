@@ -9,7 +9,7 @@ tags: ["Freelancing", "Cold Email", "Gmail", "MCP"]
 
 Most freelance work does not come from job boards. It comes from a short, relevant email to someone who has a problem you can solve. The hard part is not writing one pitch. It is doing it fifteen times a week without sounding like a template, and without ending up in spam.
 
-This post shows a workflow that combines an AI assistant with **Setu**, which sends from your own Gmail account. You keep the voice and the judgment. The assistant does the repetitive parts.
+This post shows a workflow that combines an AI assistant with **Setu**, an [email MCP server](/email-mcp-server) that sends from your own Gmail account. You keep the voice and the judgment. The assistant does the repetitive parts.
 
 ---
 
