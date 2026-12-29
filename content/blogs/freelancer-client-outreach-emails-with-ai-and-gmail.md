@@ -50,7 +50,7 @@ A short reply on the original thread, a few days later, outperforms a second col
 
 ## Keep the volume honest
 
-Setu caps what an account can send: a limited number per batch, a pause between sends, no repeat emails to the same address, and a daily cap of 10 on the Free plan or 100 on Pro. Those limits are not an obstacle to good outreach. Ten well-researched pitches a day is more than most freelancers can write thoughtfully anyway.
+Setu caps what an account can send: a limited number per batch, a pause between sends, no repeat emails to the same address, and a daily cap of 10 emails. Those limits are not an obstacle to good outreach. Ten well-researched pitches a day is more than most freelancers can write thoughtfully anyway.
 
 ## What not to do
 

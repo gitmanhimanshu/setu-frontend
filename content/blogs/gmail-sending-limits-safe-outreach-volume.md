@@ -51,7 +51,7 @@ Setu adds its own limits on top of Gmail's, to keep your account's reputation he
 
 - **A cap per batch** of emails.
 - **A pause between sends** inside a batch.
-- **A daily cap:** 10 on the Free plan, 100 on Pro.
+- **A daily cap:** 10 emails per account.
 - **No second email to the same address.**
 
 Only emails that Gmail actually accepted count toward the daily cap. A failed send does not use up the allowance. The daily cap resets at midnight UTC.

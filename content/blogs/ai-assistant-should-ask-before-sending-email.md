@@ -22,7 +22,7 @@ Setu uses both, and it is honest about which is which.
 **2. Limits enforced in code.** These hold no matter what the model decides:
 
 - A **cap per batch** of emails.
-- A **daily cap** per account: 10 emails on the Free plan and 100 on Pro.
+- A **daily cap** per account: 10 emails a day.
 - A **pause between sends** inside a batch.
 - **No duplicates:** the same address is never emailed twice.
 - **No sending at all** without a resume or portfolio link saved on your profile.
