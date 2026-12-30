@@ -10,6 +10,9 @@ export const SITE_URL =
 
 export const CONTACT_EMAIL = "himanshuyada70@gmail.com";
 
+/** Indian mobile number, without the +91 country code. */
+export const CONTACT_PHONE = "7080159181";
+
 export const AUTHOR = {
   name: "Himanshu Yadav",
   role: "Built and maintained by",

@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { BadgeCheck, Loader2, Sparkles } from "lucide-react";
+import TestModeNotice from "@/components/TestModeNotice";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { createOrder, formatMoney, type Stats, verifyPayment } from "@/lib/setu";
 
 const CHECKOUT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
+
+/** How long the payment window stays up in test mode before the notice. */
+const TEST_MODE_CLOSE_MS = 2500;
 
 type RazorpaySuccess = {
   razorpay_payment_id: string;
@@ -15,6 +19,7 @@ type RazorpaySuccess = {
 
 type RazorpayInstance = {
   open: () => void;
+  close: () => void;
   on: (event: "payment.failed", cb: (r: { error?: { description?: string } }) => void) => void;
 };
 
@@ -41,6 +46,17 @@ function loadCheckout(): Promise<boolean> {
   });
 }
 
+/**
+ * Razorpay's close() only asks its iframe to close, and the iframe ignores that
+ * while it is loading or showing an error. Hide whatever is left on the page.
+ */
+function hideCheckout() {
+  const container = document.querySelector<HTMLElement>(".razorpay-container");
+  if (!container || getComputedStyle(container).display === "none") return;
+  container.style.display = "none";
+  document.body.style.removeProperty("overflow");
+}
+
 /** Upgrade (or extend) the Pro plan with Razorpay Standard Checkout. */
 export default function UpgradeCard({
   stats,
@@ -56,6 +72,8 @@ export default function UpgradeCard({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
+  const [testNotice, setTestNotice] = useState(false);
+  const closeTestNotice = useCallback(() => setTestNotice(false), []);
 
   // Hidden until the server says payments are configured.
   if (!stats.payments_enabled) return null;
@@ -77,10 +95,13 @@ export default function UpgradeCard({
     setBusy(true);
     try {
       const order = await createOrder(token);
+      // Razorpay marks test keys in the key id, so live keys turn this off by themselves.
+      const testMode = order.key_id.startsWith("rzp_test_");
       if (!(await loadCheckout()) || !window.Razorpay) {
         throw new Error("Could not load the payment window. Check your connection and try again.");
       }
 
+      let closeTimer: number | undefined;
       const checkout = new window.Razorpay({
         key: order.key_id,
         amount: order.amount,
@@ -112,7 +133,11 @@ export default function UpgradeCard({
         },
         modal: {
           // Closing the window without paying is not an error.
-          ondismiss: () => setBusy(false),
+          ondismiss: () => {
+            window.clearTimeout(closeTimer);
+            setBusy(false);
+            if (testMode) setTestNotice(true);
+          },
         },
       });
       checkout.on("payment.failed", (r) => {
@@ -120,6 +145,14 @@ export default function UpgradeCard({
         setBusy(false);
       });
       checkout.open();
+      if (testMode) {
+        closeTimer = window.setTimeout(() => {
+          checkout.close();
+          hideCheckout();
+          setBusy(false);
+          setTestNotice(true);
+        }, TEST_MODE_CLOSE_MS);
+      }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Could not start the payment.";
       if (msg.includes("expired")) return onExpired("Your session expired. Sign in again.");
@@ -156,6 +189,8 @@ export default function UpgradeCard({
       <p className="mt-2 text-[11px] text-ink-3">
         Payments are handled by Razorpay. Setu never sees or stores your card details.
       </p>
+
+      <TestModeNotice open={testNotice} onClose={closeTestNotice} />
 
       {done && (
         <p role="status" className="mt-3 text-xs" style={{ color: "var(--accent)" }}>
